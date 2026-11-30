@@ -63,7 +63,7 @@
  "C02-Q4": [
   {
    "type": "stdout",
-   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\n\ndef wsum(s):\n    return sum(contrib(int(ch), 1 if i % 2 == 0 else 2) for i, ch in enumerate(s))\ns = wsum(\"997220033\")\nprint(f\"סכום {s}, \" + (\"תקין\" if s % 10 == 0 else \"לא תקין\"))",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\n\ndef wsum(s):\n    return sum(contrib(int(ch), 1 if i % 2 == 0 else 2) for i, ch in enumerate(s))\ns = wsum(\"987654324\")\nprint(f\"סכום {s}, \" + (\"תקין\" if s % 10 == 0 else \"לא תקין\"))",
    "fmt": "raw",
    "shown": false,
    "target": "answer"
@@ -133,7 +133,7 @@
  "C03-Q6": [
   {
    "type": "stdout",
-   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\n\ndef wsum(s):\n    return sum(contrib(int(ch), 1 if i % 2 == 0 else 2) for i, ch in enumerate(s))\nS = wsum(\"20481632\")\nprint((10 - S % 10) % 10)",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\n\ndef wsum(s):\n    return sum(contrib(int(ch), 1 if i % 2 == 0 else 2) for i, ch in enumerate(s))\nS = wsum(\"12481632\")\nprint((10 - S % 10) % 10)",
    "fmt": "number",
    "target": "step"
   }

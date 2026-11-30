@@ -12,7 +12,7 @@
   {
    "type": "stdout",
    "fmt": "raw",
-   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nfor s in ['204918375', '318462753', '314159265', '039182647']:\n    if valid(s):\n        print('`' + s + '`')",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nfor s in ['204918375', '318462753', '314159265', '012101218']:\n    if valid(s):\n        print('`' + s + '`')",
    "target": "answer",
    "stdin": ""
   }
@@ -21,7 +21,7 @@
   {
    "type": "stdout",
    "fmt": "raw",
-   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nprint(check('03918264'))",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nprint(check('01210121'))",
    "target": "answer",
    "stdin": ""
   }
@@ -96,7 +96,7 @@
   {
    "type": "tests",
    "code": null,
-   "tests": "assert is_valid_id('123456782') == True\nassert is_valid_id('039182647') == True\nassert is_valid_id('39182647') == True\nassert is_valid_id('204918375') == False\nassert is_valid_id('123456783') == False\nassert is_valid_id('12a456789') == False\nassert is_valid_id('') == False\nassert is_valid_id('1234567890') == False",
+   "tests": "assert is_valid_id('123456782') == True\nassert is_valid_id('012101218') == True\nassert is_valid_id('12101218') == True\nassert is_valid_id('204918375') == False\nassert is_valid_id('123456783') == False\nassert is_valid_id('12a456789') == False\nassert is_valid_id('') == False\nassert is_valid_id('1234567890') == False",
    "target": "solution"
   },
   {
@@ -131,7 +131,7 @@
     "        p = p - 10",
     "        p = p // 10"
    ],
-   "tests": "assert is_valid_id('123456782') == True\nassert is_valid_id('039182647') == True\nassert is_valid_id('39182647') == True\nassert is_valid_id('204918375') == False\nassert is_valid_id('123456783') == False\nassert is_valid_id('12a456789') == False\nassert is_valid_id('') == False\nassert is_valid_id('1234567890') == False",
+   "tests": "assert is_valid_id('123456782') == True\nassert is_valid_id('012101218') == True\nassert is_valid_id('12101218') == True\nassert is_valid_id('204918375') == False\nassert is_valid_id('123456783') == False\nassert is_valid_id('12a456789') == False\nassert is_valid_id('') == False\nassert is_valid_id('1234567890') == False",
    "target": "step:1"
   },
   {
@@ -139,12 +139,12 @@
    "code": "def is_valid_id(s):\n    if not s.isdigit() or len(s) > 9:\n        return False\n    s = \"0\" * (9 - len(s)) + s\n    total = 0\n    for i in range(9):\n        d = int(s[i])\n        if i % 2 == 1:\n            p = d\n        else:\n            p = d * 2\n        p = p // 10 + p % 10\n        total = total + p\n    return total % 10 == 0",
    "line": 8,
    "fix": "        if i % 2 == 0:",
-   "tests": "assert is_valid_id('123456782') == True\nassert is_valid_id('039182647') == True\nassert is_valid_id('39182647') == True\nassert is_valid_id('204918375') == False\nassert is_valid_id('123456783') == False\nassert is_valid_id('12a456789') == False\nassert is_valid_id('') == False\nassert is_valid_id('1234567890') == False",
+   "tests": "assert is_valid_id('123456782') == True\nassert is_valid_id('012101218') == True\nassert is_valid_id('12101218') == True\nassert is_valid_id('204918375') == False\nassert is_valid_id('123456783') == False\nassert is_valid_id('12a456789') == False\nassert is_valid_id('') == False\nassert is_valid_id('1234567890') == False",
    "target": "step:2"
   },
   {
    "type": "stdout",
-   "code": "def is_valid_id(s):\n    if not s.isdigit() or len(s) > 9:\n        return False\n    s = \"0\" * (9 - len(s)) + s\n    total = 0\n    for i in range(9):\n        d = int(s[i])\n        if i % 2 == 0:\n            p = d\n        else:\n            p = d * 2\n        p = p // 10 + p % 10\n        total = total + p\n    return total % 10 == 0\n\nprint(is_valid_id('39182647'), is_valid_id('3918 2647'))",
+   "code": "def is_valid_id(s):\n    if not s.isdigit() or len(s) > 9:\n        return False\n    s = \"0\" * (9 - len(s)) + s\n    total = 0\n    for i in range(9):\n        d = int(s[i])\n        if i % 2 == 0:\n            p = d\n        else:\n            p = d * 2\n        p = p // 10 + p % 10\n        total = total + p\n    return total % 10 == 0\n\nprint(is_valid_id('12101218'), is_valid_id('1210 1218'))",
    "stdin": "",
    "fmt": "code",
    "shown": true,
@@ -155,7 +155,7 @@
   {
    "type": "tests",
    "code": null,
-   "tests": "assert check_digit('12345678') == 2\nassert check_digit('03918264') == 7\nassert check_digit('20491837') == 9\nassert check_digit('31415926') == 0\nassert check_digit('00000000') == 0",
+   "tests": "assert check_digit('12345678') == 2\nassert check_digit('01210121') == 8\nassert check_digit('20491837') == 9\nassert check_digit('31415926') == 0\nassert check_digit('00000000') == 0",
    "target": "solution"
   },
   {
@@ -194,7 +194,7 @@
     "    return 10 - total % 10",
     "    return (total + 10) % 10"
    ],
-   "tests": "assert check_digit('12345678') == 2\nassert check_digit('03918264') == 7\nassert check_digit('20491837') == 9\nassert check_digit('31415926') == 0\nassert check_digit('00000000') == 0",
+   "tests": "assert check_digit('12345678') == 2\nassert check_digit('01210121') == 8\nassert check_digit('20491837') == 9\nassert check_digit('31415926') == 0\nassert check_digit('00000000') == 0",
    "target": "step:2"
   },
   {
@@ -212,7 +212,7 @@
     "        total = total + p",
     "    return (10 - total % 10) % 10"
    ],
-   "tests": "assert check_digit('12345678') == 2\nassert check_digit('03918264') == 7\nassert check_digit('20491837') == 9\nassert check_digit('31415926') == 0\nassert check_digit('00000000') == 0",
+   "tests": "assert check_digit('12345678') == 2\nassert check_digit('01210121') == 8\nassert check_digit('20491837') == 9\nassert check_digit('31415926') == 0\nassert check_digit('00000000') == 0",
    "target": "step:3"
   }
  ],

@@ -103,7 +103,7 @@ window.OPEN_BANK = {
    "code",
    "mcq"
   ],
-  "built": "2026-11-30T21:18:34Z",
+  "built": "2026-11-30T21:23:34Z",
   "exams": [
    {
     "examCode": "SAMP-01",
@@ -531,8 +531,8 @@ window.OPEN_BANK = {
     {
      "id": "b",
      "type": "text",
-     "value": "`039182647`",
-     "html": "<code class=\"tok\" dir=\"ltr\">039182647</code>"
+     "value": "`012101218`",
+     "html": "<code class=\"tok\" dir=\"ltr\">012101218</code>"
     },
     {
      "id": "c",
@@ -548,7 +548,7 @@ window.OPEN_BANK = {
     }
    ],
    "correctId": "b",
-   "explanation": "מחשבים לכל מספר את הסכום המשוקלל. עבור `039182647`: $0+6+9+2+8+4+6+8+7=50$ (אין אף מכפלה דו-ספרתית), ו-50 מתחלק ב-10. לשאר המספרים יוצאים הסכומים 36, 42 ו-35, שאינם מתחלקים ב-10. שימו לב שהאפס המוביל הוא ספרה לכל דבר: הוא מקבל את המשקל 1 ותורם 0.",
+   "explanation": "מחשבים לכל מספר את הסכום המשוקלל. עבור `012101218`: $0+2+2+2+0+2+2+2+8=20$ (אין אף מכפלה דו-ספרתית), ו-20 מתחלק ב-10. לשאר המספרים יוצאים הסכומים 36, 42 ו-35, שאינם מתחלקים ב-10. שימו לב שהאפס המוביל הוא ספרה לכל דבר: הוא מקבל את המשקל 1 ותורם 0.",
    "id": "SAMP-02-Q2",
    "partKey": "",
    "examCode": "SAMP-02",
@@ -557,28 +557,28 @@ window.OPEN_BANK = {
    "source": "sample",
    "topicLabel": "בעיה אלגוריתמית ופתרון שיטתי",
    "questionHtml": "<strong>האלגוריתם לבדיקת מספר תעודת זהות (9 ספרות):</strong> מכפילים את הספרות, משמאל לימין, במשקלים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1, 2, 1, 2, \\ldots, 1</annotation></semantics></math></span> לסירוגין. מכפלה דו-ספרתית מוחלפת בסכום ספרותיה (למשל 14 הופך ל-5). סוכמים את כל התוצאות; המספר תקין אם ורק אם הסכום מתחלק ב-10. הספרה האחרונה היא ספרת הביקורת.<br>איזה מהמספרים הבאים הוא מספר זהות <strong>תקין</strong>?",
-   "explanationHtml": "מחשבים לכל מספר את הסכום המשוקלל. עבור <code class=\"tok\" dir=\"ltr\">039182647</code>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>9</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>50</mn></mrow><annotation encoding=\"application/x-tex\">0+6+9+2+8+4+6+8+7=50</annotation></semantics></math></span> (אין אף מכפלה דו-ספרתית), ו-50 מתחלק ב-10. לשאר המספרים יוצאים הסכומים 36, 42 ו-35, שאינם מתחלקים ב-10. שימו לב שהאפס המוביל הוא ספרה לכל דבר: הוא מקבל את המשקל 1 ותורם 0.",
+   "explanationHtml": "מחשבים לכל מספר את הסכום המשוקלל. עבור <code class=\"tok\" dir=\"ltr\">012101218</code>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>20</mn></mrow><annotation encoding=\"application/x-tex\">0+2+2+2+0+2+2+2+8=20</annotation></semantics></math></span> (אין אף מכפלה דו-ספרתית), ו-20 מתחלק ב-10. לשאר המספרים יוצאים הסכומים 36, 42 ו-35, שאינם מתחלקים ב-10. שימו לב שהאפס המוביל הוא ספרה לכל דבר: הוא מקבל את המשקל 1 ותורם 0.",
    "pointsTotal": 0
   },
   {
    "num": 3,
    "kind": "mcq",
    "topic": "algorithmic_problem",
-   "question": "**האלגוריתם לבדיקת מספר תעודת זהות (9 ספרות):** מכפילים את הספרות, משמאל לימין, במשקלים $1, 2, 1, 2, \\ldots, 1$ לסירוגין. מכפלה דו-ספרתית מוחלפת בסכום ספרותיה (למשל 14 הופך ל-5). סוכמים את כל התוצאות; המספר תקין אם ורק אם הסכום מתחלק ב-10. הספרה האחרונה היא ספרת הביקורת.\nשמונה הספרות הראשונות של מספר זהות הן `03918264`. מהי ספרת הביקורת (הספרה התשיעית) שהופכת אותו לתקין?",
+   "question": "**האלגוריתם לבדיקת מספר תעודת זהות (9 ספרות):** מכפילים את הספרות, משמאל לימין, במשקלים $1, 2, 1, 2, \\ldots, 1$ לסירוגין. מכפלה דו-ספרתית מוחלפת בסכום ספרותיה (למשל 14 הופך ל-5). סוכמים את כל התוצאות; המספר תקין אם ורק אם הסכום מתחלק ב-10. הספרה האחרונה היא ספרת הביקורת.\nשמונה הספרות הראשונות של מספר זהות הן `01210121`. מהי ספרת הביקורת (הספרה התשיעית) שהופכת אותו לתקין?",
    "official": false,
    "confidence": "high",
    "options": [
     {
      "id": "a",
      "type": "text",
-     "value": "3",
-     "html": "3"
+     "value": "2",
+     "html": "2"
     },
     {
      "id": "b",
      "type": "text",
-     "value": "7",
-     "html": "7"
+     "value": "8",
+     "html": "8"
     },
     {
      "id": "c",
@@ -594,7 +594,7 @@ window.OPEN_BANK = {
     }
    ],
    "correctId": "b",
-   "explanation": "הסכום המשוקלל של שמונה הספרות הוא 43. הספרה התשיעית מקבלת משקל 1, ולכן צריך להוסיף ספרה $d$ כך ש-$43+d$ יתחלק ב-10, כלומר $d=7$. התשובה `3` היא השארית $43 \\bmod 10$: היא אומרת כמה \"עודף\" יש, לא כמה חסר. החישוב הנכון הוא $(10 - 43 \\bmod 10) \\bmod 10$.",
+   "explanation": "הסכום המשוקלל של שמונה הספרות הוא 12. הספרה התשיעית מקבלת משקל 1, ולכן צריך להוסיף ספרה $d$ כך ש-$12+d$ יתחלק ב-10, כלומר $d=8$. התשובה `2` היא השארית $12 \\bmod 10$: היא אומרת כמה \"עודף\" יש, לא כמה חסר. החישוב הנכון הוא $(10 - 12 \\bmod 10) \\bmod 10$.",
    "id": "SAMP-02-Q3",
    "partKey": "",
    "examCode": "SAMP-02",
@@ -602,8 +602,8 @@ window.OPEN_BANK = {
    "year": 2026,
    "source": "sample",
    "topicLabel": "בעיה אלגוריתמית ופתרון שיטתי",
-   "questionHtml": "<strong>האלגוריתם לבדיקת מספר תעודת זהות (9 ספרות):</strong> מכפילים את הספרות, משמאל לימין, במשקלים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1, 2, 1, 2, \\ldots, 1</annotation></semantics></math></span> לסירוגין. מכפלה דו-ספרתית מוחלפת בסכום ספרותיה (למשל 14 הופך ל-5). סוכמים את כל התוצאות; המספר תקין אם ורק אם הסכום מתחלק ב-10. הספרה האחרונה היא ספרת הביקורת.<br>שמונה הספרות הראשונות של מספר זהות הן <code class=\"tok\" dir=\"ltr\">03918264</code>. מהי ספרת הביקורת (הספרה התשיעית) שהופכת אותו לתקין?",
-   "explanationHtml": "הסכום המשוקלל של שמונה הספרות הוא 43. הספרה התשיעית מקבלת משקל 1, ולכן צריך להוסיף ספרה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>d</mi></mrow><annotation encoding=\"application/x-tex\">d</annotation></semantics></math></span> כך ש-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>43</mn><mo>+</mo><mi>d</mi></mrow><annotation encoding=\"application/x-tex\">43+d</annotation></semantics></math></span> יתחלק ב-10, כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>d</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">d=7</annotation></semantics></math></span>. התשובה <code class=\"tok\" dir=\"ltr\">3</code> היא השארית <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>43</mn><mtext> </mtext><mo lspace=\"0.22em\" rspace=\"0.22em\"><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">d</mi></mrow></mo><mtext> </mtext><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">43 \\bmod 10</annotation></semantics></math></span>: היא אומרת כמה \"עודף\" יש, לא כמה חסר. החישוב הנכון הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mn>10</mn><mo>−</mo><mn>43</mn><mtext> </mtext><mo lspace=\"0.22em\" rspace=\"0.22em\"><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">d</mi></mrow></mo><mtext> </mtext><mn>10</mn><mo stretchy=\"false\">)</mo><mtext> </mtext><mo lspace=\"0.22em\" rspace=\"0.22em\"><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">d</mi></mrow></mo><mtext> </mtext><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">(10 - 43 \\bmod 10) \\bmod 10</annotation></semantics></math></span>.",
+   "questionHtml": "<strong>האלגוריתם לבדיקת מספר תעודת זהות (9 ספרות):</strong> מכפילים את הספרות, משמאל לימין, במשקלים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1, 2, 1, 2, \\ldots, 1</annotation></semantics></math></span> לסירוגין. מכפלה דו-ספרתית מוחלפת בסכום ספרותיה (למשל 14 הופך ל-5). סוכמים את כל התוצאות; המספר תקין אם ורק אם הסכום מתחלק ב-10. הספרה האחרונה היא ספרת הביקורת.<br>שמונה הספרות הראשונות של מספר זהות הן <code class=\"tok\" dir=\"ltr\">01210121</code>. מהי ספרת הביקורת (הספרה התשיעית) שהופכת אותו לתקין?",
+   "explanationHtml": "הסכום המשוקלל של שמונה הספרות הוא 12. הספרה התשיעית מקבלת משקל 1, ולכן צריך להוסיף ספרה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>d</mi></mrow><annotation encoding=\"application/x-tex\">d</annotation></semantics></math></span> כך ש-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn><mo>+</mo><mi>d</mi></mrow><annotation encoding=\"application/x-tex\">12+d</annotation></semantics></math></span> יתחלק ב-10, כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>d</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">d=8</annotation></semantics></math></span>. התשובה <code class=\"tok\" dir=\"ltr\">2</code> היא השארית <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn><mtext> </mtext><mo lspace=\"0.22em\" rspace=\"0.22em\"><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">d</mi></mrow></mo><mtext> </mtext><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">12 \\bmod 10</annotation></semantics></math></span>: היא אומרת כמה \"עודף\" יש, לא כמה חסר. החישוב הנכון הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mn>10</mn><mo>−</mo><mn>12</mn><mtext> </mtext><mo lspace=\"0.22em\" rspace=\"0.22em\"><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">d</mi></mrow></mo><mtext> </mtext><mn>10</mn><mo stretchy=\"false\">)</mo><mtext> </mtext><mo lspace=\"0.22em\" rspace=\"0.22em\"><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">d</mi></mrow></mo><mtext> </mtext><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">(10 - 12 \\bmod 10) \\bmod 10</annotation></semantics></math></span>.",
    "pointsTotal": 0
   },
   {
@@ -978,7 +978,7 @@ window.OPEN_BANK = {
    "num": 12,
    "kind": "code",
    "topic": "algorithmic_problem",
-   "question": "**האלגוריתם לבדיקת מספר תעודת זהות (9 ספרות):** מכפילים את הספרות, משמאל לימין, במשקלים $1, 2, 1, 2, \\ldots, 1$ לסירוגין. מכפלה דו-ספרתית מוחלפת בסכום ספרותיה (למשל 14 הופך ל-5). סוכמים את כל התוצאות; המספר תקין אם ורק אם הסכום מתחלק ב-10. הספרה האחרונה היא ספרת הביקורת.\nכתבו פונקציה `is_valid_id(s)` שמקבלת מחרוזת `s` כפי שהמשתמש הקליד אותה ומחזירה `True` אם זהו מספר זהות תקין ו-`False` אחרת. אם `s` מכילה תו שאינו ספרה, או שהיא ריקה, או שיש בה יותר מ-9 ספרות, החזירו `False`. אם יש בה פחות מ-9 ספרות, השלימו אפסים מובילים. למשל `is_valid_id('39182647')` מחזירה `True` (כי `039182647` תקין), ו-`is_valid_id('12a456789')` מחזירה `False`.",
+   "question": "**האלגוריתם לבדיקת מספר תעודת זהות (9 ספרות):** מכפילים את הספרות, משמאל לימין, במשקלים $1, 2, 1, 2, \\ldots, 1$ לסירוגין. מכפלה דו-ספרתית מוחלפת בסכום ספרותיה (למשל 14 הופך ל-5). סוכמים את כל התוצאות; המספר תקין אם ורק אם הסכום מתחלק ב-10. הספרה האחרונה היא ספרת הביקורת.\nכתבו פונקציה `is_valid_id(s)` שמקבלת מחרוזת `s` כפי שהמשתמש הקליד אותה ומחזירה `True` אם זהו מספר זהות תקין ו-`False` אחרת. אם `s` מכילה תו שאינו ספרה, או שהיא ריקה, או שיש בה יותר מ-9 ספרות, החזירו `False`. אם יש בה פחות מ-9 ספרות, השלימו אפסים מובילים. למשל `is_valid_id('12101218')` מחזירה `True` (כי `012101218` תקין), ו-`is_valid_id('12a456789')` מחזירה `False`.",
    "official": false,
    "confidence": "high",
    "solution": "```python\ndef is_valid_id(s):\n    if not s.isdigit() or len(s) > 9:\n        return False\n    s = \"0\" * (9 - len(s)) + s\n    total = 0\n    for i in range(9):\n        d = int(s[i])\n        if i % 2 == 0:\n            p = d\n        else:\n            p = d * 2\n        p = p // 10 + p % 10\n        total = total + p\n    return total % 10 == 0\n```\nקודם מטפלים במקרי הקצה: `s.isdigit()` מחזירה `False` למחרוזת ריקה ולמחרוזת עם תו שאינו ספרה, ואורך גדול מ-9 נפסל. אחר כך משלימים אפסים מובילים ל-9 ספרות. בלולאה מחשבים לכל ספרה את התרומה: משקל 1 באינדקס זוגי ו-2 באינדקס אי-זוגי (האינדקס מתחיל ב-0), ומחליפים מכפלה דו-ספרתית בסכום ספרותיה בעזרת `p // 10 + p % 10`. בסוף בודקים התחלקות ב-10.",
@@ -1137,7 +1137,7 @@ window.OPEN_BANK = {
     },
     {
      "type": "choice",
-     "prompt": "מה ידפיס הקוד הבא, שמשתמש בפונקציה מהפתרון?\n```python\ndef is_valid_id(s):\n    if not s.isdigit() or len(s) > 9:\n        return False\n    s = \"0\" * (9 - len(s)) + s\n    total = 0\n    for i in range(9):\n        d = int(s[i])\n        if i % 2 == 0:\n            p = d\n        else:\n            p = d * 2\n        p = p // 10 + p % 10\n        total = total + p\n    return total % 10 == 0\n\nprint(is_valid_id('39182647'), is_valid_id('3918 2647'))\n```",
+     "prompt": "מה ידפיס הקוד הבא, שמשתמש בפונקציה מהפתרון?\n```python\ndef is_valid_id(s):\n    if not s.isdigit() or len(s) > 9:\n        return False\n    s = \"0\" * (9 - len(s)) + s\n    total = 0\n    for i in range(9):\n        d = int(s[i])\n        if i % 2 == 0:\n            p = d\n        else:\n            p = d * 2\n        p = p // 10 + p % 10\n        total = total + p\n    return total % 10 == 0\n\nprint(is_valid_id('12101218'), is_valid_id('1210 1218'))\n```",
      "options": [
       {
        "id": "a",
@@ -1165,9 +1165,9 @@ window.OPEN_BANK = {
       }
      ],
      "correctId": "c",
-     "explain": "`'39182647'` מורכבת מספרות בלבד ויש בה 8 ספרות, ולכן היא מושלמת ל-`039182647`, שסכומו המשוקלל 50, והתשובה `True`. בלי ההשלמה כל הספרות זזות מקום אחד ומקבלות משקל לא נכון, הסכום יוצא 34, ומכאן הטעות `False False`. `'3918 2647'` מכילה רווח, ו-`isdigit` מחזירה עליה `False`, ולכן הפונקציה מחזירה `False` לפני כל המרה ל-`int`, בלי שגיאה.",
-     "promptHtml": "מה ידפיס הקוד הבא, שמשתמש בפונקציה מהפתרון?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def is_valid_id(s):\n    if not s.isdigit() or len(s) &gt; 9:\n        return False\n    s = \"0\" * (9 - len(s)) + s\n    total = 0\n    for i in range(9):\n        d = int(s[i])\n        if i % 2 == 0:\n            p = d\n        else:\n            p = d * 2\n        p = p // 10 + p % 10\n        total = total + p\n    return total % 10 == 0\n\nprint(is_valid_id('39182647'), is_valid_id('3918 2647'))</code></pre>",
-     "explainHtml": "<code class=\"tok\" dir=\"ltr\">'39182647'</code> מורכבת מספרות בלבד ויש בה 8 ספרות, ולכן היא מושלמת ל-<code class=\"tok\" dir=\"ltr\">039182647</code>, שסכומו המשוקלל 50, והתשובה <code class=\"tok\" dir=\"ltr\">True</code>. בלי ההשלמה כל הספרות זזות מקום אחד ומקבלות משקל לא נכון, הסכום יוצא 34, ומכאן הטעות <code class=\"tok\" dir=\"ltr\">False False</code>. <code class=\"tok\" dir=\"ltr\">'3918 2647'</code> מכילה רווח, ו-<code class=\"tok\" dir=\"ltr\">isdigit</code> מחזירה עליה <code class=\"tok\" dir=\"ltr\">False</code>, ולכן הפונקציה מחזירה <code class=\"tok\" dir=\"ltr\">False</code> לפני כל המרה ל-<code class=\"tok\" dir=\"ltr\">int</code>, בלי שגיאה."
+     "explain": "`'12101218'` מורכבת מספרות בלבד ויש בה 8 ספרות, ולכן היא מושלמת ל-`012101218`, שסכומו המשוקלל 20, והתשובה `True`. בלי ההשלמה כל הספרות זזות מקום אחד ומקבלות משקל לא נכון, הסכום יוצא 19, ומכאן הטעות `False False`. `'1210 1218'` מכילה רווח, ו-`isdigit` מחזירה עליה `False`, ולכן הפונקציה מחזירה `False` לפני כל המרה ל-`int`, בלי שגיאה.",
+     "promptHtml": "מה ידפיס הקוד הבא, שמשתמש בפונקציה מהפתרון?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def is_valid_id(s):\n    if not s.isdigit() or len(s) &gt; 9:\n        return False\n    s = \"0\" * (9 - len(s)) + s\n    total = 0\n    for i in range(9):\n        d = int(s[i])\n        if i % 2 == 0:\n            p = d\n        else:\n            p = d * 2\n        p = p // 10 + p % 10\n        total = total + p\n    return total % 10 == 0\n\nprint(is_valid_id('12101218'), is_valid_id('1210 1218'))</code></pre>",
+     "explainHtml": "<code class=\"tok\" dir=\"ltr\">'12101218'</code> מורכבת מספרות בלבד ויש בה 8 ספרות, ולכן היא מושלמת ל-<code class=\"tok\" dir=\"ltr\">012101218</code>, שסכומו המשוקלל 20, והתשובה <code class=\"tok\" dir=\"ltr\">True</code>. בלי ההשלמה כל הספרות זזות מקום אחד ומקבלות משקל לא נכון, הסכום יוצא 19, ומכאן הטעות <code class=\"tok\" dir=\"ltr\">False False</code>. <code class=\"tok\" dir=\"ltr\">'1210 1218'</code> מכילה רווח, ו-<code class=\"tok\" dir=\"ltr\">isdigit</code> מחזירה עליה <code class=\"tok\" dir=\"ltr\">False</code>, ולכן הפונקציה מחזירה <code class=\"tok\" dir=\"ltr\">False</code> לפני כל המרה ל-<code class=\"tok\" dir=\"ltr\">int</code>, בלי שגיאה."
     }
    ],
    "stepsSource": "ai-verified",
@@ -1179,7 +1179,7 @@ window.OPEN_BANK = {
    "year": 2026,
    "source": "sample",
    "topicLabel": "בעיה אלגוריתמית ופתרון שיטתי",
-   "questionHtml": "<strong>האלגוריתם לבדיקת מספר תעודת זהות (9 ספרות):</strong> מכפילים את הספרות, משמאל לימין, במשקלים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1, 2, 1, 2, \\ldots, 1</annotation></semantics></math></span> לסירוגין. מכפלה דו-ספרתית מוחלפת בסכום ספרותיה (למשל 14 הופך ל-5). סוכמים את כל התוצאות; המספר תקין אם ורק אם הסכום מתחלק ב-10. הספרה האחרונה היא ספרת הביקורת.<br>כתבו פונקציה <code class=\"tok\" dir=\"ltr\">is_valid_id(s)</code> שמקבלת מחרוזת <code class=\"tok\" dir=\"ltr\">s</code> כפי שהמשתמש הקליד אותה ומחזירה <code class=\"tok\" dir=\"ltr\">True</code> אם זהו מספר זהות תקין ו-<code class=\"tok\" dir=\"ltr\">False</code> אחרת. אם <code class=\"tok\" dir=\"ltr\">s</code> מכילה תו שאינו ספרה, או שהיא ריקה, או שיש בה יותר מ-9 ספרות, החזירו <code class=\"tok\" dir=\"ltr\">False</code>. אם יש בה פחות מ-9 ספרות, השלימו אפסים מובילים. למשל <code class=\"tok\" dir=\"ltr\">is_valid_id('39182647')</code> מחזירה <code class=\"tok\" dir=\"ltr\">True</code> (כי <code class=\"tok\" dir=\"ltr\">039182647</code> תקין), ו-<code class=\"tok\" dir=\"ltr\">is_valid_id('12a456789')</code> מחזירה <code class=\"tok\" dir=\"ltr\">False</code>.",
+   "questionHtml": "<strong>האלגוריתם לבדיקת מספר תעודת זהות (9 ספרות):</strong> מכפילים את הספרות, משמאל לימין, במשקלים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1, 2, 1, 2, \\ldots, 1</annotation></semantics></math></span> לסירוגין. מכפלה דו-ספרתית מוחלפת בסכום ספרותיה (למשל 14 הופך ל-5). סוכמים את כל התוצאות; המספר תקין אם ורק אם הסכום מתחלק ב-10. הספרה האחרונה היא ספרת הביקורת.<br>כתבו פונקציה <code class=\"tok\" dir=\"ltr\">is_valid_id(s)</code> שמקבלת מחרוזת <code class=\"tok\" dir=\"ltr\">s</code> כפי שהמשתמש הקליד אותה ומחזירה <code class=\"tok\" dir=\"ltr\">True</code> אם זהו מספר זהות תקין ו-<code class=\"tok\" dir=\"ltr\">False</code> אחרת. אם <code class=\"tok\" dir=\"ltr\">s</code> מכילה תו שאינו ספרה, או שהיא ריקה, או שיש בה יותר מ-9 ספרות, החזירו <code class=\"tok\" dir=\"ltr\">False</code>. אם יש בה פחות מ-9 ספרות, השלימו אפסים מובילים. למשל <code class=\"tok\" dir=\"ltr\">is_valid_id('12101218')</code> מחזירה <code class=\"tok\" dir=\"ltr\">True</code> (כי <code class=\"tok\" dir=\"ltr\">012101218</code> תקין), ו-<code class=\"tok\" dir=\"ltr\">is_valid_id('12a456789')</code> מחזירה <code class=\"tok\" dir=\"ltr\">False</code>.",
    "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def is_valid_id(s):\n    if not s.isdigit() or len(s) &gt; 9:\n        return False\n    s = \"0\" * (9 - len(s)) + s\n    total = 0\n    for i in range(9):\n        d = int(s[i])\n        if i % 2 == 0:\n            p = d\n        else:\n            p = d * 2\n        p = p // 10 + p % 10\n        total = total + p\n    return total % 10 == 0</code></pre>קודם מטפלים במקרי הקצה: <code class=\"tok\" dir=\"ltr\">s.isdigit()</code> מחזירה <code class=\"tok\" dir=\"ltr\">False</code> למחרוזת ריקה ולמחרוזת עם תו שאינו ספרה, ואורך גדול מ-9 נפסל. אחר כך משלימים אפסים מובילים ל-9 ספרות. בלולאה מחשבים לכל ספרה את התרומה: משקל 1 באינדקס זוגי ו-2 באינדקס אי-זוגי (האינדקס מתחיל ב-0), ומחליפים מכפלה דו-ספרתית בסכום ספרותיה בעזרת <code class=\"tok\" dir=\"ltr\">p // 10 + p % 10</code>. בסוף בודקים התחלקות ב-10.",
    "pointsTotal": 15,
    "pitfallsHtml": [

@@ -297,38 +297,38 @@ window.COURSES = {
      },
      {
       "id": "C02-Q4",
-      "question": "האם מספר הזהות `997220033` תקין? בחרו את הסכום המשוקלל הנכון ואת המסקנה.",
+      "question": "האם מספר הזהות `987654324` תקין? בחרו את הסכום המשוקלל הנכון ואת המסקנה.",
       "options": [
        {
         "id": "a",
-        "value": "סכום 38, לא תקין",
+        "value": "סכום 48, לא תקין",
         "type": "text",
-        "html": "סכום 38, לא תקין"
+        "html": "סכום 48, לא תקין"
        },
        {
         "id": "b",
-        "value": "סכום 39, לא תקין",
-        "type": "text",
-        "html": "סכום 39, לא תקין"
-       },
-       {
-        "id": "c",
         "value": "סכום 49, לא תקין",
         "type": "text",
         "html": "סכום 49, לא תקין"
        },
        {
-        "id": "d",
-        "value": "סכום 40, תקין",
+        "id": "c",
+        "value": "סכום 68, לא תקין",
         "type": "text",
-        "html": "סכום 40, תקין"
+        "html": "סכום 68, לא תקין"
+       },
+       {
+        "id": "d",
+        "value": "סכום 50, תקין",
+        "type": "text",
+        "html": "סכום 50, תקין"
        }
       ],
       "correctId": "d",
-      "explanation": "התרומות: $9, 9, 7, 4, 2, 0, 0, 6, 3$ (כי $9 \\cdot 2 = 18 \\to 9$), והסכום 40 מתחלק ב-10. סכום 49 יוצא כששוכחים להחליף את 18 ב-9, סכום 39 כשלוקחים רק את ספרת האחדות של 18, וסכום 38 כשמתחילים במשקל 2 במקום 1.",
+      "explanation": "התרומות: $9, 7, 7, 3, 5, 8, 3, 4, 4$ (כי $8 \\cdot 2 = 16 \\to 7$ ו-$6 \\cdot 2 = 12 \\to 3$), והסכום 50 מתחלק ב-10. סכום 68 יוצא כששוכחים להחליף את 16 ב-7 ואת 12 ב-3, סכום 48 כשלוקחים רק את ספרת האחדות שלהם, וסכום 49 כשמתחילים במשקל 2 במקום 1.",
       "recap": "סכום שמתחלק ב-10 = תקין.",
-      "questionHtml": "האם מספר הזהות <code class=\"tok\" dir=\"ltr\">997220033</code> תקין? בחרו את הסכום המשוקלל הנכון ואת המסקנה.",
-      "explanationHtml": "התרומות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn><mo separator=\"true\">,</mo><mn>9</mn><mo separator=\"true\">,</mo><mn>7</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>6</mn><mo separator=\"true\">,</mo><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">9, 9, 7, 4, 2, 0, 0, 6, 3</annotation></semantics></math></span> (כי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn><mo>⋅</mo><mn>2</mn><mo>=</mo><mn>18</mn><mo>→</mo><mn>9</mn></mrow><annotation encoding=\"application/x-tex\">9 \\cdot 2 = 18 \\to 9</annotation></semantics></math></span>), והסכום 40 מתחלק ב-10. סכום 49 יוצא כששוכחים להחליף את 18 ב-9, סכום 39 כשלוקחים רק את ספרת האחדות של 18, וסכום 38 כשמתחילים במשקל 2 במקום 1.",
+      "questionHtml": "האם מספר הזהות <code class=\"tok\" dir=\"ltr\">987654324</code> תקין? בחרו את הסכום המשוקלל הנכון ואת המסקנה.",
+      "explanationHtml": "התרומות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn><mo separator=\"true\">,</mo><mn>7</mn><mo separator=\"true\">,</mo><mn>7</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>5</mn><mo separator=\"true\">,</mo><mn>8</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">9, 7, 7, 3, 5, 8, 3, 4, 4</annotation></semantics></math></span> (כי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn><mo>⋅</mo><mn>2</mn><mo>=</mo><mn>16</mn><mo>→</mo><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">8 \\cdot 2 = 16 \\to 7</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn><mo>⋅</mo><mn>2</mn><mo>=</mo><mn>12</mn><mo>→</mo><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">6 \\cdot 2 = 12 \\to 3</annotation></semantics></math></span>), והסכום 50 מתחלק ב-10. סכום 68 יוצא כששוכחים להחליף את 16 ב-7 ואת 12 ב-3, סכום 48 כשלוקחים רק את ספרת האחדות שלהם, וסכום 49 כשמתחילים במשקל 2 במקום 1.",
       "recapHtml": "סכום שמתחלק ב-10 = תקין."
      },
      {
@@ -514,12 +514,12 @@ window.COURSES = {
       "id": "C03-Q6",
       "step": {
        "type": "numeric",
-       "prompt": "מהי ספרת הביקורת החסרה עבור 8 הספרות `20481632`?",
-       "answer": 6,
+       "prompt": "מהי ספרת הביקורת החסרה עבור 8 הספרות `12481632` (החזקות של 2: 1, 2, 4, 8, 16, 32)?",
+       "answer": 3,
        "tol": 0,
-       "explain": "התרומות: $2, 0, 4, 7, 1, 3, 3, 4$ ($16 \\to 7$ ו-$12 \\to 3$), הסכום 24, וחסרים 6 עד 30. המספר המלא `204816326` תקין.",
-       "promptHtml": "מהי ספרת הביקורת החסרה עבור 8 הספרות <code class=\"tok\" dir=\"ltr\">20481632</code>?",
-       "explainHtml": "התרומות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>7</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">2, 0, 4, 7, 1, 3, 3, 4</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16</mn><mo>→</mo><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">16 \\to 7</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn><mo>→</mo><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">12 \\to 3</annotation></semantics></math></span>), הסכום 24, וחסרים 6 עד 30. המספר המלא <code class=\"tok\" dir=\"ltr\">204816326</code> תקין."
+       "explain": "התרומות: $1, 4, 4, 7, 1, 3, 3, 4$ ($16 \\to 7$ ו-$12 \\to 3$), הסכום 27, וחסרים 3 עד 30. המספר המלא `124816323` תקין.",
+       "promptHtml": "מהי ספרת הביקורת החסרה עבור 8 הספרות <code class=\"tok\" dir=\"ltr\">12481632</code> (החזקות של 2: 1, 2, 4, 8, 16, 32)?",
+       "explainHtml": "התרומות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>7</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">1, 4, 4, 7, 1, 3, 3, 4</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16</mn><mo>→</mo><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">16 \\to 7</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn><mo>→</mo><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">12 \\to 3</annotation></semantics></math></span>), הסכום 27, וחסרים 3 עד 30. המספר המלא <code class=\"tok\" dir=\"ltr\">124816323</code> תקין."
       },
       "recap": "מחשבים S ומשלימים לכפולה הבאה של 10.",
       "recapHtml": "מחשבים S ומשלימים לכפולה הבאה של 10."
