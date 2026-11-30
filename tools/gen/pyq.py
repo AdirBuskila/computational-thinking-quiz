@@ -23,6 +23,8 @@ Claim types (checked by tools/verify/check.py):
   fill     {lines, blank, options, correct, tests, target} the correct fill passes, every wrong fill fails
   order    {lines, tests, target}                          the lines in stored order pass the tests
   growth   {count, cls, ns?, target}                       count(n) grows like cls (1, log n, n, n log n, n^2, n^3, 2^n)
+  `tests` everywhere may also be a list of (stdin, expected_stdout) pairs: the code is then run as a plain
+           script (input -> loop -> print) once per pair and must print exactly the expected lines.
   concept  {why}                                          not executable (definitions, AI dialogue): reviewed by hand
 """
 import json

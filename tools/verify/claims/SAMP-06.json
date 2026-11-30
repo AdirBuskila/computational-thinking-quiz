@@ -157,7 +157,36 @@
   {
    "type": "tests",
    "code": null,
-   "tests": "assert is_palindrome(\"abba\")\nassert is_palindrome(\"racecar\")\nassert not is_palindrome(\"abca\")\nassert is_palindrome(\"\")\nassert is_palindrome(\"x\")\nassert not is_palindrome(\"ab\")",
+   "tests": [
+    [
+     "abba\n",
+     "True"
+    ],
+    [
+     "racecar\n",
+     "True"
+    ],
+    [
+     "abca\n",
+     "False"
+    ],
+    [
+     "\n",
+     "True"
+    ],
+    [
+     "x\n",
+     "True"
+    ],
+    [
+     "ab\n",
+     "False"
+    ],
+    [
+     "Abba\n",
+     "False"
+    ]
+   ],
    "target": "solution"
   },
   {
@@ -170,36 +199,95 @@
   {
    "type": "fill",
    "lines": [
-    "def is_palindrome(s):",
-    "    for i in range(len(s) // 2):",
+    "s = input()",
+    "result = True",
+    "for i in range(len(s) // 2):",
     "___",
-    "            return False",
-    "    return True"
+    "        result = False",
+    "print(result)"
    ],
-   "blank": 2,
-   "right": "        if s[i] != s[len(s) - 1 - i]:",
+   "blank": 3,
+   "right": "    if s[i] != s[len(s) - 1 - i]:",
    "wrong": [
-    "        if s[i] != s[len(s) - i]:",
-    "        if s[i] == s[len(s) - 1 - i]:",
-    "        if s[i] != s[i + 1]:"
+    "    if s[i] != s[len(s) - i]:",
+    "    if s[i] == s[len(s) - 1 - i]:",
+    "    if s[i] != s[i + 1]:"
    ],
-   "tests": "assert is_palindrome(\"abba\")\nassert is_palindrome(\"racecar\")\nassert not is_palindrome(\"abca\")\nassert is_palindrome(\"\")\nassert is_palindrome(\"x\")\nassert not is_palindrome(\"ab\")",
+   "tests": [
+    [
+     "abba\n",
+     "True"
+    ],
+    [
+     "racecar\n",
+     "True"
+    ],
+    [
+     "abca\n",
+     "False"
+    ],
+    [
+     "\n",
+     "True"
+    ],
+    [
+     "x\n",
+     "True"
+    ],
+    [
+     "ab\n",
+     "False"
+    ],
+    [
+     "Abba\n",
+     "False"
+    ]
+   ],
    "target": "step:1"
   },
   {
    "type": "stdout",
-   "code": "def is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n    return True\n\nprint(is_palindrome(\"Abba\"), is_palindrome(\"abba\"), is_palindrome(\"\"))",
-   "stdin": "",
+   "code": "s = input()\nresult = True\nfor i in range(len(s) // 2):\n    if s[i] != s[len(s) - 1 - i]:\n        result = False\nprint(result)",
+   "stdin": "Abba\n",
    "fmt": "code",
    "shown": true,
    "target": "step:2"
   },
   {
    "type": "findbug",
-   "code": "def is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n        return True",
-   "line": 5,
-   "fix": "    return True",
-   "tests": "assert is_palindrome(\"abba\")\nassert is_palindrome(\"racecar\")\nassert not is_palindrome(\"abca\")\nassert is_palindrome(\"\")\nassert is_palindrome(\"x\")\nassert not is_palindrome(\"ab\")",
+   "code": "s = input()\nresult = True\nfor i in range(len(s) // 2):\n    if s[i] != s[len(s) - 1 - i]:\n        result = False\n    print(result)",
+   "line": 6,
+   "fix": "print(result)",
+   "tests": [
+    [
+     "abba\n",
+     "True"
+    ],
+    [
+     "racecar\n",
+     "True"
+    ],
+    [
+     "abca\n",
+     "False"
+    ],
+    [
+     "\n",
+     "True"
+    ],
+    [
+     "x\n",
+     "True"
+    ],
+    [
+     "ab\n",
+     "False"
+    ],
+    [
+     "Abba\n",
+     "False"
+    ]
+   ],
    "target": "step:3"
   }
  ],
@@ -207,7 +295,28 @@
   {
    "type": "tests",
    "code": null,
-   "tests": "assert count_vowels(\"Apple\") == 2\nassert count_vowels(\"\") == 0\nassert count_vowels(\"rhythm\") == 0\nassert count_vowels(\"EDUCATION\") == 5",
+   "tests": [
+    [
+     "Apple\n",
+     "2"
+    ],
+    [
+     "\n",
+     "0"
+    ],
+    [
+     "rhythm\n",
+     "0"
+    ],
+    [
+     "EDUCATION\n",
+     "5"
+    ],
+    [
+     "Banana Split\n",
+     "4"
+    ]
+   ],
    "target": "solution"
   },
   {
@@ -220,10 +329,31 @@
   },
   {
    "type": "findbug",
-   "code": "def count_vowels(s):\n    count = 0\n    for ch in s:\n        if ch in \"aeiou\":\n            count += 1\n    return count",
+   "code": "s = input()\ncount = 0\nfor ch in s:\n    if ch in \"aeiou\":\n        count += 1\nprint(count)",
    "line": 4,
-   "fix": "        if ch.lower() in \"aeiou\":",
-   "tests": "assert count_vowels(\"Apple\") == 2\nassert count_vowels(\"\") == 0\nassert count_vowels(\"rhythm\") == 0\nassert count_vowels(\"EDUCATION\") == 5",
+   "fix": "    if ch.lower() in \"aeiou\":",
+   "tests": [
+    [
+     "Apple\n",
+     "2"
+    ],
+    [
+     "\n",
+     "0"
+    ],
+    [
+     "rhythm\n",
+     "0"
+    ],
+    [
+     "EDUCATION\n",
+     "5"
+    ],
+    [
+     "Banana Split\n",
+     "4"
+    ]
+   ],
    "target": "step:1"
   },
   {
@@ -238,13 +368,42 @@
   {
    "type": "tests",
    "code": null,
-   "tests": "assert longest_run(\"\") == 0\nassert longest_run(\"a\") == 1\nassert longest_run(\"aabbb\") == 3\nassert longest_run(\"abb\") == 2\nassert longest_run(\"abab\") == 1\nassert longest_run(\"aaab\") == 3\nassert longest_run(\"abbb\") == 3",
+   "tests": [
+    [
+     "\n",
+     "0"
+    ],
+    [
+     "a\n",
+     "1"
+    ],
+    [
+     "aabbb\n",
+     "3"
+    ],
+    [
+     "abb\n",
+     "2"
+    ],
+    [
+     "abab\n",
+     "1"
+    ],
+    [
+     "aaab\n",
+     "3"
+    ],
+    [
+     "abbb\n",
+     "3"
+    ]
+   ],
    "target": "solution"
   },
   {
    "type": "stdout",
-   "code": "def longest_run(s):\n    if s == \"\":\n        return 0\n    best = 1\n    cur = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            cur += 1\n        else:\n            cur = 1\n        if cur > best:\n            best = cur\n    return best\n\nprint(longest_run(\"xxyyyyxx\"), longest_run(\"abcd\"))",
-   "stdin": "",
+   "code": "s = input()\nbest = 1\ncur = 1\nif s == \"\":\n    best = 0\nfor i in range(1, len(s)):\n    if s[i] == s[i - 1]:\n        cur += 1\n    else:\n        cur = 1\n    if cur > best:\n        best = cur\nprint(best)",
+   "stdin": "xxyyyyxx\n",
    "fmt": "code",
    "shown": true,
    "target": "step:0"
@@ -252,28 +411,57 @@
   {
    "type": "fill",
    "lines": [
-    "def longest_run(s):",
-    "    if s == \"\":",
-    "        return 0",
-    "    best = 1",
-    "    cur = 1",
-    "    for i in range(1, len(s)):",
-    "        if s[i] == s[i - 1]:",
-    "            cur += 1",
-    "        else:",
+    "s = input()",
+    "best = 1",
+    "cur = 1",
+    "if s == \"\":",
+    "    best = 0",
+    "for i in range(1, len(s)):",
+    "    if s[i] == s[i - 1]:",
+    "        cur += 1",
+    "    else:",
     "___",
-    "        if cur > best:",
-    "            best = cur",
-    "    return best"
+    "    if cur > best:",
+    "        best = cur",
+    "print(best)"
    ],
    "blank": 9,
-   "right": "            cur = 1",
+   "right": "        cur = 1",
    "wrong": [
-    "            cur = 0",
-    "            best = 1",
-    "            cur += 1"
+    "        cur = 0",
+    "        best = 1",
+    "        cur += 1"
    ],
-   "tests": "assert longest_run(\"\") == 0\nassert longest_run(\"a\") == 1\nassert longest_run(\"aabbb\") == 3\nassert longest_run(\"abb\") == 2\nassert longest_run(\"abab\") == 1\nassert longest_run(\"aaab\") == 3",
+   "tests": [
+    [
+     "\n",
+     "0"
+    ],
+    [
+     "a\n",
+     "1"
+    ],
+    [
+     "aabbb\n",
+     "3"
+    ],
+    [
+     "abb\n",
+     "2"
+    ],
+    [
+     "abab\n",
+     "1"
+    ],
+    [
+     "aaab\n",
+     "3"
+    ],
+    [
+     "abbb\n",
+     "3"
+    ]
+   ],
    "target": "step:1"
   },
   {
@@ -287,13 +475,34 @@
   {
    "type": "tests",
    "code": null,
-   "tests": "assert max_window_sum(\"3172946\", 3) == 19\nassert max_window_sum(\"90001\", 2) == 9\nassert max_window_sum(\"5\", 1) == 5\nassert max_window_sum(\"12345\", 5) == 15\nassert max_window_sum(\"1119\", 2) == 10",
+   "tests": [
+    [
+     "3172946\n3\n",
+     "19"
+    ],
+    [
+     "90001\n2\n",
+     "9"
+    ],
+    [
+     "5\n1\n",
+     "5"
+    ],
+    [
+     "12345\n5\n",
+     "15"
+    ],
+    [
+     "1119\n2\n",
+     "10"
+    ]
+   ],
    "target": "solution"
   },
   {
    "type": "stdout",
-   "code": "def max_window_sum(digits, k):\n    total = 0\n    for i in range(k):\n        total += int(digits[i])\n    best = total\n    for i in range(k, len(digits)):\n        total = total + int(digits[i]) - int(digits[i - k])\n        if total > best:\n            best = total\n    return best\n\nprint(max_window_sum(\"40817263\", 3))",
-   "stdin": "",
+   "code": "digits = input()\nk = int(input())\ntotal = 0\nfor i in range(k):\n    total += int(digits[i])\nbest = total\nfor i in range(k, len(digits)):\n    total = total + int(digits[i]) - int(digits[i - k])\n    if total > best:\n        best = total\nprint(best)",
+   "stdin": "40817263\n3\n",
    "fmt": "number",
    "target": "step:0"
   },
@@ -306,25 +515,47 @@
   {
    "type": "fill",
    "lines": [
-    "def max_window_sum(digits, k):",
-    "    total = 0",
-    "    for i in range(k):",
-    "        total += int(digits[i])",
-    "    best = total",
-    "    for i in range(k, len(digits)):",
+    "digits = input()",
+    "k = int(input())",
+    "total = 0",
+    "for i in range(k):",
+    "    total += int(digits[i])",
+    "best = total",
+    "for i in range(k, len(digits)):",
     "___",
-    "        if total > best:",
-    "            best = total",
-    "    return best"
+    "    if total > best:",
+    "        best = total",
+    "print(best)"
    ],
-   "blank": 6,
-   "right": "        total = total + int(digits[i]) - int(digits[i - k])",
+   "blank": 7,
+   "right": "    total = total + int(digits[i]) - int(digits[i - k])",
    "wrong": [
-    "        total = total + int(digits[i]) - int(digits[i - k + 1])",
-    "        total = total + int(digits[i]) - int(digits[i - 1])",
-    "        total = total + int(digits[i])"
+    "    total = total + int(digits[i]) - int(digits[i - k + 1])",
+    "    total = total + int(digits[i]) - int(digits[i - 1])",
+    "    total = total + int(digits[i])"
    ],
-   "tests": "assert max_window_sum(\"3172946\", 3) == 19\nassert max_window_sum(\"90001\", 2) == 9\nassert max_window_sum(\"5\", 1) == 5\nassert max_window_sum(\"12345\", 5) == 15\nassert max_window_sum(\"1119\", 2) == 10",
+   "tests": [
+    [
+     "3172946\n3\n",
+     "19"
+    ],
+    [
+     "90001\n2\n",
+     "9"
+    ],
+    [
+     "5\n1\n",
+     "5"
+    ],
+    [
+     "12345\n5\n",
+     "15"
+    ],
+    [
+     "1119\n2\n",
+     "10"
+    ]
+   ],
    "target": "step:2"
   },
   {
@@ -339,12 +570,33 @@
   {
    "type": "tests",
    "code": null,
-   "tests": "assert count_overlapping(\"aaaa\", \"aa\") == 3\nassert count_overlapping(\"banana\", \"ana\") == 2\nassert count_overlapping(\"abc\", \"abcd\") == 0\nassert count_overlapping(\"abab\", \"ab\") == 2\nassert count_overlapping(\"xyz\", \"z\") == 1",
+   "tests": [
+    [
+     "aaaa\naa\n",
+     "3"
+    ],
+    [
+     "banana\nana\n",
+     "2"
+    ],
+    [
+     "abc\nabcd\n",
+     "0"
+    ],
+    [
+     "abab\nab\n",
+     "2"
+    ],
+    [
+     "xyz\nz\n",
+     "1"
+    ]
+   ],
    "target": "solution"
   },
   {
    "type": "stdout",
-   "code": "def count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i + len(sub)] == sub:\n            count += 1\n    return count\n\nprint(\"aaaa\".count(\"aa\"), count_overlapping(\"aaaa\", \"aa\"))",
+   "code": "s = \"aaaa\"\nsub = \"aa\"\ncount = 0\nfor i in range(len(s) - len(sub) + 1):\n    if s[i:i + len(sub)] == sub:\n        count += 1\nprint(s.count(sub), count)",
    "stdin": "",
    "fmt": "code",
    "shown": true,
@@ -360,29 +612,72 @@
   {
    "type": "fill",
    "lines": [
-    "def count_overlapping(s, sub):",
-    "    count = 0",
+    "s = input()",
+    "sub = input()",
+    "count = 0",
     "___",
-    "        if s[i:i + len(sub)] == sub:",
-    "            count += 1",
-    "    return count"
+    "    if s[i:i + len(sub)] == sub:",
+    "        count += 1",
+    "print(count)"
    ],
-   "blank": 2,
-   "right": "    for i in range(len(s) - len(sub) + 1):",
+   "blank": 3,
+   "right": "for i in range(len(s) - len(sub) + 1):",
    "wrong": [
-    "    for i in range(len(s) - len(sub)):",
-    "    for i in range(len(sub)):",
-    "    for i in range(1, len(s) - len(sub) + 1):"
+    "for i in range(len(s) - len(sub)):",
+    "for i in range(len(sub)):",
+    "for i in range(1, len(s) - len(sub) + 1):"
    ],
-   "tests": "assert count_overlapping(\"aaaa\", \"aa\") == 3\nassert count_overlapping(\"banana\", \"ana\") == 2\nassert count_overlapping(\"abc\", \"abcd\") == 0\nassert count_overlapping(\"abab\", \"ab\") == 2\nassert count_overlapping(\"xyz\", \"z\") == 1",
+   "tests": [
+    [
+     "aaaa\naa\n",
+     "3"
+    ],
+    [
+     "banana\nana\n",
+     "2"
+    ],
+    [
+     "abc\nabcd\n",
+     "0"
+    ],
+    [
+     "abab\nab\n",
+     "2"
+    ],
+    [
+     "xyz\nz\n",
+     "1"
+    ]
+   ],
    "target": "step:2"
   },
   {
    "type": "findbug",
-   "code": "def count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i + len(sub) - 1] == sub:\n            count += 1\n    return count",
-   "line": 4,
-   "fix": "        if s[i:i + len(sub)] == sub:",
-   "tests": "assert count_overlapping(\"aaaa\", \"aa\") == 3\nassert count_overlapping(\"banana\", \"ana\") == 2\nassert count_overlapping(\"abc\", \"abcd\") == 0\nassert count_overlapping(\"abab\", \"ab\") == 2\nassert count_overlapping(\"xyz\", \"z\") == 1",
+   "code": "s = input()\nsub = input()\ncount = 0\nfor i in range(len(s) - len(sub) + 1):\n    if s[i:i + len(sub) - 1] == sub:\n        count += 1\nprint(count)",
+   "line": 5,
+   "fix": "    if s[i:i + len(sub)] == sub:",
+   "tests": [
+    [
+     "aaaa\naa\n",
+     "3"
+    ],
+    [
+     "banana\nana\n",
+     "2"
+    ],
+    [
+     "abc\nabcd\n",
+     "0"
+    ],
+    [
+     "abab\nab\n",
+     "2"
+    ],
+    [
+     "xyz\nz\n",
+     "1"
+    ]
+   ],
    "target": "step:3"
   }
  ]

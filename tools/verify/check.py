@@ -68,6 +68,21 @@ def fit_growth(count_code, ns):
     return best, f"counts={counts}"
 
 
+def run_tests(code, tests, timeout=20):
+    """tests is either a string of asserts appended to code, or a list of [stdin, expected_stdout] cases for a
+    plain script (input -> loop -> print): every case must print exactly the expected lines. A failure comes back
+    as a RunResult whose exc is set (Mismatch when the output differs)."""
+    if isinstance(tests, str):
+        return pyrun.run(code + "\n\n" + tests, timeout=timeout)
+    for stdin, want in tests:
+        r = pyrun.run(code, stdin, timeout=timeout)
+        if r.exc:
+            return r
+        if pyrun.lines_of(r.stdout) != pyrun.lines_of(want):
+            return pyrun.RunResult(r.stdout, "Mismatch", f"stdin {stdin!r}: printed {r.stdout!r}, expected {want!r}")
+    return pyrun.RunResult("", None, "")
+
+
 class Checker:
     def __init__(self):
         self.fail, self.n_claims, self.n_run, self.by_type = [], 0, 0, {}
@@ -135,18 +150,18 @@ class Checker:
                 if len(m) != 1:
                     return self.F(where, f"tests claim needs exactly one python fence in the solution (found {len(m)})")
                 code = m[0]
-            res = pyrun.run(code + "\n\n" + c["tests"])
+            res = run_tests(code, c["tests"])
             if res.exc:
                 self.F(where, f"solution + tests raised {res.exc}: {a(res.stderr.strip().splitlines()[-1:] )}")
         elif t == "findbug":
             lines = c["code"].split("\n")
             ln = c["line"]
-            bad = pyrun.run(c["code"] + "\n\n" + c["tests"], timeout=10)
+            bad = run_tests(c["code"], c["tests"], timeout=10)
             if not bad.exc:
                 self.F(where, "the buggy version passes the tests (the bug is not observable)")
             fixed = lines[:]
             fixed[ln - 1] = c["fix"]
-            good = pyrun.run("\n".join(fixed) + "\n\n" + c["tests"])
+            good = run_tests("\n".join(fixed), c["tests"])
             if good.exc:
                 self.F(where, f"the fixed version fails the tests: {good.exc} {a(good.stderr.strip().splitlines()[-1:])}")
             if kind == "answer":
@@ -160,7 +175,7 @@ class Checker:
             def run_with(v):
                 ls = lines[:]
                 ls[b] = v
-                return pyrun.run("\n".join(ls) + "\n\n" + c["tests"], timeout=10)
+                return run_tests("\n".join(ls), c["tests"], timeout=10)
             r = run_with(c["right"])
             if r.exc:
                 self.F(where, f"the right fill fails the tests: {r.exc} {a(r.stderr.strip().splitlines()[-1:])}")
@@ -172,7 +187,7 @@ class Checker:
         elif t == "order":
             if item.get("lines") != c["lines"]:
                 self.F(where, "step lines differ from the claim")
-            r = pyrun.run("\n".join(c["lines"]) + "\n\n" + c["tests"])
+            r = run_tests("\n".join(c["lines"]), c["tests"])
             if r.exc:
                 self.F(where, f"lines in stored order fail the tests: {r.exc} {a(r.stderr.strip().splitlines()[-1:])}")
         elif t == "growth":

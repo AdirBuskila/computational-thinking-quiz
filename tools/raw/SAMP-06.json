@@ -552,10 +552,10 @@
    "num": 18,
    "kind": "code",
    "topic": "for_strings",
-   "question": "כתבו פונקציה `is_palindrome(s)` שמחזירה `True` אם המחרוזת `s` נקראת אותו דבר משני הכיוונים, ו-`False` אחרת. השתמשו בלולאת `for` שמשווה תווים נגדיים (בלי `s[::-1]`). מחרוזת ריקה ומחרוזת בת תו אחד הן פלינדרום.",
+   "question": "כתבו תוכנית שקוראת מחרוזת `s` מהמשתמש ומדפיסה `True` אם היא נקראת אותו דבר משני הכיוונים, ו-`False` אחרת. השתמשו בלולאת `for` שמשווה תווים נגדיים (בלי `s[::-1]`). מחרוזת ריקה ומחרוזת בת תו אחד הן פלינדרום.",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n    return True\n```\nמשווים את התו ה-`i` מההתחלה לתו ה-`i` מהסוף. מספיק לעבור על החצי הראשון. ברגע שנמצא זוג שונה אפשר להחזיר `False`; רק אחרי שכל הזוגות שווים מחזירים `True`. במחרוזת ריקה או בת תו אחד הלולאה לא רצה ומוחזר `True`.",
+   "solution": "```python\ns = input()\nresult = True\nfor i in range(len(s) // 2):\n    if s[i] != s[len(s) - 1 - i]:\n        result = False\nprint(result)\n```\nמשווים את התו ה-`i` מההתחלה לתו ה-`i` מהסוף. מספיק לעבור על החצי הראשון. `result` מתחיל כ-`True`, וכל זוג שונה מוריד אותו ל-`False`. מדפיסים רק **אחרי** הלולאה, כשכל הזוגות נבדקו. במחרוזת ריקה או בת תו אחד הלולאה לא רצה ומודפס `True`.",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -567,20 +567,20 @@
      "points": 4
     },
     {
-     "text": "`return False` בתוך הלולאה ו-`return True` אחריה",
+     "text": "דגל שמתחיל כ-`True`, יורד ל-`False` בזוג שונה, ומודפס אחרי הלולאה",
      "points": 3
     }
    ],
    "rubricSource": "ai-verified",
    "pitfalls": [
-    "`return True` בתוך הלולאה מחליט אחרי זוג אחד.",
+    "הדפסה בתוך הלולאה מחליטה אחרי כל זוג במקום אחרי כולם.",
     "`s[len(s) - i]` במקום `s[len(s) - 1 - i]` חורג מהטווח.",
     "שכחת מקרי הקצה: מחרוזת ריקה או בת תו אחד."
    ],
    "steps": [
     {
      "type": "numeric",
-     "prompt": "כמה סיבובים תבצע הלולאה בקריאה `is_palindrome(\"racecar\")`?",
+     "prompt": "כמה סיבובים תבצע הלולאה עבור הקלט `racecar`?",
      "answer": 3,
      "tol": 0,
      "explain": "`len(s) // 2` הוא `7 // 2 = 3`: משווים את הזוגות `(0, 6)`, `(1, 5)`, `(2, 4)`. התו האמצעי (אינדקס 3) אינו צריך השוואה."
@@ -589,33 +589,34 @@
      "type": "fillblank",
      "prompt": "השלימו את התנאי.",
      "lines": [
-      "def is_palindrome(s):",
-      "    for i in range(len(s) // 2):",
+      "s = input()",
+      "result = True",
+      "for i in range(len(s) // 2):",
       "___",
-      "            return False",
-      "    return True"
+      "        result = False",
+      "print(result)"
      ],
-     "blankIndex": 2,
+     "blankIndex": 3,
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "        if s[i] == s[len(s) - 1 - i]:"
+       "value": "    if s[i] == s[len(s) - 1 - i]:"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "        if s[i] != s[i + 1]:"
+       "value": "    if s[i] != s[i + 1]:"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "        if s[i] != s[len(s) - i]:"
+       "value": "    if s[i] != s[len(s) - i]:"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "        if s[i] != s[len(s) - 1 - i]:"
+       "value": "    if s[i] != s[len(s) - 1 - i]:"
       }
      ],
      "correctId": "d",
@@ -624,45 +625,46 @@
     },
     {
      "type": "choice",
-     "prompt": "מה ידפיס הקוד הבא?\n```python\ndef is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n    return True\n\nprint(is_palindrome(\"Abba\"), is_palindrome(\"abba\"), is_palindrome(\"\"))\n```",
+     "prompt": "מה ידפיס הפתרון עבור הקלט `Abba`?\n```python\ns = input()\nresult = True\nfor i in range(len(s) // 2):\n    if s[i] != s[len(s) - 1 - i]:\n        result = False\nprint(result)\n```",
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "`False True False`"
+       "value": "שגיאה: `IndexError`"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "`False True True`"
+       "value": "`False`"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "`True True True`"
+       "value": "`True`"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "`True True False`"
+       "value": "(אין פלט)"
       }
      ],
      "correctId": "b",
-     "explain": "`A` ו-`a` הם תווים שונים, ולכן `\"Abba\"` אינו פלינדרום לפי הפונקציה. במחרוזת הריקה הלולאה לא רצה (`range(0)` ריק) ומוחזר `True`: מקרה קצה שכדאי לבדוק תמיד."
+     "explain": "`A` ו-`a` הם תווים שונים, ולכן כבר הזוג הראשון (`s[0]` מול `s[3]`) מוריד את `result` ל-`False`. שימו לב גם למקרה הקצה של מחרוזת ריקה: `range(0)` ריק, הלולאה לא רצה ומודפס `True`."
     },
     {
      "type": "findbug",
-     "prompt": "בגרסה הבאה הפונקציה מחזירה `True` עבור `\"abca\"`. באיזו שורה הבאג?",
+     "prompt": "בגרסה הבאה, עבור הקלט `abca` מודפסות שתי שורות: `True` ואז `False`. באיזו שורה הבאג?",
      "lines": [
-      "def is_palindrome(s):",
-      "    for i in range(len(s) // 2):",
-      "        if s[i] != s[len(s) - 1 - i]:",
-      "            return False",
-      "        return True"
+      "s = input()",
+      "result = True",
+      "for i in range(len(s) // 2):",
+      "    if s[i] != s[len(s) - 1 - i]:",
+      "        result = False",
+      "    print(result)"
      ],
-     "bugIndex": 4,
+     "bugIndex": 5,
      "code": true,
-     "explain": "`return True` מוזח בתוך הלולאה, ולכן הפונקציה חוזרת כבר אחרי הזוג הראשון (`a` מול `a`). \"פלינדרום\" אפשר לקבוע רק אחרי שכל הזוגות נבדקו, כלומר **אחרי** הלולאה. זה באג נפוץ גם בקוד שכלי AI מייצר."
+     "explain": "`print(result)` מוזח בתוך הלולאה, ולכן מודפסת החלטה אחרי כל זוג (ועבור מחרוזת ריקה לא מודפס כלום). \"פלינדרום\" אפשר לקבוע רק אחרי שכל הזוגות נבדקו, כלומר **אחרי** הלולאה. זה באג נפוץ גם בקוד שכלי AI מייצר."
     }
    ],
    "stepsSource": "ai-verified",
@@ -672,10 +674,10 @@
    "num": 19,
    "kind": "code",
    "topic": "for_strings",
-   "question": "כתבו פונקציה `count_vowels(s)` שמחזירה כמה תנועות באנגלית (`a`, `e`, `i`, `o`, `u`) יש במחרוזת `s`, בלי הבחנה בין אותיות גדולות לקטנות. למשל `count_vowels(\"Apple\")` מחזירה `2`.",
+   "question": "כתבו תוכנית שקוראת מחרוזת `s` מהמשתמש ומדפיסה כמה תנועות באנגלית (`a`, `e`, `i`, `o`, `u`) יש בה, בלי הבחנה בין אותיות גדולות לקטנות. למשל עבור הקלט `Apple` יודפס `2`.",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef count_vowels(s):\n    count = 0\n    for ch in s:\n        if ch.lower() in \"aeiou\":\n            count += 1\n    return count\n```\nעוברים על התווים אחד אחד. `ch.lower()` מחזיר את התו כאות קטנה (בלי לשנות את `s`), ו-`in` בודק אם הוא אחת התנועות. במחרוזת ריקה הלולאה לא רצה ומוחזר 0.",
+   "solution": "```python\ns = input()\ncount = 0\nfor ch in s:\n    if ch.lower() in \"aeiou\":\n        count += 1\nprint(count)\n```\nעוברים על התווים אחד אחד. `ch.lower()` מחזיר את התו כאות קטנה (בלי לשנות את `s`), ו-`in` בודק אם הוא אחת התנועות. במחרוזת ריקה הלולאה לא רצה ומודפס 0.",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -691,7 +693,7 @@
      "points": 2
     },
     {
-     "text": "מונה והחזרה",
+     "text": "מונה והדפסתו אחרי הלולאה",
      "points": 2
     }
    ],
@@ -732,22 +734,22 @@
     },
     {
      "type": "findbug",
-     "prompt": "עבור `\"Apple\"` הפונקציה הבאה מחזירה 1 במקום 2. באיזו שורה הבאג?",
+     "prompt": "עבור הקלט `Apple` התוכנית הבאה מדפיסה 1 במקום 2. באיזו שורה הבאג?",
      "lines": [
-      "def count_vowels(s):",
-      "    count = 0",
-      "    for ch in s:",
-      "        if ch in \"aeiou\":",
-      "            count += 1",
-      "    return count"
+      "s = input()",
+      "count = 0",
+      "for ch in s:",
+      "    if ch in \"aeiou\":",
+      "        count += 1",
+      "print(count)"
      ],
      "bugIndex": 3,
      "code": true,
-     "explain": "`\"A\" in \"aeiou\"` שקר, כי ההשוואה רגישה לגודל האות. צריך להמיר כל תו לאות קטנה לפני הבדיקה: `ch.lower() in \"aeiou\"` (או להשתמש ב-`s.lower()` לפני הלולאה)."
+     "explain": "`\"A\" in \"aeiou\"` שקר, כי ההשוואה רגישה לגודל האות. צריך להמיר כל תו לאות קטנה לפני הבדיקה: `ch.lower() in \"aeiou\"` (או להשתמש ב-`s = s.lower()` לפני הלולאה)."
     },
     {
      "type": "numeric",
-     "prompt": "כמה פעמים יתבצע `count += 1` בקריאה `count_vowels(\"EDUCATION\")` בפתרון הנכון?",
+     "prompt": "כמה פעמים יתבצע `count += 1` בפתרון הנכון עבור הקלט `EDUCATION`?",
      "answer": 5,
      "tol": 0,
      "explain": "התנועות הן `E`, `U`, `A`, `I`, `O`: חמש."
@@ -760,10 +762,10 @@
    "num": 20,
    "kind": "code",
    "topic": "for_strings",
-   "question": "כתבו פונקציה `longest_run(s)` שמחזירה את אורך הרצף הארוך ביותר של תווים **זהים וסמוכים** במחרוזת `s`. למשל `longest_run(\"aabbb\")` מחזירה `3`, `longest_run(\"abab\")` מחזירה `1` ו-`longest_run(\"\")` מחזירה `0`.",
+   "question": "כתבו תוכנית שקוראת מחרוזת `s` מהמשתמש ומדפיסה את אורך הרצף הארוך ביותר של תווים **זהים וסמוכים** בה. למשל עבור הקלט `aabbb` יודפס `3`, עבור `abab` יודפס `1`, ועבור מחרוזת ריקה יודפס `0`.",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef longest_run(s):\n    if s == \"\":\n        return 0\n    best = 1\n    cur = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            cur += 1\n        else:\n            cur = 1\n        if cur > best:\n            best = cur\n    return best\n```\n`cur` סופר את אורך הרצף הנוכחי ו-`best` את הארוך ביותר עד כה. כל תו משווים לקודמו: אם הוא זהה הרצף מתארך, ואחרת מתחיל רצף חדש באורך 1. את `best` מעדכנים בכל סיבוב, כך שגם רצף שמסתיים בסוף המחרוזת נספר. המחרוזת הריקה מטופלת לפני הלולאה.",
+   "solution": "```python\ns = input()\nbest = 1\ncur = 1\nif s == \"\":\n    best = 0\nfor i in range(1, len(s)):\n    if s[i] == s[i - 1]:\n        cur += 1\n    else:\n        cur = 1\n    if cur > best:\n        best = cur\nprint(best)\n```\n`cur` סופר את אורך הרצף הנוכחי ו-`best` את הארוך ביותר עד כה. כל תו משווים לקודמו: אם הוא זהה הרצף מתארך, ואחרת מתחיל רצף חדש באורך 1. את `best` מעדכנים בכל סיבוב, כך שגם רצף שמסתיים בסוף המחרוזת נספר. המחרוזת הריקה מטופלת לפני הלולאה (ועבורה הלולאה לא רצה).",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -792,71 +794,71 @@
    "steps": [
     {
      "type": "choice",
-     "prompt": "מה ידפיס הקוד הבא?\n```python\ndef longest_run(s):\n    if s == \"\":\n        return 0\n    best = 1\n    cur = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            cur += 1\n        else:\n            cur = 1\n        if cur > best:\n            best = cur\n    return best\n\nprint(longest_run(\"xxyyyyxx\"), longest_run(\"abcd\"))\n```",
+     "prompt": "מה ידפיס הפתרון עבור הקלט `xxyyyyxx`?\n```python\ns = input()\nbest = 1\ncur = 1\nif s == \"\":\n    best = 0\nfor i in range(1, len(s)):\n    if s[i] == s[i - 1]:\n        cur += 1\n    else:\n        cur = 1\n    if cur > best:\n        best = cur\nprint(best)\n```",
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "`8 0`"
+       "value": "`8`"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "`3 1`"
+       "value": "`3`"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "`4 4`"
+       "value": "`2`"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "`4 1`"
+       "value": "`4`"
       }
      ],
      "correctId": "d",
-     "explain": "ב-`xxyyyyxx` הרצף הארוך ביותר הוא `yyyy`, באורך 4. ב-`abcd` כל תו שונה מקודמו, `cur` מתאפס כל פעם ל-1, והתשובה 1."
+     "explain": "הרצף הארוך ביותר הוא `yyyy`, באורך 4. `cur` מתאפס ל-1 בכל מעבר בין `x` ל-`y`, ו-`best` זוכר את המקסימום. 8 הוא אורך המחרוזת כולה."
     },
     {
      "type": "fillblank",
      "prompt": "השלימו את השורה בענף ה-`else`.",
      "lines": [
-      "def longest_run(s):",
-      "    if s == \"\":",
-      "        return 0",
-      "    best = 1",
-      "    cur = 1",
-      "    for i in range(1, len(s)):",
-      "        if s[i] == s[i - 1]:",
-      "            cur += 1",
-      "        else:",
+      "s = input()",
+      "best = 1",
+      "cur = 1",
+      "if s == \"\":",
+      "    best = 0",
+      "for i in range(1, len(s)):",
+      "    if s[i] == s[i - 1]:",
+      "        cur += 1",
+      "    else:",
       "___",
-      "        if cur > best:",
-      "            best = cur",
-      "    return best"
+      "    if cur > best:",
+      "        best = cur",
+      "print(best)"
      ],
      "blankIndex": 9,
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "            cur += 1"
+       "value": "        cur += 1"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "            cur = 1"
+       "value": "        cur = 1"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "            cur = 0"
+       "value": "        cur = 0"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "            best = 1"
+       "value": "        best = 1"
       }
      ],
      "correctId": "b",
@@ -899,10 +901,10 @@
    "num": 21,
    "kind": "code",
    "topic": "for_strings",
-   "question": "כתבו פונקציה `max_window_sum(digits, k)` שמקבלת מחרוזת של ספרות ומספר $1\\le k\\le$ `len(digits)`, ומחזירה את הסכום הגדול ביותר של $k$ ספרות **סמוכות**. השתמשו בחלון מחליק: אל תחשבו כל חלון מחדש, אלא עדכנו את הסכום כשהחלון זז. למשל `max_window_sum(\"3172946\", 3)` מחזירה `19`.",
+   "question": "כתבו תוכנית שקוראת מהמשתמש מחרוזת של ספרות `digits` ואחריה (בשורה נפרדת) מספר $1\\le k\\le$ `len(digits)`, ומדפיסה את הסכום הגדול ביותר של $k$ ספרות **סמוכות**. השתמשו בחלון מחליק: אל תחשבו כל חלון מחדש, אלא עדכנו את הסכום כשהחלון זז. למשל עבור הקלט `3172946` ו-`3` יודפס `19`.",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef max_window_sum(digits, k):\n    total = 0\n    for i in range(k):\n        total += int(digits[i])\n    best = total\n    for i in range(k, len(digits)):\n        total = total + int(digits[i]) - int(digits[i - k])\n        if total > best:\n            best = total\n    return best\n```\nקודם מחשבים את סכום החלון הראשון (`k` הספרות הראשונות). כל הזזה של החלון ימינה מכניסה את `digits[i]` ומוציאה את `digits[i - k]`, ולכן העדכון עולה שתי פעולות בלבד. אחרי כל עדכון משווים למקסימום. סך הכול עוברים על המחרוזת פעם אחת.",
+   "solution": "```python\ndigits = input()\nk = int(input())\ntotal = 0\nfor i in range(k):\n    total += int(digits[i])\nbest = total\nfor i in range(k, len(digits)):\n    total = total + int(digits[i]) - int(digits[i - k])\n    if total > best:\n        best = total\nprint(best)\n```\nקודם מחשבים את סכום החלון הראשון (`k` הספרות הראשונות). כל הזזה של החלון ימינה מכניסה את `digits[i]` ומוציאה את `digits[i - k]`, ולכן העדכון עולה שתי פעולות בלבד. אחרי כל עדכון משווים למקסימום. סך הכול עוברים על המחרוזת פעם אחת.",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -918,7 +920,7 @@
      "points": 2
     },
     {
-     "text": "המרה `int(...)` של כל ספרה",
+     "text": "המרה `int(...)` של כל ספרה ושל `k`",
      "points": 1
     }
    ],
@@ -931,14 +933,14 @@
    "steps": [
     {
      "type": "numeric",
-     "prompt": "מה תחזיר `max_window_sum(\"40817263\", 3)`?",
+     "prompt": "מה ידפיס הפתרון עבור הקלט `40817263` ואחריו `3`?",
      "answer": 16,
      "tol": 0,
      "explain": "החלונות: `408`=12, `081`=9, `817`=16, `172`=10, `726`=15, `263`=11. המקסימום 16."
     },
     {
      "type": "choice",
-     "prompt": "בקריאה `max_window_sum(\"40817263\", 3)`, מה ערכו של `total` אחרי הסיבוב הראשון של הלולאה **השנייה** (`i = 3`)?",
+     "prompt": "עבור הקלט `40817263` ו-`3`, מה ערכו של `total` אחרי הסיבוב הראשון של הלולאה **השנייה** (`i = 3`)?",
      "options": [
       {
        "id": "a",
@@ -968,38 +970,39 @@
      "type": "fillblank",
      "prompt": "השלימו את עדכון החלון.",
      "lines": [
-      "def max_window_sum(digits, k):",
-      "    total = 0",
-      "    for i in range(k):",
-      "        total += int(digits[i])",
-      "    best = total",
-      "    for i in range(k, len(digits)):",
+      "digits = input()",
+      "k = int(input())",
+      "total = 0",
+      "for i in range(k):",
+      "    total += int(digits[i])",
+      "best = total",
+      "for i in range(k, len(digits)):",
       "___",
-      "        if total > best:",
-      "            best = total",
-      "    return best"
+      "    if total > best:",
+      "        best = total",
+      "print(best)"
      ],
-     "blankIndex": 6,
+     "blankIndex": 7,
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "        total = total + int(digits[i])"
+       "value": "    total = total + int(digits[i])"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "        total = total + int(digits[i]) - int(digits[i - k])"
+       "value": "    total = total + int(digits[i]) - int(digits[i - k])"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "        total = total + int(digits[i]) - int(digits[i - 1])"
+       "value": "    total = total + int(digits[i]) - int(digits[i - 1])"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "        total = total + int(digits[i]) - int(digits[i - k + 1])"
+       "value": "    total = total + int(digits[i]) - int(digits[i - k + 1])"
       }
      ],
      "correctId": "b",
@@ -1008,7 +1011,7 @@
     },
     {
      "type": "numeric",
-     "prompt": "לכמה תווים ניגשת הפונקציה (כמה פעמים מתבצע `int(...)`) בקריאה על מחרוזת באורך 1000 עם `k = 50`? (לשם השוואה: חישוב כל חלון מחדש היה עולה $951\\cdot 50=47550$.)",
+     "prompt": "לכמה תווים ניגשת התוכנית (כמה פעמים מתבצע `int(digits[...])`) עבור מחרוזת באורך 1000 ו-`k = 50`? (לשם השוואה: חישוב כל חלון מחדש היה עולה $951\\cdot 50=47550$.)",
      "answer": 1950,
      "tol": 0,
      "explain": "בלולאה הראשונה `k = 50` קריאות, ובכל אחד מ-`n - k = 950` הסיבובים של השנייה שתי קריאות: $50+1900=1950$. זה היתרון של חלון מחליק: עדכון בעלות קבועה במקום לחשב כל חלון מחדש."
@@ -1021,10 +1024,10 @@
    "num": 22,
    "kind": "code",
    "topic": "for_strings",
-   "question": "המתודה `s.count(sub)` לא סופרת מופעים חופפים: `\"aaaa\".count(\"aa\")` היא 2. כתבו פונקציה `count_overlapping(s, sub)` שסופרת **גם** מופעים חופפים, בעזרת לולאת `for` וחיתוך. למשל `count_overlapping(\"aaaa\", \"aa\")` מחזירה `3`. אם `sub` ארוכה מ-`s` התשובה 0.",
+   "question": "המתודה `s.count(sub)` לא סופרת מופעים חופפים: `\"aaaa\".count(\"aa\")` היא 2. כתבו תוכנית שקוראת מהמשתמש מחרוזת `s` ואחריה (בשורה נפרדת) מחרוזת `sub`, ומדפיסה כמה פעמים `sub` מופיעה ב-`s`, **כולל** מופעים חופפים, בעזרת לולאת `for` וחיתוך. למשל עבור הקלט `aaaa` ו-`aa` יודפס `3`. אם `sub` ארוכה מ-`s` מודפס 0.",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i + len(sub)] == sub:\n            count += 1\n    return count\n```\nבודקים כל נקודת התחלה `i` שבה `sub` עוד נכנסת בתוך `s`, וחותכים חלון באורך `len(sub)`. מכיוון שמתקדמים בצעד 1 ולא קופצים אחרי מופע שנמצא, גם מופעים חופפים נספרים. אם `sub` ארוכה מ-`s`, הטווח ריק ומוחזר 0.",
+   "solution": "```python\ns = input()\nsub = input()\ncount = 0\nfor i in range(len(s) - len(sub) + 1):\n    if s[i:i + len(sub)] == sub:\n        count += 1\nprint(count)\n```\nבודקים כל נקודת התחלה `i` שבה `sub` עוד נכנסת בתוך `s`, וחותכים חלון באורך `len(sub)`. מכיוון שמתקדמים בצעד 1 ולא קופצים אחרי מופע שנמצא, גם מופעים חופפים נספרים. אם `sub` ארוכה מ-`s`, הטווח ריק ומודפס 0.",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -1036,7 +1039,7 @@
      "points": 4
     },
     {
-     "text": "מונה והחזרה",
+     "text": "מונה והדפסתו אחרי הלולאה",
      "points": 2
     }
    ],
@@ -1049,7 +1052,7 @@
    "steps": [
     {
      "type": "choice",
-     "prompt": "מה ידפיס הקוד הבא?\n```python\ndef count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i + len(sub)] == sub:\n            count += 1\n    return count\n\nprint(\"aaaa\".count(\"aa\"), count_overlapping(\"aaaa\", \"aa\"))\n```",
+     "prompt": "מה ידפיס הקוד הבא?\n```python\ns = \"aaaa\"\nsub = \"aa\"\ncount = 0\nfor i in range(len(s) - len(sub) + 1):\n    if s[i:i + len(sub)] == sub:\n        count += 1\nprint(s.count(sub), count)\n```",
      "options": [
       {
        "id": "a",
@@ -1073,11 +1076,11 @@
       }
      ],
      "correctId": "b",
-     "explain": "`str.count` סופרת מופעים **שאינם חופפים**: אחרי `aa` במקומות 0 עד 1 היא ממשיכה ממקום 2, ולכן 2. הפונקציה בודקת כל נקודת התחלה 0, 1, 2, ומוצאת 3 מופעים."
+     "explain": "`str.count` סופרת מופעים **שאינם חופפים**: אחרי `aa` במקומות 0 עד 1 היא ממשיכה ממקום 2, ולכן 2. הלולאה בודקת כל נקודת התחלה 0, 1, 2, ומוצאת 3 מופעים."
     },
     {
      "type": "numeric",
-     "prompt": "כמה פעמים מתבצעת ההשוואה `s[i:i + len(sub)] == sub` בקריאה `count_overlapping(\"mississippi\", \"issi\")`?",
+     "prompt": "כמה פעמים מתבצעת ההשוואה `s[i:i + len(sub)] == sub` עבור הקלט `mississippi` ו-`issi`?",
      "answer": 8,
      "tol": 0,
      "explain": "נקודות ההתחלה האפשריות הן `0` עד `len(s) - len(sub)`, כלומר $11-4+1=8$ השוואות."
@@ -1086,34 +1089,35 @@
      "type": "fillblank",
      "prompt": "השלימו את שורת הלולאה.",
      "lines": [
-      "def count_overlapping(s, sub):",
-      "    count = 0",
+      "s = input()",
+      "sub = input()",
+      "count = 0",
       "___",
-      "        if s[i:i + len(sub)] == sub:",
-      "            count += 1",
-      "    return count"
+      "    if s[i:i + len(sub)] == sub:",
+      "        count += 1",
+      "print(count)"
      ],
-     "blankIndex": 2,
+     "blankIndex": 3,
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "    for i in range(1, len(s) - len(sub) + 1):"
+       "value": "for i in range(1, len(s) - len(sub) + 1):"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "    for i in range(len(s) - len(sub) + 1):"
+       "value": "for i in range(len(s) - len(sub) + 1):"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "    for i in range(len(s) - len(sub)):"
+       "value": "for i in range(len(s) - len(sub)):"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "    for i in range(len(sub)):"
+       "value": "for i in range(len(sub)):"
       }
      ],
      "correctId": "b",
@@ -1124,16 +1128,17 @@
      "type": "findbug",
      "prompt": "כלי AI הציע את הגרסה הבאה. באיזו שורה הבאג?",
      "lines": [
-      "def count_overlapping(s, sub):",
-      "    count = 0",
-      "    for i in range(len(s) - len(sub) + 1):",
-      "        if s[i:i + len(sub) - 1] == sub:",
-      "            count += 1",
-      "    return count"
+      "s = input()",
+      "sub = input()",
+      "count = 0",
+      "for i in range(len(s) - len(sub) + 1):",
+      "    if s[i:i + len(sub) - 1] == sub:",
+      "        count += 1",
+      "print(count)"
      ],
-     "bugIndex": 3,
+     "bugIndex": 4,
      "code": true,
-     "explain": "החיתוך `s[i:i + len(sub) - 1]` קצר בתו אחד מ-`sub` (הגבול העליון של slice לא נכלל), ולכן הוא לעולם לא שווה ל-`sub` והפונקציה מחזירה 0. החיתוך הנכון באורך `len(sub)` הוא `s[i:i + len(sub)]`."
+     "explain": "החיתוך `s[i:i + len(sub) - 1]` קצר בתו אחד מ-`sub` (הגבול העליון של slice לא נכלל), ולכן הוא לעולם לא שווה ל-`sub` ומודפס 0. החיתוך הנכון באורך `len(sub)` הוא `s[i:i + len(sub)]`."
     }
    ],
    "stepsSource": "ai-verified",

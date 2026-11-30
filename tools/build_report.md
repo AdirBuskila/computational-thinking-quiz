@@ -4,7 +4,7 @@
 - **Final questions: 201**
 - Shared context blocks: **0**
 - Math spans rendered (distinct): **218**
-- Guided steps: **144** {'numeric': 40, 'fillblank': 30, 'findbug': 26, 'choice': 41, 'order': 7}
+- Guided steps: **144** {'numeric': 40, 'fillblank': 31, 'findbug': 26, 'choice': 41, 'order': 6}
 - includeDrafts: **False**
 - **ai-draft parts stripped: 0** 
 - **On hold (not in bank): 0**

@@ -251,53 +251,76 @@ print(best)
                 "`range(i, i + k)` עובר בדיוק על `k` הספרות של החלון. שורה 3 מאתחלת ל-0, וזה בסדר כי סכום ספרות אינו "
                 "שלילי, ושורה 8 היא עדכון מקסימום רגיל. off-by-one בגבול של `range` הוא הבאג הנפוץ ביותר בקוד של חלון.")
 
+
+# Open questions are PLAIN SCRIPTS (input -> for -> print): `def` is only taught in week 8.
+# Their `tests` are (stdin, expected stdout) pairs; the expected output comes from an independent Python reference
+# computed here (not typed by hand, and not by running the solution itself).
+
+
+def ref_longest(s):
+    best, i = 0, 0
+    while i < len(s):
+        j = i
+        while j < len(s) and s[j] == s[i]:
+            j += 1
+        best = max(best, j - i)
+        i = j
+    return best
+
+
+def ref_window(d, k):
+    return max(sum(int(x) for x in d[i:i + k]) for i in range(len(d) - k + 1))
+
+
+def ref_overlap(s, sub):
+    return sum(1 for i in range(len(s)) if s.startswith(sub, i))
+
+
 # ================================================================ open 1: palindrome
-PAL_TESTS = ('assert is_palindrome("abba")\nassert is_palindrome("racecar")\nassert not is_palindrome("abca")\n'
-             'assert is_palindrome("")\nassert is_palindrome("x")\nassert not is_palindrome("ab")')
+PAL_TESTS = [(w + "\n", str(w == w[::-1])) for w in ("abba", "racecar", "abca", "", "x", "ab", "Abba")]
+PAL = c('''
+s = input()
+result = True
+for i in range(len(s) // 2):
+    if s[i] != s[len(s) - 1 - i]:
+        result = False
+print(result)
+''')
+PL = PAL.split("\n")
 st = ex.steps()
-st.numeric("כמה סיבובים תבצע הלולאה בקריאה `is_palindrome(\"racecar\")`?",
+st.numeric("כמה סיבובים תבצע הלולאה עבור הקלט `racecar`?",
     code='s = "racecar"\nc = 0\nfor i in range(len(s) // 2):\n    c += 1\nprint(c)',
     explain="`len(s) // 2` הוא `7 // 2 = 3`: משווים את הזוגות `(0, 6)`, `(1, 5)`, `(2, 4)`. התו האמצעי (אינדקס 3) "
             "אינו צריך השוואה.")
 st.fillblank("השלימו את התנאי.",
-    lines=["def is_palindrome(s):", "    for i in range(len(s) // 2):", "___", "            return False",
-           "    return True"],
-    right="        if s[i] != s[len(s) - 1 - i]:",
-    wrong=["        if s[i] != s[len(s) - i]:", "        if s[i] == s[len(s) - 1 - i]:",
-           "        if s[i] != s[i + 1]:"],
+    lines=PL[:3] + ["___"] + PL[4:],
+    right="    if s[i] != s[len(s) - 1 - i]:",
+    wrong=["    if s[i] != s[len(s) - i]:", "    if s[i] == s[len(s) - 1 - i]:",
+           "    if s[i] != s[i + 1]:"],
     tests=PAL_TESTS,
     explain="התו שמול `s[i]` הוא `s[len(s) - 1 - i]` (עבור `i = 0` זה האחרון, `s[-1]`). `s[len(s) - i]` חורג מהטווח "
             "ב-`i = 0` ומעלה `IndexError`; `==` הופך את הלוגיקה; ו-`s[i + 1]` משווה לשכן ולא לתו הנגדי.")
-st.predict("מה ידפיס הקוד הבא?",
-    code=c('''
-def is_palindrome(s):
-    for i in range(len(s) // 2):
-        if s[i] != s[len(s) - 1 - i]:
-            return False
-    return True
-
-print(is_palindrome("Abba"), is_palindrome("abba"), is_palindrome(""))
-'''),
-    wrong=["True True True", "False True False", "True True False"],
-    explain="`A` ו-`a` הם תווים שונים, ולכן `\"Abba\"` אינו פלינדרום לפי הפונקציה. במחרוזת הריקה הלולאה לא רצה "
-            "(`range(0)` ריק) ומוחזר `True`: מקרה קצה שכדאי לבדוק תמיד.")
-st.findbug("בגרסה הבאה הפונקציה מחזירה `True` עבור `\"abca\"`. באיזו שורה הבאג?",
-    lines=["def is_palindrome(s):", "    for i in range(len(s) // 2):", "        if s[i] != s[len(s) - 1 - i]:",
-           "            return False", "        return True"],
-    bug_index=4, fix="    return True",
+st.predict("מה ידפיס הפתרון עבור הקלט `Abba`?",
+    code=PAL, stdin="Abba\n",
+    wrong=["True", "ERROR:IndexError", "NONE"],
+    explain="`A` ו-`a` הם תווים שונים, ולכן כבר הזוג הראשון (`s[0]` מול `s[3]`) מוריד את `result` ל-`False`. "
+            "שימו לב גם למקרה הקצה של מחרוזת ריקה: `range(0)` ריק, הלולאה לא רצה ומודפס `True`.")
+st.findbug("בגרסה הבאה, עבור הקלט `abca` מודפסות שתי שורות: `True` ואז `False`. באיזו שורה הבאג?",
+    lines=PL[:5] + ["    print(result)"],
+    bug_index=5, fix="print(result)",
     tests=PAL_TESTS,
-    explain="`return True` מוזח בתוך הלולאה, ולכן הפונקציה חוזרת כבר אחרי הזוג הראשון (`a` מול `a`). "
+    explain="`print(result)` מוזח בתוך הלולאה, ולכן מודפסת החלטה אחרי כל זוג (ועבור מחרוזת ריקה לא מודפס כלום). "
             "\"פלינדרום\" אפשר לקבוע רק אחרי שכל הזוגות נבדקו, כלומר **אחרי** הלולאה. זה באג נפוץ גם בקוד שכלי AI מייצר.")
 ex.open(T, "code",
-    question="כתבו פונקציה `is_palindrome(s)` שמחזירה `True` אם המחרוזת `s` נקראת אותו דבר משני הכיוונים, ו-`False` "
+    question="כתבו תוכנית שקוראת מחרוזת `s` מהמשתמש ומדפיסה `True` אם היא נקראת אותו דבר משני הכיוונים, ו-`False` "
              "אחרת. השתמשו בלולאת `for` שמשווה תווים נגדיים (בלי `s[::-1]`). מחרוזת ריקה ומחרוזת בת תו אחד הן פלינדרום.",
-    solution="```python\ndef is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n"
-             "            return False\n    return True\n```\n"
-             "משווים את התו ה-`i` מההתחלה לתו ה-`i` מהסוף. מספיק לעבור על החצי הראשון. ברגע שנמצא זוג שונה אפשר להחזיר "
-             "`False`; רק אחרי שכל הזוגות שווים מחזירים `True`. במחרוזת ריקה או בת תו אחד הלולאה לא רצה ומוחזר `True`.",
+    solution="```python\n" + PAL + "\n```\n"
+             "משווים את התו ה-`i` מההתחלה לתו ה-`i` מהסוף. מספיק לעבור על החצי הראשון. `result` מתחיל כ-`True`, וכל "
+             "זוג שונה מוריד אותו ל-`False`. מדפיסים רק **אחרי** הלולאה, כשכל הזוגות נבדקו. במחרוזת ריקה או בת תו אחד "
+             "הלולאה לא רצה ומודפס `True`.",
     rubric=[("לולאה על החצי הראשון `range(len(s) // 2)`", 3), ("השוואה לאינדקס הנגדי `len(s) - 1 - i`", 4),
-            ("`return False` בתוך הלולאה ו-`return True` אחריה", 3)],
-    pitfalls=["`return True` בתוך הלולאה מחליט אחרי זוג אחד.",
+            ("דגל שמתחיל כ-`True`, יורד ל-`False` בזוג שונה, ומודפס אחרי הלולאה", 3)],
+    pitfalls=["הדפסה בתוך הלולאה מחליטה אחרי כל זוג במקום אחרי כולם.",
               "`s[len(s) - i]` במקום `s[len(s) - 1 - i]` חורג מהטווח.",
               "שכחת מקרי הקצה: מחרוזת ריקה או בת תו אחד."],
     steps=st,
@@ -305,8 +328,17 @@ ex.open(T, "code",
     points=10)
 
 # ================================================================ open 2: count vowels
-VOW_TESTS = ('assert count_vowels("Apple") == 2\nassert count_vowels("") == 0\nassert count_vowels("rhythm") == 0\n'
-             'assert count_vowels("EDUCATION") == 5')
+VOW_TESTS = [(w + "\n", str(sum(1 for ch in w if ch.lower() in "aeiou")))
+             for w in ("Apple", "", "rhythm", "EDUCATION", "Banana Split")]
+VOW = c('''
+s = input()
+count = 0
+for ch in s:
+    if ch.lower() in "aeiou":
+        count += 1
+print(count)
+''')
+VL = VOW.split("\n")
 st = ex.steps()
 st.predict("מה ידפיס הקוד הבא?",
     code=c('''
@@ -320,25 +352,23 @@ print(count)
     wrong=["3", "5", "12"],
     explain="`ch in \"aeiou\"` בודק אם התו מופיע במחרוזת התנועות. `Banana` תורמת שלוש פעמים `a`, ו-`Split` תורמת `i` אחת: "
             "סך הכול 4. הרווח והאותיות הגדולות `B`, `S` אינם תנועות. 12 הוא אורך המחרוזת כולה.")
-st.findbug("עבור `\"Apple\"` הפונקציה הבאה מחזירה 1 במקום 2. באיזו שורה הבאג?",
-    lines=["def count_vowels(s):", "    count = 0", "    for ch in s:", "        if ch in \"aeiou\":",
-           "            count += 1", "    return count"],
-    bug_index=3, fix="        if ch.lower() in \"aeiou\":",
+st.findbug("עבור הקלט `Apple` התוכנית הבאה מדפיסה 1 במקום 2. באיזו שורה הבאג?",
+    lines=VL[:3] + ["    if ch in \"aeiou\":"] + VL[4:],
+    bug_index=3, fix="    if ch.lower() in \"aeiou\":",
     tests=VOW_TESTS,
     explain="`\"A\" in \"aeiou\"` שקר, כי ההשוואה רגישה לגודל האות. צריך להמיר כל תו לאות קטנה לפני הבדיקה: "
-            "`ch.lower() in \"aeiou\"` (או להשתמש ב-`s.lower()` לפני הלולאה).")
-st.numeric("כמה פעמים יתבצע `count += 1` בקריאה `count_vowels(\"EDUCATION\")` בפתרון הנכון?",
+            "`ch.lower() in \"aeiou\"` (או להשתמש ב-`s = s.lower()` לפני הלולאה).")
+st.numeric("כמה פעמים יתבצע `count += 1` בפתרון הנכון עבור הקלט `EDUCATION`?",
     code='s = "EDUCATION"\ncount = 0\nfor ch in s:\n    if ch.lower() in "aeiou":\n        count += 1\nprint(count)',
     explain="התנועות הן `E`, `U`, `A`, `I`, `O`: חמש.")
 ex.open(T, "code",
-    question="כתבו פונקציה `count_vowels(s)` שמחזירה כמה תנועות באנגלית (`a`, `e`, `i`, `o`, `u`) יש במחרוזת `s`, "
-             "בלי הבחנה בין אותיות גדולות לקטנות. למשל `count_vowels(\"Apple\")` מחזירה `2`.",
-    solution="```python\ndef count_vowels(s):\n    count = 0\n    for ch in s:\n        if ch.lower() in \"aeiou\":\n"
-             "            count += 1\n    return count\n```\n"
+    question="כתבו תוכנית שקוראת מחרוזת `s` מהמשתמש ומדפיסה כמה תנועות באנגלית (`a`, `e`, `i`, `o`, `u`) יש בה, "
+             "בלי הבחנה בין אותיות גדולות לקטנות. למשל עבור הקלט `Apple` יודפס `2`.",
+    solution="```python\n" + VOW + "\n```\n"
              "עוברים על התווים אחד אחד. `ch.lower()` מחזיר את התו כאות קטנה (בלי לשנות את `s`), ו-`in` בודק אם הוא אחת "
-             "התנועות. במחרוזת ריקה הלולאה לא רצה ומוחזר 0.",
+             "התנועות. במחרוזת ריקה הלולאה לא רצה ומודפס 0.",
     rubric=[("לולאת `for` על תווי המחרוזת", 3), ("בדיקת שייכות עם `in` למחרוזת התנועות", 3),
-            ("טיפול באותיות גדולות (`lower`)", 2), ("מונה והחזרה", 2)],
+            ("טיפול באותיות גדולות (`lower`)", 2), ("מונה והדפסתו אחרי הלולאה", 2)],
     pitfalls=["שכחת האותיות הגדולות: `\"A\"` לא נספר.",
               "`s.lower()` בלי השמה לא משנה את `s`.",
               "`ch == \"aeiou\"` משווה תו אחד למחרוזת שלמה ותמיד שקר."],
@@ -348,32 +378,31 @@ ex.open(T, "code",
 
 # ================================================================ open 3: longest run
 RUN = c('''
-def longest_run(s):
-    if s == "":
-        return 0
-    best = 1
-    cur = 1
-    for i in range(1, len(s)):
-        if s[i] == s[i - 1]:
-            cur += 1
-        else:
-            cur = 1
-        if cur > best:
-            best = cur
-    return best
+s = input()
+best = 1
+cur = 1
+if s == "":
+    best = 0
+for i in range(1, len(s)):
+    if s[i] == s[i - 1]:
+        cur += 1
+    else:
+        cur = 1
+    if cur > best:
+        best = cur
+print(best)
 ''')
-RUN_TESTS = ('assert longest_run("") == 0\nassert longest_run("a") == 1\nassert longest_run("aabbb") == 3\n'
-             'assert longest_run("abb") == 2\nassert longest_run("abab") == 1\nassert longest_run("aaab") == 3')
+RUN_TESTS = [(w + "\n", str(ref_longest(w))) for w in ("", "a", "aabbb", "abb", "abab", "aaab", "abbb")]
 RL = RUN.split("\n")
 st = ex.steps()
-st.predict("מה ידפיס הקוד הבא?", code=RUN + '\n\nprint(longest_run("xxyyyyxx"), longest_run("abcd"))',
-    wrong=["8 0", "4 4", "3 1"],
-    explain="ב-`xxyyyyxx` הרצף הארוך ביותר הוא `yyyy`, באורך 4. ב-`abcd` כל תו שונה מקודמו, `cur` מתאפס כל פעם ל-1, "
-            "והתשובה 1.")
+st.predict("מה ידפיס הפתרון עבור הקלט `xxyyyyxx`?", code=RUN, stdin="xxyyyyxx\n",
+    wrong=["8", "2", "3"],
+    explain="הרצף הארוך ביותר הוא `yyyy`, באורך 4. `cur` מתאפס ל-1 בכל מעבר בין `x` ל-`y`, ו-`best` זוכר את המקסימום. "
+            "8 הוא אורך המחרוזת כולה.")
 st.fillblank("השלימו את השורה בענף ה-`else`.",
     lines=RL[:9] + ["___"] + RL[10:],
-    right="            cur = 1",
-    wrong=["            cur = 0", "            best = 1", "            cur += 1"],
+    right="        cur = 1",
+    wrong=["        cur = 0", "        best = 1", "        cur += 1"],
     tests=RUN_TESTS,
     explain="תו שונה מקודמו פותח רצף חדש, והרצף הזה כבר מכיל תו אחד, לכן `cur = 1`. עם `cur = 0` כל רצף נספר קצר "
             "באחד; `best = 1` מוחק את המקסימום ולא מאפס את הרצף; ו-`cur += 1` סופר את כל המחרוזת.")
@@ -424,43 +453,43 @@ for text, e in CANDS:
         print(text)
 ''')})
 ex.open(T, "code",
-    question="כתבו פונקציה `longest_run(s)` שמחזירה את אורך הרצף הארוך ביותר של תווים **זהים וסמוכים** במחרוזת `s`. "
-             "למשל `longest_run(\"aabbb\")` מחזירה `3`, `longest_run(\"abab\")` מחזירה `1` ו-`longest_run(\"\")` מחזירה `0`.",
+    question="כתבו תוכנית שקוראת מחרוזת `s` מהמשתמש ומדפיסה את אורך הרצף הארוך ביותר של תווים **זהים וסמוכים** בה. "
+             "למשל עבור הקלט `aabbb` יודפס `3`, עבור `abab` יודפס `1`, ועבור מחרוזת ריקה יודפס `0`.",
     solution="```python\n" + RUN + "\n```\n"
              "`cur` סופר את אורך הרצף הנוכחי ו-`best` את הארוך ביותר עד כה. כל תו משווים לקודמו: אם הוא זהה הרצף מתארך, "
              "ואחרת מתחיל רצף חדש באורך 1. את `best` מעדכנים בכל סיבוב, כך שגם רצף שמסתיים בסוף המחרוזת נספר. "
-             "המחרוזת הריקה מטופלת לפני הלולאה.",
+             "המחרוזת הריקה מטופלת לפני הלולאה (ועבורה הלולאה לא רצה).",
     rubric=[("מעבר על התווים מאינדקס 1 והשוואה ל-`s[i - 1]`", 3), ("עדכון `cur`: הגדלה או איפוס ל-1", 3),
             ("עדכון `best` כך שגם הרצף האחרון נספר", 2), ("מקרי קצה: מחרוזת ריקה ותו אחד", 2)],
     pitfalls=["עדכון `best` רק בענף ה-`else` מפספס רצף שמסתיים בסוף המחרוזת (`\"abbb\"`).",
               "איפוס `cur` ל-0 במקום 1.",
               "לולאה מאינדקס 0 עם `s[i - 1]`: עבור `i = 0` זה התו האחרון (`s[-1]`), לא שגיאה אלא באג שקט."],
     steps=st,
-    tests=RUN_TESTS + '\nassert longest_run("abbb") == 3',
+    tests=RUN_TESTS,
     points=10)
 
 # ================================================================ open 4: sliding window max sum
 WIN = c('''
-def max_window_sum(digits, k):
-    total = 0
-    for i in range(k):
-        total += int(digits[i])
-    best = total
-    for i in range(k, len(digits)):
-        total = total + int(digits[i]) - int(digits[i - k])
-        if total > best:
-            best = total
-    return best
+digits = input()
+k = int(input())
+total = 0
+for i in range(k):
+    total += int(digits[i])
+best = total
+for i in range(k, len(digits)):
+    total = total + int(digits[i]) - int(digits[i - k])
+    if total > best:
+        best = total
+print(best)
 ''')
-WIN_TESTS = ('assert max_window_sum("3172946", 3) == 19\nassert max_window_sum("90001", 2) == 9\n'
-             'assert max_window_sum("5", 1) == 5\nassert max_window_sum("12345", 5) == 15\n'
-             'assert max_window_sum("1119", 2) == 10')
+WIN_TESTS = [(f"{d}\n{k}\n", str(ref_window(d, k)))
+             for d, k in (("3172946", 3), ("90001", 2), ("5", 1), ("12345", 5), ("1119", 2))]
 WL = WIN.split("\n")
 st = ex.steps()
-st.numeric("מה תחזיר `max_window_sum(\"40817263\", 3)`?",
-    code=WIN + '\n\nprint(max_window_sum("40817263", 3))',
+st.numeric("מה ידפיס הפתרון עבור הקלט `40817263` ואחריו `3`?",
+    code=WIN, stdin="40817263\n3\n",
     explain="החלונות: `408`=12, `081`=9, `817`=16, `172`=10, `726`=15, `263`=11. המקסימום 16.")
-st.choice("בקריאה `max_window_sum(\"40817263\", 3)`, מה ערכו של `total` אחרי הסיבוב הראשון של הלולאה **השנייה** (`i = 3`)?",
+st.choice("עבור הקלט `40817263` ו-`3`, מה ערכו של `total` אחרי הסיבוב הראשון של הלולאה **השנייה** (`i = 3`)?",
     right="`9`", wrong=["`12`", "`13`", "`16`"],
     explain="לפני הלולאה השנייה `total` הוא סכום החלון הראשון `408`, כלומר 12. ב-`i = 3` מוסיפים את `digits[3]` (1) "
             "ומחסירים את `digits[0]` (4): $12+1-4=9$, סכום החלון `081`. מי שבחר 13 הוסיף בלי להחסיר.",
@@ -468,29 +497,29 @@ st.choice("בקריאה `max_window_sum(\"40817263\", 3)`, מה ערכו של `t
            'digits, k = "40817263", 3\ntotal = 0\nfor i in range(k):\n    total += int(digits[i])\n'
            'i = k\ntotal = total + int(digits[i]) - int(digits[i - k])\nprint("`" + str(total) + "`")'})
 st.fillblank("השלימו את עדכון החלון.",
-    lines=WL[:6] + ["___"] + WL[7:],
-    right="        total = total + int(digits[i]) - int(digits[i - k])",
-    wrong=["        total = total + int(digits[i]) - int(digits[i - k + 1])",
-           "        total = total + int(digits[i]) - int(digits[i - 1])",
-           "        total = total + int(digits[i])"],
+    lines=WL[:7] + ["___"] + WL[8:],
+    right="    total = total + int(digits[i]) - int(digits[i - k])",
+    wrong=["    total = total + int(digits[i]) - int(digits[i - k + 1])",
+           "    total = total + int(digits[i]) - int(digits[i - 1])",
+           "    total = total + int(digits[i])"],
     tests=WIN_TESTS,
     explain="החלון החדש מסתיים ב-`i` ומתחיל ב-`i - k + 1`, ולכן התו שיוצא ממנו הוא `digits[i - k]`. "
             "`i - k + 1` מוציא תו שעדיין בתוך החלון, `i - 1` מוציא את השכן, ובלי חיסור `total` הוא סכום כל הקידומת.")
-st.numeric("לכמה תווים ניגשת הפונקציה (כמה פעמים מתבצע `int(...)`) בקריאה על מחרוזת באורך 1000 עם `k = 50`? "
+st.numeric("לכמה תווים ניגשת התוכנית (כמה פעמים מתבצע `int(digits[...])`) עבור מחרוזת באורך 1000 ו-`k = 50`? "
            "(לשם השוואה: חישוב כל חלון מחדש היה עולה $951\\cdot 50=47550$.)",
     code="n, k = 1000, 50\nprint(k + 2 * (n - k))",
     explain="בלולאה הראשונה `k = 50` קריאות, ובכל אחד מ-`n - k = 950` הסיבובים של השנייה שתי קריאות: $50+1900=1950$. "
             "זה היתרון של חלון מחליק: עדכון בעלות קבועה במקום לחשב כל חלון מחדש.")
 ex.open(T, "code",
-    question="כתבו פונקציה `max_window_sum(digits, k)` שמקבלת מחרוזת של ספרות ומספר $1\\le k\\le$ `len(digits)`, "
-             "ומחזירה את הסכום הגדול ביותר של $k$ ספרות **סמוכות**. השתמשו בחלון מחליק: אל תחשבו כל חלון מחדש, אלא "
-             "עדכנו את הסכום כשהחלון זז. למשל `max_window_sum(\"3172946\", 3)` מחזירה `19`.",
+    question="כתבו תוכנית שקוראת מהמשתמש מחרוזת של ספרות `digits` ואחריה (בשורה נפרדת) מספר $1\\le k\\le$ `len(digits)`, "
+             "ומדפיסה את הסכום הגדול ביותר של $k$ ספרות **סמוכות**. השתמשו בחלון מחליק: אל תחשבו כל חלון מחדש, אלא "
+             "עדכנו את הסכום כשהחלון זז. למשל עבור הקלט `3172946` ו-`3` יודפס `19`.",
     solution="```python\n" + WIN + "\n```\n"
              "קודם מחשבים את סכום החלון הראשון (`k` הספרות הראשונות). כל הזזה של החלון ימינה מכניסה את `digits[i]` "
              "ומוציאה את `digits[i - k]`, ולכן העדכון עולה שתי פעולות בלבד. אחרי כל עדכון משווים למקסימום. "
              "סך הכול עוברים על המחרוזת פעם אחת.",
     rubric=[("סכום החלון הראשון", 3), ("עדכון `+ digits[i] - digits[i - k]` עם אינדקסים נכונים", 4),
-            ("עדכון מקסימום, כולל החלון הראשון", 2), ("המרה `int(...)` של כל ספרה", 1)],
+            ("עדכון מקסימום, כולל החלון הראשון", 2), ("המרה `int(...)` של כל ספרה ושל `k`", 1)],
     pitfalls=["אתחול `best = 0` ולא לסכום החלון הראשון עובד כאן (ספרות אינן שליליות), אבל לא היה עובד למספרים שליליים.",
               "off-by-one באינדקס התו שיוצא (`i - k + 1` במקום `i - k`).",
               "חיבור תווים בלי `int`: `\"3\" + \"1\"` הוא `\"31\"`."],
@@ -500,50 +529,57 @@ ex.open(T, "code",
 
 # ================================================================ open 5: overlapping occurrences
 OV = c('''
-def count_overlapping(s, sub):
-    count = 0
-    for i in range(len(s) - len(sub) + 1):
-        if s[i:i + len(sub)] == sub:
-            count += 1
-    return count
+s = input()
+sub = input()
+count = 0
+for i in range(len(s) - len(sub) + 1):
+    if s[i:i + len(sub)] == sub:
+        count += 1
+print(count)
 ''')
-OV_TESTS = ('assert count_overlapping("aaaa", "aa") == 3\nassert count_overlapping("banana", "ana") == 2\n'
-            'assert count_overlapping("abc", "abcd") == 0\nassert count_overlapping("abab", "ab") == 2\n'
-            'assert count_overlapping("xyz", "z") == 1')
+OV_TESTS = [(f"{s}\n{sub}\n", str(ref_overlap(s, sub)))
+            for s, sub in (("aaaa", "aa"), ("banana", "ana"), ("abc", "abcd"), ("abab", "ab"), ("xyz", "z"))]
 OL = OV.split("\n")
 st = ex.steps()
-st.predict("מה ידפיס הקוד הבא?", code=OV + '\n\nprint("aaaa".count("aa"), count_overlapping("aaaa", "aa"))',
+st.predict("מה ידפיס הקוד הבא?", code=c('''
+s = "aaaa"
+sub = "aa"
+count = 0
+for i in range(len(s) - len(sub) + 1):
+    if s[i:i + len(sub)] == sub:
+        count += 1
+print(s.count(sub), count)
+'''),
     wrong=["3 3", "2 2", "4 3"],
     explain="`str.count` סופרת מופעים **שאינם חופפים**: אחרי `aa` במקומות 0 עד 1 היא ממשיכה ממקום 2, ולכן 2. "
-            "הפונקציה בודקת כל נקודת התחלה 0, 1, 2, ומוצאת 3 מופעים.")
-st.numeric("כמה פעמים מתבצעת ההשוואה `s[i:i + len(sub)] == sub` בקריאה `count_overlapping(\"mississippi\", \"issi\")`?",
+            "הלולאה בודקת כל נקודת התחלה 0, 1, 2, ומוצאת 3 מופעים.")
+st.numeric("כמה פעמים מתבצעת ההשוואה `s[i:i + len(sub)] == sub` עבור הקלט `mississippi` ו-`issi`?",
     code='s, sub = "mississippi", "issi"\nprint(len(range(len(s) - len(sub) + 1)))',
     explain="נקודות ההתחלה האפשריות הן `0` עד `len(s) - len(sub)`, כלומר $11-4+1=8$ השוואות.")
 st.fillblank("השלימו את שורת הלולאה.",
-    lines=OL[:2] + ["___"] + OL[3:],
-    right="    for i in range(len(s) - len(sub) + 1):",
-    wrong=["    for i in range(len(s) - len(sub)):", "    for i in range(len(sub)):",
-           "    for i in range(1, len(s) - len(sub) + 1):"],
+    lines=OL[:3] + ["___"] + OL[4:],
+    right="for i in range(len(s) - len(sub) + 1):",
+    wrong=["for i in range(len(s) - len(sub)):", "for i in range(len(sub)):",
+           "for i in range(1, len(s) - len(sub) + 1):"],
     tests=OV_TESTS,
     explain="נקודת ההתחלה האחרונה שבה `sub` עוד נכנסת היא `len(s) - len(sub)`, ו-`range` לא כולל את הגבול, לכן `+ 1`. "
             "בלי `+ 1` מפספסים מופע בסוף (`\"xyz\"`, `\"z\"`), `range(len(sub))` בודק רק את ההתחלה, ו-`range(1, ...)` "
             "מפספס מופע בתחילת המחרוזת.")
 st.findbug("כלי AI הציע את הגרסה הבאה. באיזו שורה הבאג?",
-    lines=["def count_overlapping(s, sub):", "    count = 0", "    for i in range(len(s) - len(sub) + 1):",
-           "        if s[i:i + len(sub) - 1] == sub:", "            count += 1", "    return count"],
-    bug_index=3, fix="        if s[i:i + len(sub)] == sub:",
+    lines=OL[:4] + ["    if s[i:i + len(sub) - 1] == sub:"] + OL[5:],
+    bug_index=4, fix="    if s[i:i + len(sub)] == sub:",
     tests=OV_TESTS,
     explain="החיתוך `s[i:i + len(sub) - 1]` קצר בתו אחד מ-`sub` (הגבול העליון של slice לא נכלל), ולכן הוא לעולם לא שווה "
-            "ל-`sub` והפונקציה מחזירה 0. החיתוך הנכון באורך `len(sub)` הוא `s[i:i + len(sub)]`.")
+            "ל-`sub` ומודפס 0. החיתוך הנכון באורך `len(sub)` הוא `s[i:i + len(sub)]`.")
 ex.open(T, "code",
-    question="המתודה `s.count(sub)` לא סופרת מופעים חופפים: `\"aaaa\".count(\"aa\")` היא 2. כתבו פונקציה "
-             "`count_overlapping(s, sub)` שסופרת **גם** מופעים חופפים, בעזרת לולאת `for` וחיתוך. למשל "
-             "`count_overlapping(\"aaaa\", \"aa\")` מחזירה `3`. אם `sub` ארוכה מ-`s` התשובה 0.",
+    question="המתודה `s.count(sub)` לא סופרת מופעים חופפים: `\"aaaa\".count(\"aa\")` היא 2. כתבו תוכנית שקוראת מהמשתמש "
+             "מחרוזת `s` ואחריה (בשורה נפרדת) מחרוזת `sub`, ומדפיסה כמה פעמים `sub` מופיעה ב-`s`, **כולל** מופעים חופפים, "
+             "בעזרת לולאת `for` וחיתוך. למשל עבור הקלט `aaaa` ו-`aa` יודפס `3`. אם `sub` ארוכה מ-`s` מודפס 0.",
     solution="```python\n" + OV + "\n```\n"
              "בודקים כל נקודת התחלה `i` שבה `sub` עוד נכנסת בתוך `s`, וחותכים חלון באורך `len(sub)`. מכיוון שמתקדמים "
-             "בצעד 1 ולא קופצים אחרי מופע שנמצא, גם מופעים חופפים נספרים. אם `sub` ארוכה מ-`s`, הטווח ריק ומוחזר 0.",
+             "בצעד 1 ולא קופצים אחרי מופע שנמצא, גם מופעים חופפים נספרים. אם `sub` ארוכה מ-`s`, הטווח ריק ומודפס 0.",
     rubric=[("טווח נקודות ההתחלה `range(len(s) - len(sub) + 1)`", 4), ("חיתוך באורך `len(sub)` והשוואה", 4),
-            ("מונה והחזרה", 2)],
+            ("מונה והדפסתו אחרי הלולאה", 2)],
     pitfalls=["שימוש ב-`s.count(sub)`: לא סופר חפיפות.",
               "off-by-one בגבול הלולאה מפספס מופע בסוף המחרוזת.",
               "חיתוך באורך שגוי (`- 1`): אף השוואה לא מצליחה."],

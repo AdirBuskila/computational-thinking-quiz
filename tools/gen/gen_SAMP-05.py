@@ -303,7 +303,48 @@ print(total)
                 "הערך `0` מסמן סוף, ולכן נצברים רק `4`, `-2`, `5`: $4-2+5=7$. הקלט `8` שאחרי האפס לא נקרא כלל. "
                 "מי שבחר `15` המשיך לקרוא אחרי האפס, ומי שבחר `9` התעלם מהמספר השלילי.")
 
+# Open questions are PLAIN SCRIPTS (input -> while -> print): `def` is only taught in week 8.
+# Their `tests` are (stdin, expected stdout) pairs; the expected output comes from an independent Python reference
+# computed here (not typed by hand, and not by running the solution itself).
+
+
+def ref_collatz(n):
+    s = 0
+    while n != 1:
+        n = n // 2 if n % 2 == 0 else 3 * n + 1
+        s += 1
+    return s
+
+
+def ref_guess(secret, guesses):
+    out = []
+    for g in guesses:
+        if g == secret:
+            break
+        out.append("higher" if g < secret else "lower")
+    return "\n".join(out + ["correct", str(guesses.index(secret) + 1)])
+
+
+def ref_first_over(limit):
+    k = 1
+    while k * (k + 1) // 2 <= limit:
+        k += 1
+    return k
+
+
 # ================================================================ open 1: count digits
+DIG_TESTS = [(f"{n}\n", str(len(str(n)))) for n in (0, 7, 10, 70500, 999999)]
+DIG = c('''
+n = int(input())
+count = 0
+if n == 0:
+    count = 1
+while n > 0:
+    count += 1
+    n //= 10
+print(count)
+''')
+DL = DIG.split("\n")
 st = ex.steps()
 st.predict("גרסה ראשונה של הפתרון, בלי טיפול מיוחד ב-0. מה ידפיס הקוד?",
     code=c('''
@@ -317,59 +358,55 @@ print(count)
     wrong=["1", "ERROR:ZeroDivisionError", "NONE"],
     explain="עבור $n=0$ התנאי `n > 0` שקר כבר בבדיקה הראשונה, הלולאה לא רצה אף פעם ומודפס `0`. "
             "אבל למספר 0 יש ספרה אחת, ולכן צריך לטפל במקרה הזה בנפרד.")
-st.numeric("כמה סיבובים תבצע הלולאה עבור `count_digits(70500)`?",
+st.numeric("כמה סיבובים תבצע הלולאה עבור הקלט `70500`?",
     code="n = 70500\nc = 0\nwhile n > 0:\n    c += 1\n    n //= 10\nprint(c)",
     explain="כל סיבוב מוריד ספרה אחת: `70500 → 7050 → 705 → 70 → 7 → 0`, כלומר 5 סיבובים. האפסים נספרים כמו כל ספרה.")
 st.fillblank("השלימו את השורה החסרה בפתרון.",
-    lines=["def count_digits(n):", "    if n == 0:", "        return 1", "    count = 0", "___",
-           "        count += 1", "        n //= 10", "    return count"],
-    right="    while n > 0:",
-    wrong=["    while n > 9:", "    while n >= 0:", "    while n > 1:"],
-    tests="assert count_digits(0) == 1\nassert count_digits(7) == 1\nassert count_digits(70500) == 5\n"
-          "assert count_digits(10) == 2",
+    lines=DL[:4] + ["___"] + DL[5:],
+    right="while n > 0:",
+    wrong=["while n > 9:", "while n % 10 > 0:", "while n > 1:"],
+    tests=DIG_TESTS,
     explain="ממשיכים כל עוד נשארו ספרות, כלומר `n > 0`. `n > 9` עוצר ספרה אחת מוקדם מדי, `n > 1` מפספס את המספר 10 "
-            "(אחרי סיבוב אחד `n` הוא 1), ו-`n >= 0` לעולם לא נעצר, כי `0 // 10` הוא שוב 0.")
+            "(אחרי סיבוב אחד `n` הוא 1), ו-`n % 10 > 0` נעצר כבר באפס הראשון מימין (עבור `70500` מודפס 0).")
 st.findbug("כלי AI הציע את הגרסה הבאה. באיזו שורה הבאג?",
-    lines=["def count_digits(n):", "    if n == 0:", "        return 1", "    count = 0", "    while n > 0:",
-           "        count += 1", "        n = n / 10", "    return count"],
-    bug_index=6, fix="        n = n // 10",
-    tests="assert count_digits(0) == 1\nassert count_digits(7) == 1\nassert count_digits(70500) == 5",
-    explain="`/` מחזיר `float`: `7 / 10` הוא `0.7`, וזה עדיין גדול מ-0. `n` ממשיך להתחלק עשרות פעמים עד שהוא מתאפס "
+    lines=DL[:6] + ["    n = n / 10"] + DL[7:],
+    bug_index=6, fix="    n //= 10",
+    tests=DIG_TESTS,
+    explain="`/` מחזיר `float`: `7 / 10` הוא `0.7`, וזה עדיין גדול מ-0. `n` ממשיך להתחלק מאות פעמים עד שהוא מתאפס "
             "בייצוג הממשי, ולכן הספירה שגויה לגמרי. צריך חילוק שלם `//`.")
 ex.open(T, "code",
-    question="כתבו פונקציה `count_digits(n)` שמקבלת מספר שלם $n\\ge 0$ ומחזירה את מספר הספרות שלו, בעזרת לולאת `while` "
-             "(בלי להמיר למחרוזת). למשל `count_digits(70500)` מחזירה `5` ו-`count_digits(0)` מחזירה `1`.",
-    solution="```python\ndef count_digits(n):\n    if n == 0:\n        return 1\n    count = 0\n    while n > 0:\n"
-             "        count += 1\n        n //= 10\n    return count\n```\n"
+    question="כתבו תוכנית שקוראת מהמשתמש מספר שלם $n\\ge 0$ ומדפיסה את מספר הספרות שלו, בעזרת לולאת `while` "
+             "(בלי להמיר למחרוזת). למשל עבור הקלט `70500` יודפס `5`, ועבור הקלט `0` יודפס `1`.",
+    solution="```python\n" + DIG + "\n```\n"
              "כל סיבוב מוריד את ספרת האחדות (`n //= 10`) וסופר אותה. הלולאה נעצרת כשלא נשארו ספרות ($n=0$). "
              "המקרה $n=0$ מטופל לפני הלולאה, כי עבורו הלולאה לא רצה כלל, אבל יש לו ספרה אחת.",
     rubric=[("לולאה עם תנאי עצירה נכון `n > 0`", 3), ("קידום בחילוק שלם `n //= 10`", 3),
-            ("מונה שמאותחל ל-0 וגדל בכל סיבוב", 2), ("טיפול במקרה הקצה $n=0$", 2)],
-    pitfalls=["שכחת המקרה $n=0$: הלולאה לא רצה ומוחזר 0 במקום 1.",
+            ("מונה שמאותחל ל-0, גדל בכל סיבוב ומודפס בסוף", 2), ("טיפול במקרה הקצה $n=0$", 2)],
+    pitfalls=["שכחת המקרה $n=0$: הלולאה לא רצה ומודפס 0 במקום 1.",
               "`n / 10` במקום `n // 10` מייצר מספר ממשי שלא מגיע ל-0 אחרי מספר הספרות.",
               "תנאי `n > 9` מפספס את הספרה האחרונה."],
     steps=st,
-    tests="assert count_digits(0) == 1\nassert count_digits(7) == 1\nassert count_digits(70500) == 5\n"
-          "assert count_digits(999999) == 6",
+    tests=DIG_TESTS,
     points=10)
 
 # ================================================================ open 2: reverse a number
+REV_TESTS = [(f"{n}\n", str(int(str(n)[::-1]))) for n in (4731, 0, 1200, 9, 907)]
+REV = c('''
+n = int(input())
+r = 0
+while n > 0:
+    r = r * 10 + n % 10
+    n //= 10
+print(r)
+''')
+RVL = REV.split("\n")
 st = ex.steps()
-st.predict("מה ידפיס הקוד הבא, שמשתמש בפונקציה מהפתרון?",
-    code=c('''
-def reverse_number(n):
-    r = 0
-    while n > 0:
-        r = r * 10 + n % 10
-        n //= 10
-    return r
-
-print(reverse_number(1200), reverse_number(907))
-'''),
-    wrong=["0021 709", "21 79", "12 709"],
-    explain="`1200` מתהפך ל-`0021`, אבל זה מספר ולא מחרוזת, ולכן האפסים המובילים נעלמים: `21`. ב-`907` האפס "
-            "האמצעי נשמר: `709`.")
-st.choice("מה ערכם של `r` ושל `n` אחרי **שני** סיבובים בקריאה `reverse_number(4731)`?",
+st.predict("מה ידפיס הפתרון עבור הקלט `1200`?",
+    code=REV, stdin="1200\n",
+    wrong=["0021", "12", "2100"],
+    explain="`1200` מתהפך ל-`0021`, אבל `r` הוא מספר ולא מחרוזת, ולכן האפסים המובילים נעלמים: בשני הסיבובים "
+            "הראשונים `r` נשאר 0, ואז מצטרפות הספרות 2 ו-1 ומודפס `21`.")
+st.choice("מה ערכם של `r` ושל `n` אחרי **שני** סיבובים עבור הקלט `4731`?",
     right="`r = 13`, `n = 47`",
     wrong=["`r = 31`, `n = 47`", "`r = 13`, `n = 473`", "`r = 137`, `n = 4`"],
     explain="סיבוב 1: `r = 0 * 10 + 1 = 1`, `n = 473`. סיבוב 2: `r = 1 * 10 + 3 = 13`, `n = 47`. "
@@ -377,132 +414,139 @@ st.choice("מה ערכם של `r` ושל `n` אחרי **שני** סיבובים 
     claim={"type": "stdout", "fmt": "raw", "code":
            "n, r = 4731, 0\nfor _ in range(2):\n    r = r * 10 + n % 10\n    n //= 10\n"
            "print('`r = ' + str(r) + '`, `n = ' + str(n) + '`')"})
-st.order("סדרו את שורות הפתרון.",
-    lines=["def reverse_number(n):", "    r = 0", "    while n > 0:", "        r = r * 10 + n % 10",
-           "        n //= 10", "    return r"],
-    tests="assert reverse_number(4731) == 1374\nassert reverse_number(5) == 5\nassert reverse_number(1200) == 21",
-    explain="אתחול הצובר, לולאה עם תנאי עצירה, הוספת הספרה הנוכחית ל-`r` **לפני** שמקצצים אותה מ-`n`, והחזרה אחרי הלולאה.")
-st.findbug("באיזו שורה הבאג בגרסה הזו?",
-    lines=["def reverse_number(n):", "    r = 0", "    while n > 0:", "        r = r + n % 10",
-           "        n //= 10", "    return r"],
-    bug_index=3, fix="        r = r * 10 + n % 10",
-    tests="assert reverse_number(4731) == 1374\nassert reverse_number(5) == 5",
-    explain="בלי הכפלה ב-10, `r` רק מחבר את הספרות (מתקבל סכום הספרות 15 במקום 1374). ההכפלה ב-10 \"מפנה מקום\" "
-            "לספרה החדשה בצד ימין.")
+st.fillblank("השלימו את עדכון `r` בתוך הלולאה.",
+    lines=RVL[:3] + ["___"] + RVL[4:],
+    right="    r = r * 10 + n % 10",
+    wrong=["    r = r + n % 10", "    r = r * 10 + n // 10", "    r = n % 10 * 10 + r"],
+    tests=REV_TESTS,
+    explain="הכפלת `r` ב-10 \"מפנה מקום\" לספרה החדשה בצד ימין, ואז מוסיפים את ספרת האחדות `n % 10`. "
+            "בלי ההכפלה מתקבל סכום הספרות; `n // 10` הוא כל המספר בלי ספרת האחדות ולא הספרה עצמה; "
+            "ו-`n % 10 * 10 + r` מכפיל את הספרה החדשה במקום את מה שנבנה עד כה.")
+st.findbug("באיזו שורה הבאג בגרסה הזו? (עבור `4731` היא מדפיסה `137`.)",
+    lines=RVL[:2] + ["while n > 9:"] + RVL[3:],
+    bug_index=2, fix="while n > 0:",
+    tests=REV_TESTS,
+    explain="עם `n > 9` הלולאה נעצרת כשנשארה ספרה אחת ב-`n`, ולכן הספרה השמאלית של המספר (4) לא עוברת ל-`r`. "
+            "צריך להמשיך כל עוד נשארו ספרות: `n > 0`.")
 ex.open(T, "code",
-    question="כתבו פונקציה `reverse_number(n)` שמקבלת מספר שלם $n\\ge 0$ ומחזירה את המספר שספרותיו בסדר הפוך, "
-             "בעזרת `%` ו-`//` בלבד (בלי מחרוזות). למשל `reverse_number(4731)` מחזירה `1374` "
-             "ו-`reverse_number(1200)` מחזירה `21`.",
-    solution="```python\ndef reverse_number(n):\n    r = 0\n    while n > 0:\n        r = r * 10 + n % 10\n"
-             "        n //= 10\n    return r\n```\n"
+    question="כתבו תוכנית שקוראת מהמשתמש מספר שלם $n\\ge 0$ ומדפיסה את המספר שספרותיו בסדר הפוך, "
+             "בעזרת `%` ו-`//` בלבד (בלי מחרוזות). למשל עבור הקלט `4731` יודפס `1374`, ועבור הקלט `1200` יודפס `21`.",
+    solution="```python\n" + REV + "\n```\n"
              "בכל סיבוב לוקחים את ספרת האחדות של `n` ומצרפים אותה מימין ל-`r` (הכפלה ב-10 ואז חיבור). "
-             "כש-`n` מגיע ל-0 כל הספרות הועברו. עבור $n=0$ הלולאה לא רצה ומוחזר 0, כנדרש.",
+             "כש-`n` מגיע ל-0 כל הספרות הועברו. עבור $n=0$ הלולאה לא רצה ומודפס 0, כנדרש.",
     rubric=[("לולאה שרצה כל עוד `n > 0`", 3), ("עדכון `r = r * 10 + n % 10`", 4), ("קיצוץ `n //= 10`", 2),
-            ("החזרת `r` אחרי הלולאה", 1)],
+            ("הדפסת `r` אחרי הלולאה", 1)],
     pitfalls=["שכחת ההכפלה ב-10 נותנת את סכום הספרות.",
               "עדכון `n` לפני השימוש ב-`n % 10` מאבד את ספרת האחדות.",
-              "ציפייה ש-`reverse_number(1200)` יחזיר `0021`: מספר לא שומר אפסים מובילים."],
+              "ציפייה שעבור `1200` יודפס `0021`: מספר לא שומר אפסים מובילים."],
     steps=st,
-    tests="assert reverse_number(4731) == 1374\nassert reverse_number(0) == 0\nassert reverse_number(1200) == 21\n"
-          "assert reverse_number(9) == 9",
+    tests=REV_TESTS,
     points=10)
 
 # ================================================================ open 3: Collatz steps
+COL_TESTS = [(f"{n}\n", str(ref_collatz(n))) for n in (1, 2, 6, 7, 27)]
+COL = c('''
+n = int(input())
+steps = 0
+while n != 1:
+    if n % 2 == 0:
+        n = n // 2
+    else:
+        n = 3 * n + 1
+    steps += 1
+print(steps)
+''')
+CL = COL.split("\n")
 st = ex.steps()
-st.numeric("מה תחזיר `collatz_steps(6)`?",
-    code="n, s = 6, 0\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\n"
-         "    s += 1\nprint(s)",
+st.numeric("מה ידפיס הפתרון עבור הקלט `6`?",
+    code=COL, stdin="6\n",
     explain="הסדרה: `6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1`. יש בה 8 מעברים, ולכן 8 צעדים.")
-st.numeric("מהו הערך **הגדול ביותר** ש-`n` מקבל במהלך `collatz_steps(7)`?",
+st.numeric("מהו הערך **הגדול ביותר** ש-`n` מקבל במהלך הריצה עבור הקלט `7`?",
     code="n, m = 7, 7\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\n"
          "    if n > m:\n        m = n\nprint(m)",
     explain="`7 → 22 → 11 → 34 → 17 → 52 → 26 → 13 → 40 → 20 → 10 → 5 → 16 → 8 → 4 → 2 → 1`. הערך הגדול ביותר הוא 52. "
             "הסדרה עולה ויורדת, ולכן אי אפשר לנחש את מספר הסיבובים מראש: זו בדיוק דוגמה ללולאת `while`.")
 st.fillblank("השלימו את תנאי הלולאה.",
-    lines=["def collatz_steps(n):", "    steps = 0", "___", "        if n % 2 == 0:", "            n = n // 2",
-           "        else:", "            n = 3 * n + 1", "        steps += 1", "    return steps"],
-    right="    while n != 1:",
-    wrong=["    while n > 2:", "    while n % 2 == 0:", "    while n != 2:"],
-    tests="assert collatz_steps(1) == 0\nassert collatz_steps(2) == 1\nassert collatz_steps(6) == 8\n"
-          "assert collatz_steps(7) == 16",
+    lines=CL[:2] + ["___"] + CL[3:],
+    right="while n != 1:",
+    wrong=["while n > 2:", "while n % 2 == 0:", "while n != 2:"],
+    tests=COL_TESTS,
     explain="עוצרים בדיוק כשמגיעים ל-1. `n > 2` עוצר כבר ב-2 (צעד אחד מוקדם), `n % 2 == 0` עוצר במספר האי-זוגי הראשון, "
             "ו-`n != 2` עוצר צעד לפני הסוף.")
-st.findbug("בגרסה הבאה הפונקציה מחזירה 1 כמעט תמיד. באיזו שורה הבאג?",
-    lines=["def collatz_steps(n):", "    steps = 0", "    while n != 1:", "        if n % 2 == 0:",
-           "            n = n // 2", "        else:", "            n = 3 * n + 1", "    steps += 1", "    return steps"],
-    bug_index=7, fix="        steps += 1",
-    tests="assert collatz_steps(6) == 8\nassert collatz_steps(1) == 0",
-    explain="`steps += 1` מוזח ברמה של גוף הפונקציה, ולכן הוא מחוץ ללולאה ומתבצע פעם אחת בלבד אחריה. "
+st.findbug("בגרסה הבאה התוכנית מדפיסה 1 כמעט תמיד. באיזו שורה הבאג?",
+    lines=CL[:7] + ["steps += 1"] + CL[8:],
+    bug_index=7, fix="    steps += 1",
+    tests=COL_TESTS,
+    explain="`steps += 1` אינו מוזח, ולכן הוא מחוץ ללולאה ומתבצע פעם אחת בלבד אחריה. "
             "בפייתון ההזחה היא שקובעת מה בתוך הלולאה: צריך להזיח את השורה פנימה, לאותה רמה של ה-`if`.")
 ex.open(T, "code",
     question="סדרת קולץ: מתחילים ממספר שלם $n\\ge 1$. אם $n$ זוגי מחלקים אותו ב-2, ואחרת מחליפים אותו ב-$3n+1$. "
-             "חוזרים על זה עד שמגיעים ל-1.\nכתבו פונקציה `collatz_steps(n)` שמחזירה כמה צעדים נדרשים כדי להגיע ל-1. "
-             "למשל `collatz_steps(6)` מחזירה `8` ו-`collatz_steps(1)` מחזירה `0`.",
-    solution="```python\ndef collatz_steps(n):\n    steps = 0\n    while n != 1:\n        if n % 2 == 0:\n"
-             "            n = n // 2\n        else:\n            n = 3 * n + 1\n        steps += 1\n    return steps\n```\n"
+             "חוזרים על זה עד שמגיעים ל-1.\nכתבו תוכנית שקוראת מהמשתמש את $n$ ומדפיסה כמה צעדים נדרשים כדי להגיע ל-1. "
+             "למשל עבור הקלט `6` יודפס `8`, ועבור הקלט `1` יודפס `0`.",
+    solution="```python\n" + COL + "\n```\n"
              "אין דרך לדעת מראש כמה סיבובים יידרשו, ולכן זו לולאת `while` עם תנאי עצירה `n != 1`. "
-             "בכל סיבוב בוחרים ענף לפי הזוגיות וסופרים צעד. עבור $n=1$ הלולאה לא רצה ומוחזר 0. "
+             "בכל סיבוב בוחרים ענף לפי הזוגיות וסופרים צעד. עבור $n=1$ הלולאה לא רצה ומודפס 0. "
              "משתמשים ב-`//` ולא ב-`/` כדי ש-`n` יישאר שלם.",
     rubric=[("תנאי עצירה `n != 1`", 3), ("ענף זוגי `n // 2` וענף אי-זוגי `3 * n + 1` עם `if`/`else`", 4),
-            ("מונה צעדים בתוך הלולאה", 2), ("החזרת המונה", 1)],
+            ("מונה צעדים בתוך הלולאה", 2), ("הדפסת המונה אחרי הלולאה", 1)],
     pitfalls=["מונה שמוזח מחוץ ללולאה נספר פעם אחת בלבד.",
               "שני `if` נפרדים במקום `if`/`else`: אחרי החילוק ב-2 המספר נבדק שוב באותו סיבוב.",
               "`n / 2` הופך את `n` ל-`float`."],
     steps=st,
-    tests="assert collatz_steps(1) == 0\nassert collatz_steps(6) == 8\nassert collatz_steps(7) == 16\n"
-          "assert collatz_steps(27) == 111",
+    tests=COL_TESTS,
     points=10)
 
 # ================================================================ open 4: guessing loop (sentinel input)
 GUESS = c('''
-def guess_game(secret):
-    tries = 0
-    guess = -1
-    while guess != secret:
-        guess = int(input())
-        tries += 1
-        if guess < secret:
-            print("higher")
-        elif guess > secret:
-            print("lower")
-    print("correct")
-    return tries
+secret = int(input())
+tries = 0
+guess = -1
+while guess != secret:
+    guess = int(input())
+    tries += 1
+    if guess < secret:
+        print("higher")
+    elif guess > secret:
+        print("lower")
+print("correct")
+print(tries)
 ''')
-GUESS_TESTS = ('feed = iter(["50", "25", "37"])\ninput = lambda *a: next(feed)\nassert guess_game(37) == 3\n'
-               'feed = iter(["8"])\nassert guess_game(8) == 1\nfeed = iter(["1", "99", "2", "3"])\n'
-               'assert guess_game(3) == 4')
+GUESS_TESTS = [("\n".join(map(str, [s] + g)) + "\n", ref_guess(s, g))
+               for s, g in ((37, [50, 25, 37]), (8, [8]), (3, [1, 99, 2, 3]))]
+GL = GUESS.split("\n")
 st = ex.steps()
-st.predict("מה ידפיס הקוד הבא?",
-    code=GUESS + "\n\nprint(guess_game(37))", stdin="50\n25\n37\n",
+st.predict("מה ידפיס הפתרון?",
+    code=GUESS, stdin="37\n50\n25\n37\n",
     wrong=["lower\nhigher\ncorrect\n2", "higher\nlower\ncorrect\n3", "lower\nhigher\n3"],
-    explain="50 גדול מ-37 ולכן `lower`; 25 קטן ולכן `higher`; 37 שווה, אף ענף לא מדפיס, והלולאה נעצרת. אחרי הלולאה "
-            "מודפס `correct`, ואז הערך המוחזר 3 (שלושה ניחושים, כולל הנכון).")
-st.numeric("משתמש מקליד `10`, `90`, `55`, `60` כש-`secret` הוא 60. כמה פעמים תיקרא `input()`?",
+    explain="הסוד הוא 37. 50 גדול מ-37 ולכן `lower`; 25 קטן ולכן `higher`; 37 שווה, אף ענף לא מדפיס, והלולאה נעצרת. "
+            "אחרי הלולאה מודפס `correct`, ואז מספר הניחושים 3 (שלושה ניחושים, כולל הנכון).")
+st.numeric("הסוד הוא 60 והמשתמש מנחש `10`, `90`, `55`, `60`. כמה פעמים תיקרא `input()` **בתוך** הלולאה?",
     code="secret, tries, guess = 60, 0, -1\nwhile guess != secret:\n    guess = int(input())\n    tries += 1\nprint(tries)",
     stdin="10\n90\n55\n60\n",
-    explain="קריאה אחת בכל סיבוב, והלולאה נעצרת מיד אחרי הניחוש 60: ארבע קריאות.")
+    explain="קריאה אחת בכל סיבוב, והלולאה נעצרת מיד אחרי הניחוש 60: ארבע קריאות (ועוד קריאה אחת לפני הלולאה, לסוד).")
 st.predict("מה יקרה אם נאתחל `guess = secret` במקום `guess = -1`? מה ידפיס הקוד?",
-    code=GUESS.replace("guess = -1", "guess = secret") + "\n\nprint(guess_game(5))", stdin="5\n",
+    code=GUESS.replace("guess = -1", "guess = secret"), stdin="5\n5\n",
     wrong=["correct\n1", "ERROR:NameError", "NONE"],
-    explain="התנאי `guess != secret` נבדק **לפני** הסיבוב הראשון ומיד שקר, לכן הלולאה לא רצה אף פעם, לא נקרא שום קלט, "
-            "ומוחזר 0. בשביל זה מאתחלים את `guess` לערך שבטוח שונה מהסוד.")
+    explain="התנאי `guess != secret` נבדק **לפני** הסיבוב הראשון ומיד שקר, לכן הלולאה לא רצה אף פעם, לא נקרא שום ניחוש, "
+            "ומודפסים `correct` ו-0. בשביל זה מאתחלים את `guess` לערך שבטוח שונה מהסוד.")
 st.fillblank("השלימו את השורה החסרה.",
-    lines=GUESS.split("\n")[:3] + ["___"] + GUESS.split("\n")[4:],
-    right="    while guess != secret:",
-    wrong=["    while guess == secret:", "    while guess < secret:", "    while tries < 3:"],
+    lines=GL[:3] + ["___"] + GL[4:],
+    right="while guess != secret:",
+    wrong=["while guess == secret:", "while guess < secret:", "while tries < 3:"],
     tests=GUESS_TESTS,
     explain="ממשיכים לבקש ניחוש כל עוד הניחוש **שונה** מהסוד. `guess == secret` לא נכנס ללולאה בכלל, `guess < secret` "
             "נעצר אחרי ניחוש גבוה מדי, ו-`tries < 3` סופר ניסיונות במקום לבדוק את הניחוש.")
 ex.open(T, "code",
-    question="כתבו פונקציה `guess_game(secret)` שקוראת ניחושים מהמשתמש (מספר שלם בכל שורה, עם `input()`) עד שהמשתמש "
-             "מנחש את `secret`. אחרי כל ניחוש שגוי היא מדפיסה `higher` אם הסוד גדול מהניחוש, או `lower` אם הוא קטן ממנו. "
-             "כשהניחוש נכון היא מדפיסה `correct` ומחזירה את מספר הניחושים (כולל הנכון).",
+    question="כתבו תוכנית למשחק ניחושים לשני שחקנים. השורה הראשונה בקלט היא המספר הסודי `secret`; אחריה התוכנית "
+             "קוראת ניחושים (מספר שלם בכל שורה, עם `input()`) עד שהמשתמש מנחש את `secret`. אחרי כל ניחוש שגוי היא "
+             "מדפיסה `higher` אם הסוד גדול מהניחוש, או `lower` אם הוא קטן ממנו. כשהניחוש נכון היא מדפיסה `correct`, "
+             "ובשורה נפרדת את מספר הניחושים (כולל הנכון).",
     solution="```python\n" + GUESS + "\n```\n"
              "מספר הסיבובים תלוי במשתמש, ולכן זו לולאת `while` שתנאי העצירה שלה הוא \"הניחוש שווה לסוד\". "
              "`guess` מאותחל ל-`-1` כדי שהתנאי יהיה אמת בבדיקה הראשונה (בהנחה שהסוד אינו שלילי). "
              "בכל סיבוב קוראים, סופרים ומדפיסים רמז; כשהניחוש נכון שני התנאים שקר ולא מודפס רמז.",
     rubric=[("לולאה שנעצרת בדיוק כשהניחוש שווה לסוד", 4), ("קריאה והמרה `int(input())` בתוך הלולאה", 2),
-            ("רמז נכון עם `if`/`elif`", 3), ("ספירת ניסיונות והחזרה, הדפסת `correct`", 3)],
+            ("רמז נכון עם `if`/`elif`", 3), ("ספירת ניסיונות, הדפסת `correct` ומספר הניסיונות", 3)],
     pitfalls=["אתחול `guess` לערך שעלול להיות שווה לסוד: הלולאה לא רצה.",
               "שכחת `int(...)`: השוואה בין מחרוזת למספר (`\"5\" != 5` תמיד אמת, והלולאה לא נעצרת).",
               "הדפסת `lower`/`higher` הפוכים: הרמז מתאר את הסוד ביחס לניחוש."],
@@ -511,10 +555,21 @@ ex.open(T, "code",
     points=12)
 
 # ================================================================ open 5: first k whose sum passes a limit
+FSO_TESTS = [(f"{n}\n", str(ref_first_over(n))) for n in (10, 0, 20, 14, 15, 11)]
+FSO = c('''
+limit = int(input())
+k = 0
+total = 0
+while total <= limit:
+    k += 1
+    total += k
+print(k)
+''')
+FL = FSO.split("\n")
 st = ex.steps()
-st.numeric("בקריאה `first_sum_over(20)`, מה ערכו של `total` כשהלולאה נעצרת?",
+st.numeric("עבור הקלט `20`, מה ערכו של `total` כשהלולאה נעצרת?",
     code="limit, k, total = 20, 0, 0\nwhile total <= limit:\n    k += 1\n    total += k\nprint(total)",
-    explain="`total` עובר `1, 3, 6, 10, 15, 21`. רק כש-`total` הוא 21 התנאי `21 <= 20` נכשל. הפונקציה מחזירה `k = 6`.")
+    explain="`total` עובר `1, 3, 6, 10, 15, 21`. רק כש-`total` הוא 21 התנאי `21 <= 20` נכשל. התוכנית מדפיסה `k = 6`.")
 st.predict("מה ידפיס הקוד הבא?",
     code=c('''
 limit = 0
@@ -528,28 +583,25 @@ print(k, total)
     wrong=["0 0", "1 0", "2 3"],
     explain="בבדיקה הראשונה `0 <= 0` אמת, ולכן מתבצע סיבוב אחד: `k = 1`, `total = 1`. עכשיו `1 <= 0` שקר. "
             "התנאי `<=` (ולא `<`) הוא שגורם לסיבוב הזה, כי מחפשים סכום **גדול ממש** מהגבול.")
-st.findbug("באיזו שורה הבאג? (הפונקציה צריכה להחזיר את ה-$k$ הקטן ביותר שעבורו הסכום **גדול ממש** מהגבול.)",
-    lines=["def first_sum_over(limit):", "    k = 0", "    total = 0", "    while total < limit:", "        k += 1",
-           "        total += k", "    return k"],
-    bug_index=3, fix="    while total <= limit:",
-    tests="assert first_sum_over(10) == 5\nassert first_sum_over(0) == 1\nassert first_sum_over(11) == 5",
-    explain="עם `<` הלולאה נעצרת כשהסכום **שווה** לגבול. עבור `limit = 10` היא נעצרת ב-`total = 10` ומחזירה 4, אבל "
+st.findbug("באיזו שורה הבאג? (התוכנית צריכה להדפיס את ה-$k$ הקטן ביותר שעבורו הסכום **גדול ממש** מהגבול.)",
+    lines=FL[:3] + ["while total < limit:"] + FL[4:],
+    bug_index=3, fix="while total <= limit:",
+    tests=FSO_TESTS,
+    explain="עם `<` הלולאה נעצרת כשהסכום **שווה** לגבול. עבור הקלט `10` היא נעצרת ב-`total = 10` ומדפיסה 4, אבל "
             "$1+2+3+4=10$ אינו גדול מ-10. בעיית גבול קלאסית: תמיד לבדוק את המקרה שבו הסכום שווה בדיוק לגבול.")
 ex.open(T, "code",
-    question="כתבו פונקציה `first_sum_over(limit)` שמקבלת מספר שלם $limit\\ge 0$ ומחזירה את המספר הקטן ביותר $k$ "
-             "שעבורו $1+2+\\dots+k > limit$. השתמשו בלולאת `while` ובצובר. למשל `first_sum_over(10)` מחזירה `5` "
+    question="כתבו תוכנית שקוראת מהמשתמש מספר שלם $limit\\ge 0$ ומדפיסה את המספר הקטן ביותר $k$ "
+             "שעבורו $1+2+\\dots+k > limit$. השתמשו בלולאת `while` ובצובר. למשל עבור הקלט `10` יודפס `5` "
              "(כי $1+2+3+4=10$ אינו גדול מ-10, אבל $1+\\dots+5=15$ כן).",
-    solution="```python\ndef first_sum_over(limit):\n    k = 0\n    total = 0\n    while total <= limit:\n"
-             "        k += 1\n        total += k\n    return k\n```\n"
+    solution="```python\n" + FSO + "\n```\n"
              "הלולאה ממשיכה כל עוד הסכום **עדיין לא** עבר את הגבול (`total <= limit`). בכל סיבוב מוסיפים את המספר הבא. "
              "כשהלולאה נעצרת, `total` גדול מהגבול בפעם הראשונה ו-`k` הוא המספר האחרון שנוסף.",
     rubric=[("תנאי `total <= limit` (כולל המקרה של שוויון)", 4), ("קידום `k` לפני הוספתו לצובר", 3),
-            ("אתחול נכון של `k` ושל `total`", 2), ("החזרת `k`", 1)],
+            ("אתחול נכון של `k` ושל `total`", 2), ("הדפסת `k` אחרי הלולאה", 1)],
     pitfalls=["`<` במקום `<=`: שגיאה כשהסכום שווה בדיוק לגבול.",
               "הוספת `k` לצובר לפני הקידום מוסיפה 0 בסיבוב הראשון ומזיזה את כל התשובה באחד."],
     steps=st,
-    tests="assert first_sum_over(10) == 5\nassert first_sum_over(0) == 1\nassert first_sum_over(20) == 6\n"
-          "assert first_sum_over(14) == 5\nassert first_sum_over(15) == 6",
+    tests=FSO_TESTS,
     points=10)
 
 ex.save()

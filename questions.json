@@ -103,7 +103,7 @@
    "code",
    "mcq"
   ],
-  "built": "2026-11-30T14:52:58Z",
+  "built": "2026-11-30T20:28:44Z",
   "exams": [
    {
     "examCode": "SAMP-01",
@@ -5326,10 +5326,10 @@
    "num": 18,
    "kind": "code",
    "topic": "conditions_while",
-   "question": "כתבו פונקציה `count_digits(n)` שמקבלת מספר שלם $n\\ge 0$ ומחזירה את מספר הספרות שלו, בעזרת לולאת `while` (בלי להמיר למחרוזת). למשל `count_digits(70500)` מחזירה `5` ו-`count_digits(0)` מחזירה `1`.",
+   "question": "כתבו תוכנית שקוראת מהמשתמש מספר שלם $n\\ge 0$ ומדפיסה את מספר הספרות שלו, בעזרת לולאת `while` (בלי להמיר למחרוזת). למשל עבור הקלט `70500` יודפס `5`, ועבור הקלט `0` יודפס `1`.",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef count_digits(n):\n    if n == 0:\n        return 1\n    count = 0\n    while n > 0:\n        count += 1\n        n //= 10\n    return count\n```\nכל סיבוב מוריד את ספרת האחדות (`n //= 10`) וסופר אותה. הלולאה נעצרת כשלא נשארו ספרות ($n=0$). המקרה $n=0$ מטופל לפני הלולאה, כי עבורו הלולאה לא רצה כלל, אבל יש לו ספרה אחת.",
+   "solution": "```python\nn = int(input())\ncount = 0\nif n == 0:\n    count = 1\nwhile n > 0:\n    count += 1\n    n //= 10\nprint(count)\n```\nכל סיבוב מוריד את ספרת האחדות (`n //= 10`) וסופר אותה. הלולאה נעצרת כשלא נשארו ספרות ($n=0$). המקרה $n=0$ מטופל לפני הלולאה, כי עבורו הלולאה לא רצה כלל, אבל יש לו ספרה אחת.",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -5343,9 +5343,9 @@
      "html": "קידום בחילוק שלם <code class=\"tok\" dir=\"ltr\">n //= 10</code>"
     },
     {
-     "text": "מונה שמאותחל ל-0 וגדל בכל סיבוב",
+     "text": "מונה שמאותחל ל-0, גדל בכל סיבוב ומודפס בסוף",
      "points": 2,
-     "html": "מונה שמאותחל ל-0 וגדל בכל סיבוב"
+     "html": "מונה שמאותחל ל-0, גדל בכל סיבוב ומודפס בסוף"
     },
     {
      "text": "טיפול במקרה הקצה $n=0$",
@@ -5355,7 +5355,7 @@
    ],
    "rubricSource": "ai-verified",
    "pitfalls": [
-    "שכחת המקרה $n=0$: הלולאה לא רצה ומוחזר 0 במקום 1.",
+    "שכחת המקרה $n=0$: הלולאה לא רצה ומודפס 0 במקום 1.",
     "`n / 10` במקום `n // 10` מייצר מספר ממשי שלא מגיע ל-0 אחרי מספר הספרות.",
     "תנאי `n > 9` מפספס את הספרה האחרונה."
    ],
@@ -5396,96 +5396,96 @@
     },
     {
      "type": "numeric",
-     "prompt": "כמה סיבובים תבצע הלולאה עבור `count_digits(70500)`?",
+     "prompt": "כמה סיבובים תבצע הלולאה עבור הקלט `70500`?",
      "answer": 5,
      "tol": 0,
      "explain": "כל סיבוב מוריד ספרה אחת: `70500 → 7050 → 705 → 70 → 7 → 0`, כלומר 5 סיבובים. האפסים נספרים כמו כל ספרה.",
-     "promptHtml": "כמה סיבובים תבצע הלולאה עבור <code class=\"tok\" dir=\"ltr\">count_digits(70500)</code>?",
+     "promptHtml": "כמה סיבובים תבצע הלולאה עבור הקלט <code class=\"tok\" dir=\"ltr\">70500</code>?",
      "explainHtml": "כל סיבוב מוריד ספרה אחת: <code class=\"tok\" dir=\"ltr\">70500 → 7050 → 705 → 70 → 7 → 0</code>, כלומר 5 סיבובים. האפסים נספרים כמו כל ספרה."
     },
     {
      "type": "fillblank",
      "prompt": "השלימו את השורה החסרה בפתרון.",
      "lines": [
-      "def count_digits(n):",
-      "    if n == 0:",
-      "        return 1",
-      "    count = 0",
+      "n = int(input())",
+      "count = 0",
+      "if n == 0:",
+      "    count = 1",
       "___",
-      "        count += 1",
-      "        n //= 10",
-      "    return count"
+      "    count += 1",
+      "    n //= 10",
+      "print(count)"
      ],
      "blankIndex": 4,
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "    while n > 0:",
-       "html": "    while n &gt; 0:"
+       "value": "while n > 0:",
+       "html": "while n &gt; 0:"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "    while n >= 0:",
-       "html": "    while n &gt;= 0:"
+       "value": "while n % 10 > 0:",
+       "html": "while n % 10 &gt; 0:"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "    while n > 9:",
-       "html": "    while n &gt; 9:"
+       "value": "while n > 9:",
+       "html": "while n &gt; 9:"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "    while n > 1:",
-       "html": "    while n &gt; 1:"
+       "value": "while n > 1:",
+       "html": "while n &gt; 1:"
       }
      ],
      "correctId": "a",
      "code": true,
-     "explain": "ממשיכים כל עוד נשארו ספרות, כלומר `n > 0`. `n > 9` עוצר ספרה אחת מוקדם מדי, `n > 1` מפספס את המספר 10 (אחרי סיבוב אחד `n` הוא 1), ו-`n >= 0` לעולם לא נעצר, כי `0 // 10` הוא שוב 0.",
+     "explain": "ממשיכים כל עוד נשארו ספרות, כלומר `n > 0`. `n > 9` עוצר ספרה אחת מוקדם מדי, `n > 1` מפספס את המספר 10 (אחרי סיבוב אחד `n` הוא 1), ו-`n % 10 > 0` נעצר כבר באפס הראשון מימין (עבור `70500` מודפס 0).",
      "promptHtml": "השלימו את השורה החסרה בפתרון.",
-     "explainHtml": "ממשיכים כל עוד נשארו ספרות, כלומר <code class=\"tok\" dir=\"ltr\">n &gt; 0</code>. <code class=\"tok\" dir=\"ltr\">n &gt; 9</code> עוצר ספרה אחת מוקדם מדי, <code class=\"tok\" dir=\"ltr\">n &gt; 1</code> מפספס את המספר 10 (אחרי סיבוב אחד <code class=\"tok\" dir=\"ltr\">n</code> הוא 1), ו-<code class=\"tok\" dir=\"ltr\">n &gt;= 0</code> לעולם לא נעצר, כי <code class=\"tok\" dir=\"ltr\">0 // 10</code> הוא שוב 0.",
+     "explainHtml": "ממשיכים כל עוד נשארו ספרות, כלומר <code class=\"tok\" dir=\"ltr\">n &gt; 0</code>. <code class=\"tok\" dir=\"ltr\">n &gt; 9</code> עוצר ספרה אחת מוקדם מדי, <code class=\"tok\" dir=\"ltr\">n &gt; 1</code> מפספס את המספר 10 (אחרי סיבוב אחד <code class=\"tok\" dir=\"ltr\">n</code> הוא 1), ו-<code class=\"tok\" dir=\"ltr\">n % 10 &gt; 0</code> נעצר כבר באפס הראשון מימין (עבור <code class=\"tok\" dir=\"ltr\">70500</code> מודפס 0).",
      "linesHtml": [
-      "def count_digits(n):",
-      "    if n == 0:",
-      "        return 1",
-      "    count = 0",
+      "n = int(input())",
+      "count = 0",
+      "if n == 0:",
+      "    count = 1",
       "___",
-      "        count += 1",
-      "        n //= 10",
-      "    return count"
+      "    count += 1",
+      "    n //= 10",
+      "print(count)"
      ]
     },
     {
      "type": "findbug",
      "prompt": "כלי AI הציע את הגרסה הבאה. באיזו שורה הבאג?",
      "lines": [
-      "def count_digits(n):",
-      "    if n == 0:",
-      "        return 1",
-      "    count = 0",
-      "    while n > 0:",
-      "        count += 1",
-      "        n = n / 10",
-      "    return count"
+      "n = int(input())",
+      "count = 0",
+      "if n == 0:",
+      "    count = 1",
+      "while n > 0:",
+      "    count += 1",
+      "    n = n / 10",
+      "print(count)"
      ],
      "bugIndex": 6,
      "code": true,
-     "explain": "`/` מחזיר `float`: `7 / 10` הוא `0.7`, וזה עדיין גדול מ-0. `n` ממשיך להתחלק עשרות פעמים עד שהוא מתאפס בייצוג הממשי, ולכן הספירה שגויה לגמרי. צריך חילוק שלם `//`.",
+     "explain": "`/` מחזיר `float`: `7 / 10` הוא `0.7`, וזה עדיין גדול מ-0. `n` ממשיך להתחלק מאות פעמים עד שהוא מתאפס בייצוג הממשי, ולכן הספירה שגויה לגמרי. צריך חילוק שלם `//`.",
      "promptHtml": "כלי AI הציע את הגרסה הבאה. באיזו שורה הבאג?",
-     "explainHtml": "<code class=\"tok\" dir=\"ltr\">/</code> מחזיר <code class=\"tok\" dir=\"ltr\">float</code>: <code class=\"tok\" dir=\"ltr\">7 / 10</code> הוא <code class=\"tok\" dir=\"ltr\">0.7</code>, וזה עדיין גדול מ-0. <code class=\"tok\" dir=\"ltr\">n</code> ממשיך להתחלק עשרות פעמים עד שהוא מתאפס בייצוג הממשי, ולכן הספירה שגויה לגמרי. צריך חילוק שלם <code class=\"tok\" dir=\"ltr\">//</code>.",
+     "explainHtml": "<code class=\"tok\" dir=\"ltr\">/</code> מחזיר <code class=\"tok\" dir=\"ltr\">float</code>: <code class=\"tok\" dir=\"ltr\">7 / 10</code> הוא <code class=\"tok\" dir=\"ltr\">0.7</code>, וזה עדיין גדול מ-0. <code class=\"tok\" dir=\"ltr\">n</code> ממשיך להתחלק מאות פעמים עד שהוא מתאפס בייצוג הממשי, ולכן הספירה שגויה לגמרי. צריך חילוק שלם <code class=\"tok\" dir=\"ltr\">//</code>.",
      "linesHtml": [
-      "def count_digits(n):",
-      "    if n == 0:",
-      "        return 1",
-      "    count = 0",
-      "    while n &gt; 0:",
-      "        count += 1",
-      "        n = n / 10",
-      "    return count"
+      "n = int(input())",
+      "count = 0",
+      "if n == 0:",
+      "    count = 1",
+      "while n &gt; 0:",
+      "    count += 1",
+      "    n = n / 10",
+      "print(count)"
      ]
     }
    ],
@@ -5498,11 +5498,11 @@
    "year": 2026,
    "source": "sample",
    "topicLabel": "תנאים ולולאת while",
-   "questionHtml": "כתבו פונקציה <code class=\"tok\" dir=\"ltr\">count_digits(n)</code> שמקבלת מספר שלם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n\\ge 0</annotation></semantics></math></span> ומחזירה את מספר הספרות שלו, בעזרת לולאת <code class=\"tok\" dir=\"ltr\">while</code> (בלי להמיר למחרוזת). למשל <code class=\"tok\" dir=\"ltr\">count_digits(70500)</code> מחזירה <code class=\"tok\" dir=\"ltr\">5</code> ו-<code class=\"tok\" dir=\"ltr\">count_digits(0)</code> מחזירה <code class=\"tok\" dir=\"ltr\">1</code>.",
-   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def count_digits(n):\n    if n == 0:\n        return 1\n    count = 0\n    while n &gt; 0:\n        count += 1\n        n //= 10\n    return count</code></pre>כל סיבוב מוריד את ספרת האחדות (<code class=\"tok\" dir=\"ltr\">n //= 10</code>) וסופר אותה. הלולאה נעצרת כשלא נשארו ספרות (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n=0</annotation></semantics></math></span>). המקרה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n=0</annotation></semantics></math></span> מטופל לפני הלולאה, כי עבורו הלולאה לא רצה כלל, אבל יש לו ספרה אחת.",
+   "questionHtml": "כתבו תוכנית שקוראת מהמשתמש מספר שלם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n\\ge 0</annotation></semantics></math></span> ומדפיסה את מספר הספרות שלו, בעזרת לולאת <code class=\"tok\" dir=\"ltr\">while</code> (בלי להמיר למחרוזת). למשל עבור הקלט <code class=\"tok\" dir=\"ltr\">70500</code> יודפס <code class=\"tok\" dir=\"ltr\">5</code>, ועבור הקלט <code class=\"tok\" dir=\"ltr\">0</code> יודפס <code class=\"tok\" dir=\"ltr\">1</code>.",
+   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>n = int(input())\ncount = 0\nif n == 0:\n    count = 1\nwhile n &gt; 0:\n    count += 1\n    n //= 10\nprint(count)</code></pre>כל סיבוב מוריד את ספרת האחדות (<code class=\"tok\" dir=\"ltr\">n //= 10</code>) וסופר אותה. הלולאה נעצרת כשלא נשארו ספרות (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n=0</annotation></semantics></math></span>). המקרה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n=0</annotation></semantics></math></span> מטופל לפני הלולאה, כי עבורו הלולאה לא רצה כלל, אבל יש לו ספרה אחת.",
    "pointsTotal": 10,
    "pitfallsHtml": [
-    "שכחת המקרה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n=0</annotation></semantics></math></span>: הלולאה לא רצה ומוחזר 0 במקום 1.",
+    "שכחת המקרה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n=0</annotation></semantics></math></span>: הלולאה לא רצה ומודפס 0 במקום 1.",
     "<code class=\"tok\" dir=\"ltr\">n / 10</code> במקום <code class=\"tok\" dir=\"ltr\">n // 10</code> מייצר מספר ממשי שלא מגיע ל-0 אחרי מספר הספרות.",
     "תנאי <code class=\"tok\" dir=\"ltr\">n &gt; 9</code> מפספס את הספרה האחרונה."
    ]
@@ -5511,10 +5511,10 @@
    "num": 19,
    "kind": "code",
    "topic": "conditions_while",
-   "question": "כתבו פונקציה `reverse_number(n)` שמקבלת מספר שלם $n\\ge 0$ ומחזירה את המספר שספרותיו בסדר הפוך, בעזרת `%` ו-`//` בלבד (בלי מחרוזות). למשל `reverse_number(4731)` מחזירה `1374` ו-`reverse_number(1200)` מחזירה `21`.",
+   "question": "כתבו תוכנית שקוראת מהמשתמש מספר שלם $n\\ge 0$ ומדפיסה את המספר שספרותיו בסדר הפוך, בעזרת `%` ו-`//` בלבד (בלי מחרוזות). למשל עבור הקלט `4731` יודפס `1374`, ועבור הקלט `1200` יודפס `21`.",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef reverse_number(n):\n    r = 0\n    while n > 0:\n        r = r * 10 + n % 10\n        n //= 10\n    return r\n```\nבכל סיבוב לוקחים את ספרת האחדות של `n` ומצרפים אותה מימין ל-`r` (הכפלה ב-10 ואז חיבור). כש-`n` מגיע ל-0 כל הספרות הועברו. עבור $n=0$ הלולאה לא רצה ומוחזר 0, כנדרש.",
+   "solution": "```python\nn = int(input())\nr = 0\nwhile n > 0:\n    r = r * 10 + n % 10\n    n //= 10\nprint(r)\n```\nבכל סיבוב לוקחים את ספרת האחדות של `n` ומצרפים אותה מימין ל-`r` (הכפלה ב-10 ואז חיבור). כש-`n` מגיע ל-0 כל הספרות הועברו. עבור $n=0$ הלולאה לא רצה ומודפס 0, כנדרש.",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -5533,55 +5533,55 @@
      "html": "קיצוץ <code class=\"tok\" dir=\"ltr\">n //= 10</code>"
     },
     {
-     "text": "החזרת `r` אחרי הלולאה",
+     "text": "הדפסת `r` אחרי הלולאה",
      "points": 1,
-     "html": "החזרת <code class=\"tok\" dir=\"ltr\">r</code> אחרי הלולאה"
+     "html": "הדפסת <code class=\"tok\" dir=\"ltr\">r</code> אחרי הלולאה"
     }
    ],
    "rubricSource": "ai-verified",
    "pitfalls": [
     "שכחת ההכפלה ב-10 נותנת את סכום הספרות.",
     "עדכון `n` לפני השימוש ב-`n % 10` מאבד את ספרת האחדות.",
-    "ציפייה ש-`reverse_number(1200)` יחזיר `0021`: מספר לא שומר אפסים מובילים."
+    "ציפייה שעבור `1200` יודפס `0021`: מספר לא שומר אפסים מובילים."
    ],
    "steps": [
     {
      "type": "choice",
-     "prompt": "מה ידפיס הקוד הבא, שמשתמש בפונקציה מהפתרון?\n```python\ndef reverse_number(n):\n    r = 0\n    while n > 0:\n        r = r * 10 + n % 10\n        n //= 10\n    return r\n\nprint(reverse_number(1200), reverse_number(907))\n```",
+     "prompt": "מה ידפיס הפתרון עבור הקלט `1200`?\n```python\nn = int(input())\nr = 0\nwhile n > 0:\n    r = r * 10 + n % 10\n    n //= 10\nprint(r)\n```",
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "`12 709`",
-       "html": "<code class=\"tok\" dir=\"ltr\">12 709</code>"
+       "value": "`2100`",
+       "html": "<code class=\"tok\" dir=\"ltr\">2100</code>"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "`21 79`",
-       "html": "<code class=\"tok\" dir=\"ltr\">21 79</code>"
+       "value": "`12`",
+       "html": "<code class=\"tok\" dir=\"ltr\">12</code>"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "`0021 709`",
-       "html": "<code class=\"tok\" dir=\"ltr\">0021 709</code>"
+       "value": "`0021`",
+       "html": "<code class=\"tok\" dir=\"ltr\">0021</code>"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "`21 709`",
-       "html": "<code class=\"tok\" dir=\"ltr\">21 709</code>"
+       "value": "`21`",
+       "html": "<code class=\"tok\" dir=\"ltr\">21</code>"
       }
      ],
      "correctId": "d",
-     "explain": "`1200` מתהפך ל-`0021`, אבל זה מספר ולא מחרוזת, ולכן האפסים המובילים נעלמים: `21`. ב-`907` האפס האמצעי נשמר: `709`.",
-     "promptHtml": "מה ידפיס הקוד הבא, שמשתמש בפונקציה מהפתרון?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def reverse_number(n):\n    r = 0\n    while n &gt; 0:\n        r = r * 10 + n % 10\n        n //= 10\n    return r\n\nprint(reverse_number(1200), reverse_number(907))</code></pre>",
-     "explainHtml": "<code class=\"tok\" dir=\"ltr\">1200</code> מתהפך ל-<code class=\"tok\" dir=\"ltr\">0021</code>, אבל זה מספר ולא מחרוזת, ולכן האפסים המובילים נעלמים: <code class=\"tok\" dir=\"ltr\">21</code>. ב-<code class=\"tok\" dir=\"ltr\">907</code> האפס האמצעי נשמר: <code class=\"tok\" dir=\"ltr\">709</code>."
+     "explain": "`1200` מתהפך ל-`0021`, אבל `r` הוא מספר ולא מחרוזת, ולכן האפסים המובילים נעלמים: בשני הסיבובים הראשונים `r` נשאר 0, ואז מצטרפות הספרות 2 ו-1 ומודפס `21`.",
+     "promptHtml": "מה ידפיס הפתרון עבור הקלט <code class=\"tok\" dir=\"ltr\">1200</code>?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>n = int(input())\nr = 0\nwhile n &gt; 0:\n    r = r * 10 + n % 10\n    n //= 10\nprint(r)</code></pre>",
+     "explainHtml": "<code class=\"tok\" dir=\"ltr\">1200</code> מתהפך ל-<code class=\"tok\" dir=\"ltr\">0021</code>, אבל <code class=\"tok\" dir=\"ltr\">r</code> הוא מספר ולא מחרוזת, ולכן האפסים המובילים נעלמים: בשני הסיבובים הראשונים <code class=\"tok\" dir=\"ltr\">r</code> נשאר 0, ואז מצטרפות הספרות 2 ו-1 ומודפס <code class=\"tok\" dir=\"ltr\">21</code>."
     },
     {
      "type": "choice",
-     "prompt": "מה ערכם של `r` ושל `n` אחרי **שני** סיבובים בקריאה `reverse_number(4731)`?",
+     "prompt": "מה ערכם של `r` ושל `n` אחרי **שני** סיבובים עבור הקלט `4731`?",
      "options": [
       {
        "id": "a",
@@ -5610,56 +5610,84 @@
      ],
      "correctId": "a",
      "explain": "סיבוב 1: `r = 0 * 10 + 1 = 1`, `n = 473`. סיבוב 2: `r = 1 * 10 + 3 = 13`, `n = 47`. `r` בונה את המספר ההפוך משמאל לימין, ולכן הספרה הראשונה שנלקחה (1) היא השמאלית.",
-     "promptHtml": "מה ערכם של <code class=\"tok\" dir=\"ltr\">r</code> ושל <code class=\"tok\" dir=\"ltr\">n</code> אחרי <strong>שני</strong> סיבובים בקריאה <code class=\"tok\" dir=\"ltr\">reverse_number(4731)</code>?",
+     "promptHtml": "מה ערכם של <code class=\"tok\" dir=\"ltr\">r</code> ושל <code class=\"tok\" dir=\"ltr\">n</code> אחרי <strong>שני</strong> סיבובים עבור הקלט <code class=\"tok\" dir=\"ltr\">4731</code>?",
      "explainHtml": "סיבוב 1: <code class=\"tok\" dir=\"ltr\">r = 0 * 10 + 1 = 1</code>, <code class=\"tok\" dir=\"ltr\">n = 473</code>. סיבוב 2: <code class=\"tok\" dir=\"ltr\">r = 1 * 10 + 3 = 13</code>, <code class=\"tok\" dir=\"ltr\">n = 47</code>. <code class=\"tok\" dir=\"ltr\">r</code> בונה את המספר ההפוך משמאל לימין, ולכן הספרה הראשונה שנלקחה (1) היא השמאלית."
     },
     {
-     "type": "order",
-     "prompt": "סדרו את שורות הפתרון.",
+     "type": "fillblank",
+     "prompt": "השלימו את עדכון `r` בתוך הלולאה.",
      "lines": [
-      "def reverse_number(n):",
-      "    r = 0",
-      "    while n > 0:",
-      "        r = r * 10 + n % 10",
-      "        n //= 10",
-      "    return r"
+      "n = int(input())",
+      "r = 0",
+      "while n > 0:",
+      "___",
+      "    n //= 10",
+      "print(r)"
      ],
+     "blankIndex": 3,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "    r = r * 10 + n // 10",
+       "html": "    r = r * 10 + n // 10"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "    r = r * 10 + n % 10",
+       "html": "    r = r * 10 + n % 10"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "    r = r + n % 10",
+       "html": "    r = r + n % 10"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "    r = n % 10 * 10 + r",
+       "html": "    r = n % 10 * 10 + r"
+      }
+     ],
+     "correctId": "b",
      "code": true,
-     "explain": "אתחול הצובר, לולאה עם תנאי עצירה, הוספת הספרה הנוכחית ל-`r` **לפני** שמקצצים אותה מ-`n`, והחזרה אחרי הלולאה.",
-     "promptHtml": "סדרו את שורות הפתרון.",
-     "explainHtml": "אתחול הצובר, לולאה עם תנאי עצירה, הוספת הספרה הנוכחית ל-<code class=\"tok\" dir=\"ltr\">r</code> <strong>לפני</strong> שמקצצים אותה מ-<code class=\"tok\" dir=\"ltr\">n</code>, והחזרה אחרי הלולאה.",
+     "explain": "הכפלת `r` ב-10 \"מפנה מקום\" לספרה החדשה בצד ימין, ואז מוסיפים את ספרת האחדות `n % 10`. בלי ההכפלה מתקבל סכום הספרות; `n // 10` הוא כל המספר בלי ספרת האחדות ולא הספרה עצמה; ו-`n % 10 * 10 + r` מכפיל את הספרה החדשה במקום את מה שנבנה עד כה.",
+     "promptHtml": "השלימו את עדכון <code class=\"tok\" dir=\"ltr\">r</code> בתוך הלולאה.",
+     "explainHtml": "הכפלת <code class=\"tok\" dir=\"ltr\">r</code> ב-10 \"מפנה מקום\" לספרה החדשה בצד ימין, ואז מוסיפים את ספרת האחדות <code class=\"tok\" dir=\"ltr\">n % 10</code>. בלי ההכפלה מתקבל סכום הספרות; <code class=\"tok\" dir=\"ltr\">n // 10</code> הוא כל המספר בלי ספרת האחדות ולא הספרה עצמה; ו-<code class=\"tok\" dir=\"ltr\">n % 10 * 10 + r</code> מכפיל את הספרה החדשה במקום את מה שנבנה עד כה.",
      "linesHtml": [
-      "def reverse_number(n):",
-      "    r = 0",
-      "    while n &gt; 0:",
-      "        r = r * 10 + n % 10",
-      "        n //= 10",
-      "    return r"
+      "n = int(input())",
+      "r = 0",
+      "while n &gt; 0:",
+      "___",
+      "    n //= 10",
+      "print(r)"
      ]
     },
     {
      "type": "findbug",
-     "prompt": "באיזו שורה הבאג בגרסה הזו?",
+     "prompt": "באיזו שורה הבאג בגרסה הזו? (עבור `4731` היא מדפיסה `137`.)",
      "lines": [
-      "def reverse_number(n):",
-      "    r = 0",
-      "    while n > 0:",
-      "        r = r + n % 10",
-      "        n //= 10",
-      "    return r"
+      "n = int(input())",
+      "r = 0",
+      "while n > 9:",
+      "    r = r * 10 + n % 10",
+      "    n //= 10",
+      "print(r)"
      ],
-     "bugIndex": 3,
+     "bugIndex": 2,
      "code": true,
-     "explain": "בלי הכפלה ב-10, `r` רק מחבר את הספרות (מתקבל סכום הספרות 15 במקום 1374). ההכפלה ב-10 \"מפנה מקום\" לספרה החדשה בצד ימין.",
-     "promptHtml": "באיזו שורה הבאג בגרסה הזו?",
-     "explainHtml": "בלי הכפלה ב-10, <code class=\"tok\" dir=\"ltr\">r</code> רק מחבר את הספרות (מתקבל סכום הספרות 15 במקום 1374). ההכפלה ב-10 \"מפנה מקום\" לספרה החדשה בצד ימין.",
+     "explain": "עם `n > 9` הלולאה נעצרת כשנשארה ספרה אחת ב-`n`, ולכן הספרה השמאלית של המספר (4) לא עוברת ל-`r`. צריך להמשיך כל עוד נשארו ספרות: `n > 0`.",
+     "promptHtml": "באיזו שורה הבאג בגרסה הזו? (עבור <code class=\"tok\" dir=\"ltr\">4731</code> היא מדפיסה <code class=\"tok\" dir=\"ltr\">137</code>.)",
+     "explainHtml": "עם <code class=\"tok\" dir=\"ltr\">n &gt; 9</code> הלולאה נעצרת כשנשארה ספרה אחת ב-<code class=\"tok\" dir=\"ltr\">n</code>, ולכן הספרה השמאלית של המספר (4) לא עוברת ל-<code class=\"tok\" dir=\"ltr\">r</code>. צריך להמשיך כל עוד נשארו ספרות: <code class=\"tok\" dir=\"ltr\">n &gt; 0</code>.",
      "linesHtml": [
-      "def reverse_number(n):",
-      "    r = 0",
-      "    while n &gt; 0:",
-      "        r = r + n % 10",
-      "        n //= 10",
-      "    return r"
+      "n = int(input())",
+      "r = 0",
+      "while n &gt; 9:",
+      "    r = r * 10 + n % 10",
+      "    n //= 10",
+      "print(r)"
      ]
     }
    ],
@@ -5672,23 +5700,23 @@
    "year": 2026,
    "source": "sample",
    "topicLabel": "תנאים ולולאת while",
-   "questionHtml": "כתבו פונקציה <code class=\"tok\" dir=\"ltr\">reverse_number(n)</code> שמקבלת מספר שלם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n\\ge 0</annotation></semantics></math></span> ומחזירה את המספר שספרותיו בסדר הפוך, בעזרת <code class=\"tok\" dir=\"ltr\">%</code> ו-<code class=\"tok\" dir=\"ltr\">//</code> בלבד (בלי מחרוזות). למשל <code class=\"tok\" dir=\"ltr\">reverse_number(4731)</code> מחזירה <code class=\"tok\" dir=\"ltr\">1374</code> ו-<code class=\"tok\" dir=\"ltr\">reverse_number(1200)</code> מחזירה <code class=\"tok\" dir=\"ltr\">21</code>.",
-   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def reverse_number(n):\n    r = 0\n    while n &gt; 0:\n        r = r * 10 + n % 10\n        n //= 10\n    return r</code></pre>בכל סיבוב לוקחים את ספרת האחדות של <code class=\"tok\" dir=\"ltr\">n</code> ומצרפים אותה מימין ל-<code class=\"tok\" dir=\"ltr\">r</code> (הכפלה ב-10 ואז חיבור). כש-<code class=\"tok\" dir=\"ltr\">n</code> מגיע ל-0 כל הספרות הועברו. עבור <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n=0</annotation></semantics></math></span> הלולאה לא רצה ומוחזר 0, כנדרש.",
+   "questionHtml": "כתבו תוכנית שקוראת מהמשתמש מספר שלם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n\\ge 0</annotation></semantics></math></span> ומדפיסה את המספר שספרותיו בסדר הפוך, בעזרת <code class=\"tok\" dir=\"ltr\">%</code> ו-<code class=\"tok\" dir=\"ltr\">//</code> בלבד (בלי מחרוזות). למשל עבור הקלט <code class=\"tok\" dir=\"ltr\">4731</code> יודפס <code class=\"tok\" dir=\"ltr\">1374</code>, ועבור הקלט <code class=\"tok\" dir=\"ltr\">1200</code> יודפס <code class=\"tok\" dir=\"ltr\">21</code>.",
+   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>n = int(input())\nr = 0\nwhile n &gt; 0:\n    r = r * 10 + n % 10\n    n //= 10\nprint(r)</code></pre>בכל סיבוב לוקחים את ספרת האחדות של <code class=\"tok\" dir=\"ltr\">n</code> ומצרפים אותה מימין ל-<code class=\"tok\" dir=\"ltr\">r</code> (הכפלה ב-10 ואז חיבור). כש-<code class=\"tok\" dir=\"ltr\">n</code> מגיע ל-0 כל הספרות הועברו. עבור <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n=0</annotation></semantics></math></span> הלולאה לא רצה ומודפס 0, כנדרש.",
    "pointsTotal": 10,
    "pitfallsHtml": [
     "שכחת ההכפלה ב-10 נותנת את סכום הספרות.",
     "עדכון <code class=\"tok\" dir=\"ltr\">n</code> לפני השימוש ב-<code class=\"tok\" dir=\"ltr\">n % 10</code> מאבד את ספרת האחדות.",
-    "ציפייה ש-<code class=\"tok\" dir=\"ltr\">reverse_number(1200)</code> יחזיר <code class=\"tok\" dir=\"ltr\">0021</code>: מספר לא שומר אפסים מובילים."
+    "ציפייה שעבור <code class=\"tok\" dir=\"ltr\">1200</code> יודפס <code class=\"tok\" dir=\"ltr\">0021</code>: מספר לא שומר אפסים מובילים."
    ]
   },
   {
    "num": 20,
    "kind": "code",
    "topic": "conditions_while",
-   "question": "סדרת קולץ: מתחילים ממספר שלם $n\\ge 1$. אם $n$ זוגי מחלקים אותו ב-2, ואחרת מחליפים אותו ב-$3n+1$. חוזרים על זה עד שמגיעים ל-1.\nכתבו פונקציה `collatz_steps(n)` שמחזירה כמה צעדים נדרשים כדי להגיע ל-1. למשל `collatz_steps(6)` מחזירה `8` ו-`collatz_steps(1)` מחזירה `0`.",
+   "question": "סדרת קולץ: מתחילים ממספר שלם $n\\ge 1$. אם $n$ זוגי מחלקים אותו ב-2, ואחרת מחליפים אותו ב-$3n+1$. חוזרים על זה עד שמגיעים ל-1.\nכתבו תוכנית שקוראת מהמשתמש את $n$ ומדפיסה כמה צעדים נדרשים כדי להגיע ל-1. למשל עבור הקלט `6` יודפס `8`, ועבור הקלט `1` יודפס `0`.",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef collatz_steps(n):\n    steps = 0\n    while n != 1:\n        if n % 2 == 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n        steps += 1\n    return steps\n```\nאין דרך לדעת מראש כמה סיבובים יידרשו, ולכן זו לולאת `while` עם תנאי עצירה `n != 1`. בכל סיבוב בוחרים ענף לפי הזוגיות וסופרים צעד. עבור $n=1$ הלולאה לא רצה ומוחזר 0. משתמשים ב-`//` ולא ב-`/` כדי ש-`n` יישאר שלם.",
+   "solution": "```python\nn = int(input())\nsteps = 0\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\n    steps += 1\nprint(steps)\n```\nאין דרך לדעת מראש כמה סיבובים יידרשו, ולכן זו לולאת `while` עם תנאי עצירה `n != 1`. בכל סיבוב בוחרים ענף לפי הזוגיות וסופרים צעד. עבור $n=1$ הלולאה לא רצה ומודפס 0. משתמשים ב-`//` ולא ב-`/` כדי ש-`n` יישאר שלם.",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -5707,9 +5735,9 @@
      "html": "מונה צעדים בתוך הלולאה"
     },
     {
-     "text": "החזרת המונה",
+     "text": "הדפסת המונה אחרי הלולאה",
      "points": 1,
-     "html": "החזרת המונה"
+     "html": "הדפסת המונה אחרי הלולאה"
     }
    ],
    "rubricSource": "ai-verified",
@@ -5721,61 +5749,61 @@
    "steps": [
     {
      "type": "numeric",
-     "prompt": "מה תחזיר `collatz_steps(6)`?",
+     "prompt": "מה ידפיס הפתרון עבור הקלט `6`?",
      "answer": 8,
      "tol": 0,
      "explain": "הסדרה: `6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1`. יש בה 8 מעברים, ולכן 8 צעדים.",
-     "promptHtml": "מה תחזיר <code class=\"tok\" dir=\"ltr\">collatz_steps(6)</code>?",
+     "promptHtml": "מה ידפיס הפתרון עבור הקלט <code class=\"tok\" dir=\"ltr\">6</code>?",
      "explainHtml": "הסדרה: <code class=\"tok\" dir=\"ltr\">6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1</code>. יש בה 8 מעברים, ולכן 8 צעדים."
     },
     {
      "type": "numeric",
-     "prompt": "מהו הערך **הגדול ביותר** ש-`n` מקבל במהלך `collatz_steps(7)`?",
+     "prompt": "מהו הערך **הגדול ביותר** ש-`n` מקבל במהלך הריצה עבור הקלט `7`?",
      "answer": 52,
      "tol": 0,
      "explain": "`7 → 22 → 11 → 34 → 17 → 52 → 26 → 13 → 40 → 20 → 10 → 5 → 16 → 8 → 4 → 2 → 1`. הערך הגדול ביותר הוא 52. הסדרה עולה ויורדת, ולכן אי אפשר לנחש את מספר הסיבובים מראש: זו בדיוק דוגמה ללולאת `while`.",
-     "promptHtml": "מהו הערך <strong>הגדול ביותר</strong> ש-<code class=\"tok\" dir=\"ltr\">n</code> מקבל במהלך <code class=\"tok\" dir=\"ltr\">collatz_steps(7)</code>?",
+     "promptHtml": "מהו הערך <strong>הגדול ביותר</strong> ש-<code class=\"tok\" dir=\"ltr\">n</code> מקבל במהלך הריצה עבור הקלט <code class=\"tok\" dir=\"ltr\">7</code>?",
      "explainHtml": "<code class=\"tok\" dir=\"ltr\">7 → 22 → 11 → 34 → 17 → 52 → 26 → 13 → 40 → 20 → 10 → 5 → 16 → 8 → 4 → 2 → 1</code>. הערך הגדול ביותר הוא 52. הסדרה עולה ויורדת, ולכן אי אפשר לנחש את מספר הסיבובים מראש: זו בדיוק דוגמה ללולאת <code class=\"tok\" dir=\"ltr\">while</code>."
     },
     {
      "type": "fillblank",
      "prompt": "השלימו את תנאי הלולאה.",
      "lines": [
-      "def collatz_steps(n):",
-      "    steps = 0",
+      "n = int(input())",
+      "steps = 0",
       "___",
-      "        if n % 2 == 0:",
-      "            n = n // 2",
-      "        else:",
-      "            n = 3 * n + 1",
-      "        steps += 1",
-      "    return steps"
+      "    if n % 2 == 0:",
+      "        n = n // 2",
+      "    else:",
+      "        n = 3 * n + 1",
+      "    steps += 1",
+      "print(steps)"
      ],
      "blankIndex": 2,
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "    while n % 2 == 0:",
-       "html": "    while n % 2 == 0:"
+       "value": "while n % 2 == 0:",
+       "html": "while n % 2 == 0:"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "    while n != 1:",
-       "html": "    while n != 1:"
+       "value": "while n != 1:",
+       "html": "while n != 1:"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "    while n != 2:",
-       "html": "    while n != 2:"
+       "value": "while n != 2:",
+       "html": "while n != 2:"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "    while n > 2:",
-       "html": "    while n &gt; 2:"
+       "value": "while n > 2:",
+       "html": "while n &gt; 2:"
       }
      ],
      "correctId": "b",
@@ -5784,46 +5812,46 @@
      "promptHtml": "השלימו את תנאי הלולאה.",
      "explainHtml": "עוצרים בדיוק כשמגיעים ל-1. <code class=\"tok\" dir=\"ltr\">n &gt; 2</code> עוצר כבר ב-2 (צעד אחד מוקדם), <code class=\"tok\" dir=\"ltr\">n % 2 == 0</code> עוצר במספר האי-זוגי הראשון, ו-<code class=\"tok\" dir=\"ltr\">n != 2</code> עוצר צעד לפני הסוף.",
      "linesHtml": [
-      "def collatz_steps(n):",
-      "    steps = 0",
+      "n = int(input())",
+      "steps = 0",
       "___",
-      "        if n % 2 == 0:",
-      "            n = n // 2",
-      "        else:",
-      "            n = 3 * n + 1",
-      "        steps += 1",
-      "    return steps"
+      "    if n % 2 == 0:",
+      "        n = n // 2",
+      "    else:",
+      "        n = 3 * n + 1",
+      "    steps += 1",
+      "print(steps)"
      ]
     },
     {
      "type": "findbug",
-     "prompt": "בגרסה הבאה הפונקציה מחזירה 1 כמעט תמיד. באיזו שורה הבאג?",
+     "prompt": "בגרסה הבאה התוכנית מדפיסה 1 כמעט תמיד. באיזו שורה הבאג?",
      "lines": [
-      "def collatz_steps(n):",
-      "    steps = 0",
-      "    while n != 1:",
-      "        if n % 2 == 0:",
-      "            n = n // 2",
-      "        else:",
-      "            n = 3 * n + 1",
-      "    steps += 1",
-      "    return steps"
+      "n = int(input())",
+      "steps = 0",
+      "while n != 1:",
+      "    if n % 2 == 0:",
+      "        n = n // 2",
+      "    else:",
+      "        n = 3 * n + 1",
+      "steps += 1",
+      "print(steps)"
      ],
      "bugIndex": 7,
      "code": true,
-     "explain": "`steps += 1` מוזח ברמה של גוף הפונקציה, ולכן הוא מחוץ ללולאה ומתבצע פעם אחת בלבד אחריה. בפייתון ההזחה היא שקובעת מה בתוך הלולאה: צריך להזיח את השורה פנימה, לאותה רמה של ה-`if`.",
-     "promptHtml": "בגרסה הבאה הפונקציה מחזירה 1 כמעט תמיד. באיזו שורה הבאג?",
-     "explainHtml": "<code class=\"tok\" dir=\"ltr\">steps += 1</code> מוזח ברמה של גוף הפונקציה, ולכן הוא מחוץ ללולאה ומתבצע פעם אחת בלבד אחריה. בפייתון ההזחה היא שקובעת מה בתוך הלולאה: צריך להזיח את השורה פנימה, לאותה רמה של ה-<code class=\"tok\" dir=\"ltr\">if</code>.",
+     "explain": "`steps += 1` אינו מוזח, ולכן הוא מחוץ ללולאה ומתבצע פעם אחת בלבד אחריה. בפייתון ההזחה היא שקובעת מה בתוך הלולאה: צריך להזיח את השורה פנימה, לאותה רמה של ה-`if`.",
+     "promptHtml": "בגרסה הבאה התוכנית מדפיסה 1 כמעט תמיד. באיזו שורה הבאג?",
+     "explainHtml": "<code class=\"tok\" dir=\"ltr\">steps += 1</code> אינו מוזח, ולכן הוא מחוץ ללולאה ומתבצע פעם אחת בלבד אחריה. בפייתון ההזחה היא שקובעת מה בתוך הלולאה: צריך להזיח את השורה פנימה, לאותה רמה של ה-<code class=\"tok\" dir=\"ltr\">if</code>.",
      "linesHtml": [
-      "def collatz_steps(n):",
-      "    steps = 0",
-      "    while n != 1:",
-      "        if n % 2 == 0:",
-      "            n = n // 2",
-      "        else:",
-      "            n = 3 * n + 1",
-      "    steps += 1",
-      "    return steps"
+      "n = int(input())",
+      "steps = 0",
+      "while n != 1:",
+      "    if n % 2 == 0:",
+      "        n = n // 2",
+      "    else:",
+      "        n = 3 * n + 1",
+      "steps += 1",
+      "print(steps)"
      ]
     }
    ],
@@ -5836,8 +5864,8 @@
    "year": 2026,
    "source": "sample",
    "topicLabel": "תנאים ולולאת while",
-   "questionHtml": "סדרת קולץ: מתחילים ממספר שלם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">n\\ge 1</annotation></semantics></math></span>. אם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> זוגי מחלקים אותו ב-2, ואחרת מחליפים אותו ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">3n+1</annotation></semantics></math></span>. חוזרים על זה עד שמגיעים ל-1.<br>כתבו פונקציה <code class=\"tok\" dir=\"ltr\">collatz_steps(n)</code> שמחזירה כמה צעדים נדרשים כדי להגיע ל-1. למשל <code class=\"tok\" dir=\"ltr\">collatz_steps(6)</code> מחזירה <code class=\"tok\" dir=\"ltr\">8</code> ו-<code class=\"tok\" dir=\"ltr\">collatz_steps(1)</code> מחזירה <code class=\"tok\" dir=\"ltr\">0</code>.",
-   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def collatz_steps(n):\n    steps = 0\n    while n != 1:\n        if n % 2 == 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n        steps += 1\n    return steps</code></pre>אין דרך לדעת מראש כמה סיבובים יידרשו, ולכן זו לולאת <code class=\"tok\" dir=\"ltr\">while</code> עם תנאי עצירה <code class=\"tok\" dir=\"ltr\">n != 1</code>. בכל סיבוב בוחרים ענף לפי הזוגיות וסופרים צעד. עבור <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">n=1</annotation></semantics></math></span> הלולאה לא רצה ומוחזר 0. משתמשים ב-<code class=\"tok\" dir=\"ltr\">//</code> ולא ב-<code class=\"tok\" dir=\"ltr\">/</code> כדי ש-<code class=\"tok\" dir=\"ltr\">n</code> יישאר שלם.",
+   "questionHtml": "סדרת קולץ: מתחילים ממספר שלם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">n\\ge 1</annotation></semantics></math></span>. אם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> זוגי מחלקים אותו ב-2, ואחרת מחליפים אותו ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">3n+1</annotation></semantics></math></span>. חוזרים על זה עד שמגיעים ל-1.<br>כתבו תוכנית שקוראת מהמשתמש את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> ומדפיסה כמה צעדים נדרשים כדי להגיע ל-1. למשל עבור הקלט <code class=\"tok\" dir=\"ltr\">6</code> יודפס <code class=\"tok\" dir=\"ltr\">8</code>, ועבור הקלט <code class=\"tok\" dir=\"ltr\">1</code> יודפס <code class=\"tok\" dir=\"ltr\">0</code>.",
+   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>n = int(input())\nsteps = 0\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\n    steps += 1\nprint(steps)</code></pre>אין דרך לדעת מראש כמה סיבובים יידרשו, ולכן זו לולאת <code class=\"tok\" dir=\"ltr\">while</code> עם תנאי עצירה <code class=\"tok\" dir=\"ltr\">n != 1</code>. בכל סיבוב בוחרים ענף לפי הזוגיות וסופרים צעד. עבור <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">n=1</annotation></semantics></math></span> הלולאה לא רצה ומודפס 0. משתמשים ב-<code class=\"tok\" dir=\"ltr\">//</code> ולא ב-<code class=\"tok\" dir=\"ltr\">/</code> כדי ש-<code class=\"tok\" dir=\"ltr\">n</code> יישאר שלם.",
    "pointsTotal": 10,
    "pitfallsHtml": [
     "מונה שמוזח מחוץ ללולאה נספר פעם אחת בלבד.",
@@ -5849,10 +5877,10 @@
    "num": 21,
    "kind": "code",
    "topic": "conditions_while",
-   "question": "כתבו פונקציה `guess_game(secret)` שקוראת ניחושים מהמשתמש (מספר שלם בכל שורה, עם `input()`) עד שהמשתמש מנחש את `secret`. אחרי כל ניחוש שגוי היא מדפיסה `higher` אם הסוד גדול מהניחוש, או `lower` אם הוא קטן ממנו. כשהניחוש נכון היא מדפיסה `correct` ומחזירה את מספר הניחושים (כולל הנכון).",
+   "question": "כתבו תוכנית למשחק ניחושים לשני שחקנים. השורה הראשונה בקלט היא המספר הסודי `secret`; אחריה התוכנית קוראת ניחושים (מספר שלם בכל שורה, עם `input()`) עד שהמשתמש מנחש את `secret`. אחרי כל ניחוש שגוי היא מדפיסה `higher` אם הסוד גדול מהניחוש, או `lower` אם הוא קטן ממנו. כשהניחוש נכון היא מדפיסה `correct`, ובשורה נפרדת את מספר הניחושים (כולל הנכון).",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef guess_game(secret):\n    tries = 0\n    guess = -1\n    while guess != secret:\n        guess = int(input())\n        tries += 1\n        if guess < secret:\n            print(\"higher\")\n        elif guess > secret:\n            print(\"lower\")\n    print(\"correct\")\n    return tries\n```\nמספר הסיבובים תלוי במשתמש, ולכן זו לולאת `while` שתנאי העצירה שלה הוא \"הניחוש שווה לסוד\". `guess` מאותחל ל-`-1` כדי שהתנאי יהיה אמת בבדיקה הראשונה (בהנחה שהסוד אינו שלילי). בכל סיבוב קוראים, סופרים ומדפיסים רמז; כשהניחוש נכון שני התנאים שקר ולא מודפס רמז.",
+   "solution": "```python\nsecret = int(input())\ntries = 0\nguess = -1\nwhile guess != secret:\n    guess = int(input())\n    tries += 1\n    if guess < secret:\n        print(\"higher\")\n    elif guess > secret:\n        print(\"lower\")\nprint(\"correct\")\nprint(tries)\n```\nמספר הסיבובים תלוי במשתמש, ולכן זו לולאת `while` שתנאי העצירה שלה הוא \"הניחוש שווה לסוד\". `guess` מאותחל ל-`-1` כדי שהתנאי יהיה אמת בבדיקה הראשונה (בהנחה שהסוד אינו שלילי). בכל סיבוב קוראים, סופרים ומדפיסים רמז; כשהניחוש נכון שני התנאים שקר ולא מודפס רמז.",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -5871,9 +5899,9 @@
      "html": "רמז נכון עם <code class=\"tok\" dir=\"ltr\">if</code>/<code class=\"tok\" dir=\"ltr\">elif</code>"
     },
     {
-     "text": "ספירת ניסיונות והחזרה, הדפסת `correct`",
+     "text": "ספירת ניסיונות, הדפסת `correct` ומספר הניסיונות",
      "points": 3,
-     "html": "ספירת ניסיונות והחזרה, הדפסת <code class=\"tok\" dir=\"ltr\">correct</code>"
+     "html": "ספירת ניסיונות, הדפסת <code class=\"tok\" dir=\"ltr\">correct</code> ומספר הניסיונות"
     }
    ],
    "rubricSource": "ai-verified",
@@ -5885,7 +5913,7 @@
    "steps": [
     {
      "type": "choice",
-     "prompt": "מה ידפיס הקוד הבא?\n```python\ndef guess_game(secret):\n    tries = 0\n    guess = -1\n    while guess != secret:\n        guess = int(input())\n        tries += 1\n        if guess < secret:\n            print(\"higher\")\n        elif guess > secret:\n            print(\"lower\")\n    print(\"correct\")\n    return tries\n\nprint(guess_game(37))\n```",
+     "prompt": "מה ידפיס הפתרון?\n```python\nsecret = int(input())\ntries = 0\nguess = -1\nwhile guess != secret:\n    guess = int(input())\n    tries += 1\n    if guess < secret:\n        print(\"higher\")\n    elif guess > secret:\n        print(\"lower\")\nprint(\"correct\")\nprint(tries)\n```",
      "options": [
       {
        "id": "a",
@@ -5913,22 +5941,22 @@
       }
      ],
      "correctId": "a",
-     "explain": "50 גדול מ-37 ולכן `lower`; 25 קטן ולכן `higher`; 37 שווה, אף ענף לא מדפיס, והלולאה נעצרת. אחרי הלולאה מודפס `correct`, ואז הערך המוחזר 3 (שלושה ניחושים, כולל הנכון).",
-     "promptHtml": "מה ידפיס הקוד הבא?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def guess_game(secret):\n    tries = 0\n    guess = -1\n    while guess != secret:\n        guess = int(input())\n        tries += 1\n        if guess &lt; secret:\n            print(\"higher\")\n        elif guess &gt; secret:\n            print(\"lower\")\n    print(\"correct\")\n    return tries\n\nprint(guess_game(37))</code></pre>",
-     "explainHtml": "50 גדול מ-37 ולכן <code class=\"tok\" dir=\"ltr\">lower</code>; 25 קטן ולכן <code class=\"tok\" dir=\"ltr\">higher</code>; 37 שווה, אף ענף לא מדפיס, והלולאה נעצרת. אחרי הלולאה מודפס <code class=\"tok\" dir=\"ltr\">correct</code>, ואז הערך המוחזר 3 (שלושה ניחושים, כולל הנכון)."
+     "explain": "הסוד הוא 37. 50 גדול מ-37 ולכן `lower`; 25 קטן ולכן `higher`; 37 שווה, אף ענף לא מדפיס, והלולאה נעצרת. אחרי הלולאה מודפס `correct`, ואז מספר הניחושים 3 (שלושה ניחושים, כולל הנכון).",
+     "promptHtml": "מה ידפיס הפתרון?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>secret = int(input())\ntries = 0\nguess = -1\nwhile guess != secret:\n    guess = int(input())\n    tries += 1\n    if guess &lt; secret:\n        print(\"higher\")\n    elif guess &gt; secret:\n        print(\"lower\")\nprint(\"correct\")\nprint(tries)</code></pre>",
+     "explainHtml": "הסוד הוא 37. 50 גדול מ-37 ולכן <code class=\"tok\" dir=\"ltr\">lower</code>; 25 קטן ולכן <code class=\"tok\" dir=\"ltr\">higher</code>; 37 שווה, אף ענף לא מדפיס, והלולאה נעצרת. אחרי הלולאה מודפס <code class=\"tok\" dir=\"ltr\">correct</code>, ואז מספר הניחושים 3 (שלושה ניחושים, כולל הנכון)."
     },
     {
      "type": "numeric",
-     "prompt": "משתמש מקליד `10`, `90`, `55`, `60` כש-`secret` הוא 60. כמה פעמים תיקרא `input()`?",
+     "prompt": "הסוד הוא 60 והמשתמש מנחש `10`, `90`, `55`, `60`. כמה פעמים תיקרא `input()` **בתוך** הלולאה?",
      "answer": 4,
      "tol": 0,
-     "explain": "קריאה אחת בכל סיבוב, והלולאה נעצרת מיד אחרי הניחוש 60: ארבע קריאות.",
-     "promptHtml": "משתמש מקליד <code class=\"tok\" dir=\"ltr\">10</code>, <code class=\"tok\" dir=\"ltr\">90</code>, <code class=\"tok\" dir=\"ltr\">55</code>, <code class=\"tok\" dir=\"ltr\">60</code> כש-<code class=\"tok\" dir=\"ltr\">secret</code> הוא 60. כמה פעמים תיקרא <code class=\"tok\" dir=\"ltr\">input()</code>?",
-     "explainHtml": "קריאה אחת בכל סיבוב, והלולאה נעצרת מיד אחרי הניחוש 60: ארבע קריאות."
+     "explain": "קריאה אחת בכל סיבוב, והלולאה נעצרת מיד אחרי הניחוש 60: ארבע קריאות (ועוד קריאה אחת לפני הלולאה, לסוד).",
+     "promptHtml": "הסוד הוא 60 והמשתמש מנחש <code class=\"tok\" dir=\"ltr\">10</code>, <code class=\"tok\" dir=\"ltr\">90</code>, <code class=\"tok\" dir=\"ltr\">55</code>, <code class=\"tok\" dir=\"ltr\">60</code>. כמה פעמים תיקרא <code class=\"tok\" dir=\"ltr\">input()</code> <strong>בתוך</strong> הלולאה?",
+     "explainHtml": "קריאה אחת בכל סיבוב, והלולאה נעצרת מיד אחרי הניחוש 60: ארבע קריאות (ועוד קריאה אחת לפני הלולאה, לסוד)."
     },
     {
      "type": "choice",
-     "prompt": "מה יקרה אם נאתחל `guess = secret` במקום `guess = -1`? מה ידפיס הקוד?\n```python\ndef guess_game(secret):\n    tries = 0\n    guess = secret\n    while guess != secret:\n        guess = int(input())\n        tries += 1\n        if guess < secret:\n            print(\"higher\")\n        elif guess > secret:\n            print(\"lower\")\n    print(\"correct\")\n    return tries\n\nprint(guess_game(5))\n```",
+     "prompt": "מה יקרה אם נאתחל `guess = secret` במקום `guess = -1`? מה ידפיס הקוד?\n```python\nsecret = int(input())\ntries = 0\nguess = secret\nwhile guess != secret:\n    guess = int(input())\n    tries += 1\n    if guess < secret:\n        print(\"higher\")\n    elif guess > secret:\n        print(\"lower\")\nprint(\"correct\")\nprint(tries)\n```",
      "options": [
       {
        "id": "a",
@@ -5956,52 +5984,52 @@
       }
      ],
      "correctId": "a",
-     "explain": "התנאי `guess != secret` נבדק **לפני** הסיבוב הראשון ומיד שקר, לכן הלולאה לא רצה אף פעם, לא נקרא שום קלט, ומוחזר 0. בשביל זה מאתחלים את `guess` לערך שבטוח שונה מהסוד.",
-     "promptHtml": "מה יקרה אם נאתחל <code class=\"tok\" dir=\"ltr\">guess = secret</code> במקום <code class=\"tok\" dir=\"ltr\">guess = -1</code>? מה ידפיס הקוד?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def guess_game(secret):\n    tries = 0\n    guess = secret\n    while guess != secret:\n        guess = int(input())\n        tries += 1\n        if guess &lt; secret:\n            print(\"higher\")\n        elif guess &gt; secret:\n            print(\"lower\")\n    print(\"correct\")\n    return tries\n\nprint(guess_game(5))</code></pre>",
-     "explainHtml": "התנאי <code class=\"tok\" dir=\"ltr\">guess != secret</code> נבדק <strong>לפני</strong> הסיבוב הראשון ומיד שקר, לכן הלולאה לא רצה אף פעם, לא נקרא שום קלט, ומוחזר 0. בשביל זה מאתחלים את <code class=\"tok\" dir=\"ltr\">guess</code> לערך שבטוח שונה מהסוד."
+     "explain": "התנאי `guess != secret` נבדק **לפני** הסיבוב הראשון ומיד שקר, לכן הלולאה לא רצה אף פעם, לא נקרא שום ניחוש, ומודפסים `correct` ו-0. בשביל זה מאתחלים את `guess` לערך שבטוח שונה מהסוד.",
+     "promptHtml": "מה יקרה אם נאתחל <code class=\"tok\" dir=\"ltr\">guess = secret</code> במקום <code class=\"tok\" dir=\"ltr\">guess = -1</code>? מה ידפיס הקוד?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>secret = int(input())\ntries = 0\nguess = secret\nwhile guess != secret:\n    guess = int(input())\n    tries += 1\n    if guess &lt; secret:\n        print(\"higher\")\n    elif guess &gt; secret:\n        print(\"lower\")\nprint(\"correct\")\nprint(tries)</code></pre>",
+     "explainHtml": "התנאי <code class=\"tok\" dir=\"ltr\">guess != secret</code> נבדק <strong>לפני</strong> הסיבוב הראשון ומיד שקר, לכן הלולאה לא רצה אף פעם, לא נקרא שום ניחוש, ומודפסים <code class=\"tok\" dir=\"ltr\">correct</code> ו-0. בשביל זה מאתחלים את <code class=\"tok\" dir=\"ltr\">guess</code> לערך שבטוח שונה מהסוד."
     },
     {
      "type": "fillblank",
      "prompt": "השלימו את השורה החסרה.",
      "lines": [
-      "def guess_game(secret):",
-      "    tries = 0",
-      "    guess = -1",
+      "secret = int(input())",
+      "tries = 0",
+      "guess = -1",
       "___",
-      "        guess = int(input())",
-      "        tries += 1",
-      "        if guess < secret:",
-      "            print(\"higher\")",
-      "        elif guess > secret:",
-      "            print(\"lower\")",
-      "    print(\"correct\")",
-      "    return tries"
+      "    guess = int(input())",
+      "    tries += 1",
+      "    if guess < secret:",
+      "        print(\"higher\")",
+      "    elif guess > secret:",
+      "        print(\"lower\")",
+      "print(\"correct\")",
+      "print(tries)"
      ],
      "blankIndex": 3,
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "    while guess == secret:",
-       "html": "    while guess == secret:"
+       "value": "while guess == secret:",
+       "html": "while guess == secret:"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "    while tries < 3:",
-       "html": "    while tries &lt; 3:"
+       "value": "while tries < 3:",
+       "html": "while tries &lt; 3:"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "    while guess != secret:",
-       "html": "    while guess != secret:"
+       "value": "while guess != secret:",
+       "html": "while guess != secret:"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "    while guess < secret:",
-       "html": "    while guess &lt; secret:"
+       "value": "while guess < secret:",
+       "html": "while guess &lt; secret:"
       }
      ],
      "correctId": "c",
@@ -6010,18 +6038,18 @@
      "promptHtml": "השלימו את השורה החסרה.",
      "explainHtml": "ממשיכים לבקש ניחוש כל עוד הניחוש <strong>שונה</strong> מהסוד. <code class=\"tok\" dir=\"ltr\">guess == secret</code> לא נכנס ללולאה בכלל, <code class=\"tok\" dir=\"ltr\">guess &lt; secret</code> נעצר אחרי ניחוש גבוה מדי, ו-<code class=\"tok\" dir=\"ltr\">tries &lt; 3</code> סופר ניסיונות במקום לבדוק את הניחוש.",
      "linesHtml": [
-      "def guess_game(secret):",
-      "    tries = 0",
-      "    guess = -1",
+      "secret = int(input())",
+      "tries = 0",
+      "guess = -1",
       "___",
-      "        guess = int(input())",
-      "        tries += 1",
-      "        if guess &lt; secret:",
-      "            print(\"higher\")",
-      "        elif guess &gt; secret:",
-      "            print(\"lower\")",
-      "    print(\"correct\")",
-      "    return tries"
+      "    guess = int(input())",
+      "    tries += 1",
+      "    if guess &lt; secret:",
+      "        print(\"higher\")",
+      "    elif guess &gt; secret:",
+      "        print(\"lower\")",
+      "print(\"correct\")",
+      "print(tries)"
      ]
     }
    ],
@@ -6034,8 +6062,8 @@
    "year": 2026,
    "source": "sample",
    "topicLabel": "תנאים ולולאת while",
-   "questionHtml": "כתבו פונקציה <code class=\"tok\" dir=\"ltr\">guess_game(secret)</code> שקוראת ניחושים מהמשתמש (מספר שלם בכל שורה, עם <code class=\"tok\" dir=\"ltr\">input()</code>) עד שהמשתמש מנחש את <code class=\"tok\" dir=\"ltr\">secret</code>. אחרי כל ניחוש שגוי היא מדפיסה <code class=\"tok\" dir=\"ltr\">higher</code> אם הסוד גדול מהניחוש, או <code class=\"tok\" dir=\"ltr\">lower</code> אם הוא קטן ממנו. כשהניחוש נכון היא מדפיסה <code class=\"tok\" dir=\"ltr\">correct</code> ומחזירה את מספר הניחושים (כולל הנכון).",
-   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def guess_game(secret):\n    tries = 0\n    guess = -1\n    while guess != secret:\n        guess = int(input())\n        tries += 1\n        if guess &lt; secret:\n            print(\"higher\")\n        elif guess &gt; secret:\n            print(\"lower\")\n    print(\"correct\")\n    return tries</code></pre>מספר הסיבובים תלוי במשתמש, ולכן זו לולאת <code class=\"tok\" dir=\"ltr\">while</code> שתנאי העצירה שלה הוא \"הניחוש שווה לסוד\". <code class=\"tok\" dir=\"ltr\">guess</code> מאותחל ל-<code class=\"tok\" dir=\"ltr\">-1</code> כדי שהתנאי יהיה אמת בבדיקה הראשונה (בהנחה שהסוד אינו שלילי). בכל סיבוב קוראים, סופרים ומדפיסים רמז; כשהניחוש נכון שני התנאים שקר ולא מודפס רמז.",
+   "questionHtml": "כתבו תוכנית למשחק ניחושים לשני שחקנים. השורה הראשונה בקלט היא המספר הסודי <code class=\"tok\" dir=\"ltr\">secret</code>; אחריה התוכנית קוראת ניחושים (מספר שלם בכל שורה, עם <code class=\"tok\" dir=\"ltr\">input()</code>) עד שהמשתמש מנחש את <code class=\"tok\" dir=\"ltr\">secret</code>. אחרי כל ניחוש שגוי היא מדפיסה <code class=\"tok\" dir=\"ltr\">higher</code> אם הסוד גדול מהניחוש, או <code class=\"tok\" dir=\"ltr\">lower</code> אם הוא קטן ממנו. כשהניחוש נכון היא מדפיסה <code class=\"tok\" dir=\"ltr\">correct</code>, ובשורה נפרדת את מספר הניחושים (כולל הנכון).",
+   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>secret = int(input())\ntries = 0\nguess = -1\nwhile guess != secret:\n    guess = int(input())\n    tries += 1\n    if guess &lt; secret:\n        print(\"higher\")\n    elif guess &gt; secret:\n        print(\"lower\")\nprint(\"correct\")\nprint(tries)</code></pre>מספר הסיבובים תלוי במשתמש, ולכן זו לולאת <code class=\"tok\" dir=\"ltr\">while</code> שתנאי העצירה שלה הוא \"הניחוש שווה לסוד\". <code class=\"tok\" dir=\"ltr\">guess</code> מאותחל ל-<code class=\"tok\" dir=\"ltr\">-1</code> כדי שהתנאי יהיה אמת בבדיקה הראשונה (בהנחה שהסוד אינו שלילי). בכל סיבוב קוראים, סופרים ומדפיסים רמז; כשהניחוש נכון שני התנאים שקר ולא מודפס רמז.",
    "pointsTotal": 12,
    "pitfallsHtml": [
     "אתחול <code class=\"tok\" dir=\"ltr\">guess</code> לערך שעלול להיות שווה לסוד: הלולאה לא רצה.",
@@ -6047,10 +6075,10 @@
    "num": 22,
    "kind": "code",
    "topic": "conditions_while",
-   "question": "כתבו פונקציה `first_sum_over(limit)` שמקבלת מספר שלם $limit\\ge 0$ ומחזירה את המספר הקטן ביותר $k$ שעבורו $1+2+\\dots+k > limit$. השתמשו בלולאת `while` ובצובר. למשל `first_sum_over(10)` מחזירה `5` (כי $1+2+3+4=10$ אינו גדול מ-10, אבל $1+\\dots+5=15$ כן).",
+   "question": "כתבו תוכנית שקוראת מהמשתמש מספר שלם $limit\\ge 0$ ומדפיסה את המספר הקטן ביותר $k$ שעבורו $1+2+\\dots+k > limit$. השתמשו בלולאת `while` ובצובר. למשל עבור הקלט `10` יודפס `5` (כי $1+2+3+4=10$ אינו גדול מ-10, אבל $1+\\dots+5=15$ כן).",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef first_sum_over(limit):\n    k = 0\n    total = 0\n    while total <= limit:\n        k += 1\n        total += k\n    return k\n```\nהלולאה ממשיכה כל עוד הסכום **עדיין לא** עבר את הגבול (`total <= limit`). בכל סיבוב מוסיפים את המספר הבא. כשהלולאה נעצרת, `total` גדול מהגבול בפעם הראשונה ו-`k` הוא המספר האחרון שנוסף.",
+   "solution": "```python\nlimit = int(input())\nk = 0\ntotal = 0\nwhile total <= limit:\n    k += 1\n    total += k\nprint(k)\n```\nהלולאה ממשיכה כל עוד הסכום **עדיין לא** עבר את הגבול (`total <= limit`). בכל סיבוב מוסיפים את המספר הבא. כשהלולאה נעצרת, `total` גדול מהגבול בפעם הראשונה ו-`k` הוא המספר האחרון שנוסף.",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -6069,9 +6097,9 @@
      "html": "אתחול נכון של <code class=\"tok\" dir=\"ltr\">k</code> ושל <code class=\"tok\" dir=\"ltr\">total</code>"
     },
     {
-     "text": "החזרת `k`",
+     "text": "הדפסת `k` אחרי הלולאה",
      "points": 1,
-     "html": "החזרת <code class=\"tok\" dir=\"ltr\">k</code>"
+     "html": "הדפסת <code class=\"tok\" dir=\"ltr\">k</code> אחרי הלולאה"
     }
    ],
    "rubricSource": "ai-verified",
@@ -6082,12 +6110,12 @@
    "steps": [
     {
      "type": "numeric",
-     "prompt": "בקריאה `first_sum_over(20)`, מה ערכו של `total` כשהלולאה נעצרת?",
+     "prompt": "עבור הקלט `20`, מה ערכו של `total` כשהלולאה נעצרת?",
      "answer": 21,
      "tol": 0,
-     "explain": "`total` עובר `1, 3, 6, 10, 15, 21`. רק כש-`total` הוא 21 התנאי `21 <= 20` נכשל. הפונקציה מחזירה `k = 6`.",
-     "promptHtml": "בקריאה <code class=\"tok\" dir=\"ltr\">first_sum_over(20)</code>, מה ערכו של <code class=\"tok\" dir=\"ltr\">total</code> כשהלולאה נעצרת?",
-     "explainHtml": "<code class=\"tok\" dir=\"ltr\">total</code> עובר <code class=\"tok\" dir=\"ltr\">1, 3, 6, 10, 15, 21</code>. רק כש-<code class=\"tok\" dir=\"ltr\">total</code> הוא 21 התנאי <code class=\"tok\" dir=\"ltr\">21 &lt;= 20</code> נכשל. הפונקציה מחזירה <code class=\"tok\" dir=\"ltr\">k = 6</code>."
+     "explain": "`total` עובר `1, 3, 6, 10, 15, 21`. רק כש-`total` הוא 21 התנאי `21 <= 20` נכשל. התוכנית מדפיסה `k = 6`.",
+     "promptHtml": "עבור הקלט <code class=\"tok\" dir=\"ltr\">20</code>, מה ערכו של <code class=\"tok\" dir=\"ltr\">total</code> כשהלולאה נעצרת?",
+     "explainHtml": "<code class=\"tok\" dir=\"ltr\">total</code> עובר <code class=\"tok\" dir=\"ltr\">1, 3, 6, 10, 15, 21</code>. רק כש-<code class=\"tok\" dir=\"ltr\">total</code> הוא 21 התנאי <code class=\"tok\" dir=\"ltr\">21 &lt;= 20</code> נכשל. התוכנית מדפיסה <code class=\"tok\" dir=\"ltr\">k = 6</code>."
     },
     {
      "type": "choice",
@@ -6125,29 +6153,29 @@
     },
     {
      "type": "findbug",
-     "prompt": "באיזו שורה הבאג? (הפונקציה צריכה להחזיר את ה-$k$ הקטן ביותר שעבורו הסכום **גדול ממש** מהגבול.)",
+     "prompt": "באיזו שורה הבאג? (התוכנית צריכה להדפיס את ה-$k$ הקטן ביותר שעבורו הסכום **גדול ממש** מהגבול.)",
      "lines": [
-      "def first_sum_over(limit):",
-      "    k = 0",
-      "    total = 0",
-      "    while total < limit:",
-      "        k += 1",
-      "        total += k",
-      "    return k"
+      "limit = int(input())",
+      "k = 0",
+      "total = 0",
+      "while total < limit:",
+      "    k += 1",
+      "    total += k",
+      "print(k)"
      ],
      "bugIndex": 3,
      "code": true,
-     "explain": "עם `<` הלולאה נעצרת כשהסכום **שווה** לגבול. עבור `limit = 10` היא נעצרת ב-`total = 10` ומחזירה 4, אבל $1+2+3+4=10$ אינו גדול מ-10. בעיית גבול קלאסית: תמיד לבדוק את המקרה שבו הסכום שווה בדיוק לגבול.",
-     "promptHtml": "באיזו שורה הבאג? (הפונקציה צריכה להחזיר את ה-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> הקטן ביותר שעבורו הסכום <strong>גדול ממש</strong> מהגבול.)",
-     "explainHtml": "עם <code class=\"tok\" dir=\"ltr\">&lt;</code> הלולאה נעצרת כשהסכום <strong>שווה</strong> לגבול. עבור <code class=\"tok\" dir=\"ltr\">limit = 10</code> היא נעצרת ב-<code class=\"tok\" dir=\"ltr\">total = 10</code> ומחזירה 4, אבל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">1+2+3+4=10</annotation></semantics></math></span> אינו גדול מ-10. בעיית גבול קלאסית: תמיד לבדוק את המקרה שבו הסכום שווה בדיוק לגבול.",
+     "explain": "עם `<` הלולאה נעצרת כשהסכום **שווה** לגבול. עבור הקלט `10` היא נעצרת ב-`total = 10` ומדפיסה 4, אבל $1+2+3+4=10$ אינו גדול מ-10. בעיית גבול קלאסית: תמיד לבדוק את המקרה שבו הסכום שווה בדיוק לגבול.",
+     "promptHtml": "באיזו שורה הבאג? (התוכנית צריכה להדפיס את ה-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> הקטן ביותר שעבורו הסכום <strong>גדול ממש</strong> מהגבול.)",
+     "explainHtml": "עם <code class=\"tok\" dir=\"ltr\">&lt;</code> הלולאה נעצרת כשהסכום <strong>שווה</strong> לגבול. עבור הקלט <code class=\"tok\" dir=\"ltr\">10</code> היא נעצרת ב-<code class=\"tok\" dir=\"ltr\">total = 10</code> ומדפיסה 4, אבל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">1+2+3+4=10</annotation></semantics></math></span> אינו גדול מ-10. בעיית גבול קלאסית: תמיד לבדוק את המקרה שבו הסכום שווה בדיוק לגבול.",
      "linesHtml": [
-      "def first_sum_over(limit):",
-      "    k = 0",
-      "    total = 0",
-      "    while total &lt; limit:",
-      "        k += 1",
-      "        total += k",
-      "    return k"
+      "limit = int(input())",
+      "k = 0",
+      "total = 0",
+      "while total &lt; limit:",
+      "    k += 1",
+      "    total += k",
+      "print(k)"
      ]
     }
    ],
@@ -6160,8 +6188,8 @@
    "year": 2026,
    "source": "sample",
    "topicLabel": "תנאים ולולאת while",
-   "questionHtml": "כתבו פונקציה <code class=\"tok\" dir=\"ltr\">first_sum_over(limit)</code> שמקבלת מספר שלם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>l</mi><mi>i</mi><mi>m</mi><mi>i</mi><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">limit\\ge 0</annotation></semantics></math></span> ומחזירה את המספר הקטן ביותר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> שעבורו <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>k</mi><mo>&gt;</mo><mi>l</mi><mi>i</mi><mi>m</mi><mi>i</mi><mi>t</mi></mrow><annotation encoding=\"application/x-tex\">1+2+\\dots+k &gt; limit</annotation></semantics></math></span>. השתמשו בלולאת <code class=\"tok\" dir=\"ltr\">while</code> ובצובר. למשל <code class=\"tok\" dir=\"ltr\">first_sum_over(10)</code> מחזירה <code class=\"tok\" dir=\"ltr\">5</code> (כי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">1+2+3+4=10</annotation></semantics></math></span> אינו גדול מ-10, אבל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mn>5</mn><mo>=</mo><mn>15</mn></mrow><annotation encoding=\"application/x-tex\">1+\\dots+5=15</annotation></semantics></math></span> כן).",
-   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def first_sum_over(limit):\n    k = 0\n    total = 0\n    while total &lt;= limit:\n        k += 1\n        total += k\n    return k</code></pre>הלולאה ממשיכה כל עוד הסכום <strong>עדיין לא</strong> עבר את הגבול (<code class=\"tok\" dir=\"ltr\">total &lt;= limit</code>). בכל סיבוב מוסיפים את המספר הבא. כשהלולאה נעצרת, <code class=\"tok\" dir=\"ltr\">total</code> גדול מהגבול בפעם הראשונה ו-<code class=\"tok\" dir=\"ltr\">k</code> הוא המספר האחרון שנוסף.",
+   "questionHtml": "כתבו תוכנית שקוראת מהמשתמש מספר שלם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>l</mi><mi>i</mi><mi>m</mi><mi>i</mi><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">limit\\ge 0</annotation></semantics></math></span> ומדפיסה את המספר הקטן ביותר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> שעבורו <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>k</mi><mo>&gt;</mo><mi>l</mi><mi>i</mi><mi>m</mi><mi>i</mi><mi>t</mi></mrow><annotation encoding=\"application/x-tex\">1+2+\\dots+k &gt; limit</annotation></semantics></math></span>. השתמשו בלולאת <code class=\"tok\" dir=\"ltr\">while</code> ובצובר. למשל עבור הקלט <code class=\"tok\" dir=\"ltr\">10</code> יודפס <code class=\"tok\" dir=\"ltr\">5</code> (כי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">1+2+3+4=10</annotation></semantics></math></span> אינו גדול מ-10, אבל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mn>5</mn><mo>=</mo><mn>15</mn></mrow><annotation encoding=\"application/x-tex\">1+\\dots+5=15</annotation></semantics></math></span> כן).",
+   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>limit = int(input())\nk = 0\ntotal = 0\nwhile total &lt;= limit:\n    k += 1\n    total += k\nprint(k)</code></pre>הלולאה ממשיכה כל עוד הסכום <strong>עדיין לא</strong> עבר את הגבול (<code class=\"tok\" dir=\"ltr\">total &lt;= limit</code>). בכל סיבוב מוסיפים את המספר הבא. כשהלולאה נעצרת, <code class=\"tok\" dir=\"ltr\">total</code> גדול מהגבול בפעם הראשונה ו-<code class=\"tok\" dir=\"ltr\">k</code> הוא המספר האחרון שנוסף.",
    "pointsTotal": 10,
    "pitfallsHtml": [
     "<code class=\"tok\" dir=\"ltr\">&lt;</code> במקום <code class=\"tok\" dir=\"ltr\">&lt;=</code>: שגיאה כשהסכום שווה בדיוק לגבול.",
@@ -6954,10 +6982,10 @@
    "num": 18,
    "kind": "code",
    "topic": "for_strings",
-   "question": "כתבו פונקציה `is_palindrome(s)` שמחזירה `True` אם המחרוזת `s` נקראת אותו דבר משני הכיוונים, ו-`False` אחרת. השתמשו בלולאת `for` שמשווה תווים נגדיים (בלי `s[::-1]`). מחרוזת ריקה ומחרוזת בת תו אחד הן פלינדרום.",
+   "question": "כתבו תוכנית שקוראת מחרוזת `s` מהמשתמש ומדפיסה `True` אם היא נקראת אותו דבר משני הכיוונים, ו-`False` אחרת. השתמשו בלולאת `for` שמשווה תווים נגדיים (בלי `s[::-1]`). מחרוזת ריקה ומחרוזת בת תו אחד הן פלינדרום.",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n    return True\n```\nמשווים את התו ה-`i` מההתחלה לתו ה-`i` מהסוף. מספיק לעבור על החצי הראשון. ברגע שנמצא זוג שונה אפשר להחזיר `False`; רק אחרי שכל הזוגות שווים מחזירים `True`. במחרוזת ריקה או בת תו אחד הלולאה לא רצה ומוחזר `True`.",
+   "solution": "```python\ns = input()\nresult = True\nfor i in range(len(s) // 2):\n    if s[i] != s[len(s) - 1 - i]:\n        result = False\nprint(result)\n```\nמשווים את התו ה-`i` מההתחלה לתו ה-`i` מהסוף. מספיק לעבור על החצי הראשון. `result` מתחיל כ-`True`, וכל זוג שונה מוריד אותו ל-`False`. מדפיסים רק **אחרי** הלולאה, כשכל הזוגות נבדקו. במחרוזת ריקה או בת תו אחד הלולאה לא רצה ומודפס `True`.",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -6971,62 +6999,63 @@
      "html": "השוואה לאינדקס הנגדי <code class=\"tok\" dir=\"ltr\">len(s) - 1 - i</code>"
     },
     {
-     "text": "`return False` בתוך הלולאה ו-`return True` אחריה",
+     "text": "דגל שמתחיל כ-`True`, יורד ל-`False` בזוג שונה, ומודפס אחרי הלולאה",
      "points": 3,
-     "html": "<code class=\"tok\" dir=\"ltr\">return False</code> בתוך הלולאה ו-<code class=\"tok\" dir=\"ltr\">return True</code> אחריה"
+     "html": "דגל שמתחיל כ-<code class=\"tok\" dir=\"ltr\">True</code>, יורד ל-<code class=\"tok\" dir=\"ltr\">False</code> בזוג שונה, ומודפס אחרי הלולאה"
     }
    ],
    "rubricSource": "ai-verified",
    "pitfalls": [
-    "`return True` בתוך הלולאה מחליט אחרי זוג אחד.",
+    "הדפסה בתוך הלולאה מחליטה אחרי כל זוג במקום אחרי כולם.",
     "`s[len(s) - i]` במקום `s[len(s) - 1 - i]` חורג מהטווח.",
     "שכחת מקרי הקצה: מחרוזת ריקה או בת תו אחד."
    ],
    "steps": [
     {
      "type": "numeric",
-     "prompt": "כמה סיבובים תבצע הלולאה בקריאה `is_palindrome(\"racecar\")`?",
+     "prompt": "כמה סיבובים תבצע הלולאה עבור הקלט `racecar`?",
      "answer": 3,
      "tol": 0,
      "explain": "`len(s) // 2` הוא `7 // 2 = 3`: משווים את הזוגות `(0, 6)`, `(1, 5)`, `(2, 4)`. התו האמצעי (אינדקס 3) אינו צריך השוואה.",
-     "promptHtml": "כמה סיבובים תבצע הלולאה בקריאה <code class=\"tok\" dir=\"ltr\">is_palindrome(\"racecar\")</code>?",
+     "promptHtml": "כמה סיבובים תבצע הלולאה עבור הקלט <code class=\"tok\" dir=\"ltr\">racecar</code>?",
      "explainHtml": "<code class=\"tok\" dir=\"ltr\">len(s) // 2</code> הוא <code class=\"tok\" dir=\"ltr\">7 // 2 = 3</code>: משווים את הזוגות <code class=\"tok\" dir=\"ltr\">(0, 6)</code>, <code class=\"tok\" dir=\"ltr\">(1, 5)</code>, <code class=\"tok\" dir=\"ltr\">(2, 4)</code>. התו האמצעי (אינדקס 3) אינו צריך השוואה."
     },
     {
      "type": "fillblank",
      "prompt": "השלימו את התנאי.",
      "lines": [
-      "def is_palindrome(s):",
-      "    for i in range(len(s) // 2):",
+      "s = input()",
+      "result = True",
+      "for i in range(len(s) // 2):",
       "___",
-      "            return False",
-      "    return True"
+      "        result = False",
+      "print(result)"
      ],
-     "blankIndex": 2,
+     "blankIndex": 3,
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "        if s[i] == s[len(s) - 1 - i]:",
-       "html": "        if s[i] == s[len(s) - 1 - i]:"
+       "value": "    if s[i] == s[len(s) - 1 - i]:",
+       "html": "    if s[i] == s[len(s) - 1 - i]:"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "        if s[i] != s[i + 1]:",
-       "html": "        if s[i] != s[i + 1]:"
+       "value": "    if s[i] != s[i + 1]:",
+       "html": "    if s[i] != s[i + 1]:"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "        if s[i] != s[len(s) - i]:",
-       "html": "        if s[i] != s[len(s) - i]:"
+       "value": "    if s[i] != s[len(s) - i]:",
+       "html": "    if s[i] != s[len(s) - i]:"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "        if s[i] != s[len(s) - 1 - i]:",
-       "html": "        if s[i] != s[len(s) - 1 - i]:"
+       "value": "    if s[i] != s[len(s) - 1 - i]:",
+       "html": "    if s[i] != s[len(s) - 1 - i]:"
       }
      ],
      "correctId": "d",
@@ -7035,68 +7064,71 @@
      "promptHtml": "השלימו את התנאי.",
      "explainHtml": "התו שמול <code class=\"tok\" dir=\"ltr\">s[i]</code> הוא <code class=\"tok\" dir=\"ltr\">s[len(s) - 1 - i]</code> (עבור <code class=\"tok\" dir=\"ltr\">i = 0</code> זה האחרון, <code class=\"tok\" dir=\"ltr\">s[-1]</code>). <code class=\"tok\" dir=\"ltr\">s[len(s) - i]</code> חורג מהטווח ב-<code class=\"tok\" dir=\"ltr\">i = 0</code> ומעלה <code class=\"tok\" dir=\"ltr\">IndexError</code>; <code class=\"tok\" dir=\"ltr\">==</code> הופך את הלוגיקה; ו-<code class=\"tok\" dir=\"ltr\">s[i + 1]</code> משווה לשכן ולא לתו הנגדי.",
      "linesHtml": [
-      "def is_palindrome(s):",
-      "    for i in range(len(s) // 2):",
+      "s = input()",
+      "result = True",
+      "for i in range(len(s) // 2):",
       "___",
-      "            return False",
-      "    return True"
+      "        result = False",
+      "print(result)"
      ]
     },
     {
      "type": "choice",
-     "prompt": "מה ידפיס הקוד הבא?\n```python\ndef is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n    return True\n\nprint(is_palindrome(\"Abba\"), is_palindrome(\"abba\"), is_palindrome(\"\"))\n```",
+     "prompt": "מה ידפיס הפתרון עבור הקלט `Abba`?\n```python\ns = input()\nresult = True\nfor i in range(len(s) // 2):\n    if s[i] != s[len(s) - 1 - i]:\n        result = False\nprint(result)\n```",
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "`False True False`",
-       "html": "<code class=\"tok\" dir=\"ltr\">False True False</code>"
+       "value": "שגיאה: `IndexError`",
+       "html": "שגיאה: <code class=\"tok\" dir=\"ltr\">IndexError</code>"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "`False True True`",
-       "html": "<code class=\"tok\" dir=\"ltr\">False True True</code>"
+       "value": "`False`",
+       "html": "<code class=\"tok\" dir=\"ltr\">False</code>"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "`True True True`",
-       "html": "<code class=\"tok\" dir=\"ltr\">True True True</code>"
+       "value": "`True`",
+       "html": "<code class=\"tok\" dir=\"ltr\">True</code>"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "`True True False`",
-       "html": "<code class=\"tok\" dir=\"ltr\">True True False</code>"
+       "value": "(אין פלט)",
+       "html": "(אין פלט)"
       }
      ],
      "correctId": "b",
-     "explain": "`A` ו-`a` הם תווים שונים, ולכן `\"Abba\"` אינו פלינדרום לפי הפונקציה. במחרוזת הריקה הלולאה לא רצה (`range(0)` ריק) ומוחזר `True`: מקרה קצה שכדאי לבדוק תמיד.",
-     "promptHtml": "מה ידפיס הקוד הבא?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n    return True\n\nprint(is_palindrome(\"Abba\"), is_palindrome(\"abba\"), is_palindrome(\"\"))</code></pre>",
-     "explainHtml": "<code class=\"tok\" dir=\"ltr\">A</code> ו-<code class=\"tok\" dir=\"ltr\">a</code> הם תווים שונים, ולכן <code class=\"tok\" dir=\"ltr\">\"Abba\"</code> אינו פלינדרום לפי הפונקציה. במחרוזת הריקה הלולאה לא רצה (<code class=\"tok\" dir=\"ltr\">range(0)</code> ריק) ומוחזר <code class=\"tok\" dir=\"ltr\">True</code>: מקרה קצה שכדאי לבדוק תמיד."
+     "explain": "`A` ו-`a` הם תווים שונים, ולכן כבר הזוג הראשון (`s[0]` מול `s[3]`) מוריד את `result` ל-`False`. שימו לב גם למקרה הקצה של מחרוזת ריקה: `range(0)` ריק, הלולאה לא רצה ומודפס `True`.",
+     "promptHtml": "מה ידפיס הפתרון עבור הקלט <code class=\"tok\" dir=\"ltr\">Abba</code>?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>s = input()\nresult = True\nfor i in range(len(s) // 2):\n    if s[i] != s[len(s) - 1 - i]:\n        result = False\nprint(result)</code></pre>",
+     "explainHtml": "<code class=\"tok\" dir=\"ltr\">A</code> ו-<code class=\"tok\" dir=\"ltr\">a</code> הם תווים שונים, ולכן כבר הזוג הראשון (<code class=\"tok\" dir=\"ltr\">s[0]</code> מול <code class=\"tok\" dir=\"ltr\">s[3]</code>) מוריד את <code class=\"tok\" dir=\"ltr\">result</code> ל-<code class=\"tok\" dir=\"ltr\">False</code>. שימו לב גם למקרה הקצה של מחרוזת ריקה: <code class=\"tok\" dir=\"ltr\">range(0)</code> ריק, הלולאה לא רצה ומודפס <code class=\"tok\" dir=\"ltr\">True</code>."
     },
     {
      "type": "findbug",
-     "prompt": "בגרסה הבאה הפונקציה מחזירה `True` עבור `\"abca\"`. באיזו שורה הבאג?",
+     "prompt": "בגרסה הבאה, עבור הקלט `abca` מודפסות שתי שורות: `True` ואז `False`. באיזו שורה הבאג?",
      "lines": [
-      "def is_palindrome(s):",
-      "    for i in range(len(s) // 2):",
-      "        if s[i] != s[len(s) - 1 - i]:",
-      "            return False",
-      "        return True"
+      "s = input()",
+      "result = True",
+      "for i in range(len(s) // 2):",
+      "    if s[i] != s[len(s) - 1 - i]:",
+      "        result = False",
+      "    print(result)"
      ],
-     "bugIndex": 4,
+     "bugIndex": 5,
      "code": true,
-     "explain": "`return True` מוזח בתוך הלולאה, ולכן הפונקציה חוזרת כבר אחרי הזוג הראשון (`a` מול `a`). \"פלינדרום\" אפשר לקבוע רק אחרי שכל הזוגות נבדקו, כלומר **אחרי** הלולאה. זה באג נפוץ גם בקוד שכלי AI מייצר.",
-     "promptHtml": "בגרסה הבאה הפונקציה מחזירה <code class=\"tok\" dir=\"ltr\">True</code> עבור <code class=\"tok\" dir=\"ltr\">\"abca\"</code>. באיזו שורה הבאג?",
-     "explainHtml": "<code class=\"tok\" dir=\"ltr\">return True</code> מוזח בתוך הלולאה, ולכן הפונקציה חוזרת כבר אחרי הזוג הראשון (<code class=\"tok\" dir=\"ltr\">a</code> מול <code class=\"tok\" dir=\"ltr\">a</code>). \"פלינדרום\" אפשר לקבוע רק אחרי שכל הזוגות נבדקו, כלומר <strong>אחרי</strong> הלולאה. זה באג נפוץ גם בקוד שכלי AI מייצר.",
+     "explain": "`print(result)` מוזח בתוך הלולאה, ולכן מודפסת החלטה אחרי כל זוג (ועבור מחרוזת ריקה לא מודפס כלום). \"פלינדרום\" אפשר לקבוע רק אחרי שכל הזוגות נבדקו, כלומר **אחרי** הלולאה. זה באג נפוץ גם בקוד שכלי AI מייצר.",
+     "promptHtml": "בגרסה הבאה, עבור הקלט <code class=\"tok\" dir=\"ltr\">abca</code> מודפסות שתי שורות: <code class=\"tok\" dir=\"ltr\">True</code> ואז <code class=\"tok\" dir=\"ltr\">False</code>. באיזו שורה הבאג?",
+     "explainHtml": "<code class=\"tok\" dir=\"ltr\">print(result)</code> מוזח בתוך הלולאה, ולכן מודפסת החלטה אחרי כל זוג (ועבור מחרוזת ריקה לא מודפס כלום). \"פלינדרום\" אפשר לקבוע רק אחרי שכל הזוגות נבדקו, כלומר <strong>אחרי</strong> הלולאה. זה באג נפוץ גם בקוד שכלי AI מייצר.",
      "linesHtml": [
-      "def is_palindrome(s):",
-      "    for i in range(len(s) // 2):",
-      "        if s[i] != s[len(s) - 1 - i]:",
-      "            return False",
-      "        return True"
+      "s = input()",
+      "result = True",
+      "for i in range(len(s) // 2):",
+      "    if s[i] != s[len(s) - 1 - i]:",
+      "        result = False",
+      "    print(result)"
      ]
     }
    ],
@@ -7109,11 +7141,11 @@
    "year": 2026,
    "source": "sample",
    "topicLabel": "לולאת for, range ומחרוזות",
-   "questionHtml": "כתבו פונקציה <code class=\"tok\" dir=\"ltr\">is_palindrome(s)</code> שמחזירה <code class=\"tok\" dir=\"ltr\">True</code> אם המחרוזת <code class=\"tok\" dir=\"ltr\">s</code> נקראת אותו דבר משני הכיוונים, ו-<code class=\"tok\" dir=\"ltr\">False</code> אחרת. השתמשו בלולאת <code class=\"tok\" dir=\"ltr\">for</code> שמשווה תווים נגדיים (בלי <code class=\"tok\" dir=\"ltr\">s[::-1]</code>). מחרוזת ריקה ומחרוזת בת תו אחד הן פלינדרום.",
-   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n    return True</code></pre>משווים את התו ה-<code class=\"tok\" dir=\"ltr\">i</code> מההתחלה לתו ה-<code class=\"tok\" dir=\"ltr\">i</code> מהסוף. מספיק לעבור על החצי הראשון. ברגע שנמצא זוג שונה אפשר להחזיר <code class=\"tok\" dir=\"ltr\">False</code>; רק אחרי שכל הזוגות שווים מחזירים <code class=\"tok\" dir=\"ltr\">True</code>. במחרוזת ריקה או בת תו אחד הלולאה לא רצה ומוחזר <code class=\"tok\" dir=\"ltr\">True</code>.",
+   "questionHtml": "כתבו תוכנית שקוראת מחרוזת <code class=\"tok\" dir=\"ltr\">s</code> מהמשתמש ומדפיסה <code class=\"tok\" dir=\"ltr\">True</code> אם היא נקראת אותו דבר משני הכיוונים, ו-<code class=\"tok\" dir=\"ltr\">False</code> אחרת. השתמשו בלולאת <code class=\"tok\" dir=\"ltr\">for</code> שמשווה תווים נגדיים (בלי <code class=\"tok\" dir=\"ltr\">s[::-1]</code>). מחרוזת ריקה ומחרוזת בת תו אחד הן פלינדרום.",
+   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>s = input()\nresult = True\nfor i in range(len(s) // 2):\n    if s[i] != s[len(s) - 1 - i]:\n        result = False\nprint(result)</code></pre>משווים את התו ה-<code class=\"tok\" dir=\"ltr\">i</code> מההתחלה לתו ה-<code class=\"tok\" dir=\"ltr\">i</code> מהסוף. מספיק לעבור על החצי הראשון. <code class=\"tok\" dir=\"ltr\">result</code> מתחיל כ-<code class=\"tok\" dir=\"ltr\">True</code>, וכל זוג שונה מוריד אותו ל-<code class=\"tok\" dir=\"ltr\">False</code>. מדפיסים רק <strong>אחרי</strong> הלולאה, כשכל הזוגות נבדקו. במחרוזת ריקה או בת תו אחד הלולאה לא רצה ומודפס <code class=\"tok\" dir=\"ltr\">True</code>.",
    "pointsTotal": 10,
    "pitfallsHtml": [
-    "<code class=\"tok\" dir=\"ltr\">return True</code> בתוך הלולאה מחליט אחרי זוג אחד.",
+    "הדפסה בתוך הלולאה מחליטה אחרי כל זוג במקום אחרי כולם.",
     "<code class=\"tok\" dir=\"ltr\">s[len(s) - i]</code> במקום <code class=\"tok\" dir=\"ltr\">s[len(s) - 1 - i]</code> חורג מהטווח.",
     "שכחת מקרי הקצה: מחרוזת ריקה או בת תו אחד."
    ]
@@ -7122,10 +7154,10 @@
    "num": 19,
    "kind": "code",
    "topic": "for_strings",
-   "question": "כתבו פונקציה `count_vowels(s)` שמחזירה כמה תנועות באנגלית (`a`, `e`, `i`, `o`, `u`) יש במחרוזת `s`, בלי הבחנה בין אותיות גדולות לקטנות. למשל `count_vowels(\"Apple\")` מחזירה `2`.",
+   "question": "כתבו תוכנית שקוראת מחרוזת `s` מהמשתמש ומדפיסה כמה תנועות באנגלית (`a`, `e`, `i`, `o`, `u`) יש בה, בלי הבחנה בין אותיות גדולות לקטנות. למשל עבור הקלט `Apple` יודפס `2`.",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef count_vowels(s):\n    count = 0\n    for ch in s:\n        if ch.lower() in \"aeiou\":\n            count += 1\n    return count\n```\nעוברים על התווים אחד אחד. `ch.lower()` מחזיר את התו כאות קטנה (בלי לשנות את `s`), ו-`in` בודק אם הוא אחת התנועות. במחרוזת ריקה הלולאה לא רצה ומוחזר 0.",
+   "solution": "```python\ns = input()\ncount = 0\nfor ch in s:\n    if ch.lower() in \"aeiou\":\n        count += 1\nprint(count)\n```\nעוברים על התווים אחד אחד. `ch.lower()` מחזיר את התו כאות קטנה (בלי לשנות את `s`), ו-`in` בודק אם הוא אחת התנועות. במחרוזת ריקה הלולאה לא רצה ומודפס 0.",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -7144,9 +7176,9 @@
      "html": "טיפול באותיות גדולות (<code class=\"tok\" dir=\"ltr\">lower</code>)"
     },
     {
-     "text": "מונה והחזרה",
+     "text": "מונה והדפסתו אחרי הלולאה",
      "points": 2,
-     "html": "מונה והחזרה"
+     "html": "מונה והדפסתו אחרי הלולאה"
     }
    ],
    "rubricSource": "ai-verified",
@@ -7192,36 +7224,36 @@
     },
     {
      "type": "findbug",
-     "prompt": "עבור `\"Apple\"` הפונקציה הבאה מחזירה 1 במקום 2. באיזו שורה הבאג?",
+     "prompt": "עבור הקלט `Apple` התוכנית הבאה מדפיסה 1 במקום 2. באיזו שורה הבאג?",
      "lines": [
-      "def count_vowels(s):",
-      "    count = 0",
-      "    for ch in s:",
-      "        if ch in \"aeiou\":",
-      "            count += 1",
-      "    return count"
+      "s = input()",
+      "count = 0",
+      "for ch in s:",
+      "    if ch in \"aeiou\":",
+      "        count += 1",
+      "print(count)"
      ],
      "bugIndex": 3,
      "code": true,
-     "explain": "`\"A\" in \"aeiou\"` שקר, כי ההשוואה רגישה לגודל האות. צריך להמיר כל תו לאות קטנה לפני הבדיקה: `ch.lower() in \"aeiou\"` (או להשתמש ב-`s.lower()` לפני הלולאה).",
-     "promptHtml": "עבור <code class=\"tok\" dir=\"ltr\">\"Apple\"</code> הפונקציה הבאה מחזירה 1 במקום 2. באיזו שורה הבאג?",
-     "explainHtml": "<code class=\"tok\" dir=\"ltr\">\"A\" in \"aeiou\"</code> שקר, כי ההשוואה רגישה לגודל האות. צריך להמיר כל תו לאות קטנה לפני הבדיקה: <code class=\"tok\" dir=\"ltr\">ch.lower() in \"aeiou\"</code> (או להשתמש ב-<code class=\"tok\" dir=\"ltr\">s.lower()</code> לפני הלולאה).",
+     "explain": "`\"A\" in \"aeiou\"` שקר, כי ההשוואה רגישה לגודל האות. צריך להמיר כל תו לאות קטנה לפני הבדיקה: `ch.lower() in \"aeiou\"` (או להשתמש ב-`s = s.lower()` לפני הלולאה).",
+     "promptHtml": "עבור הקלט <code class=\"tok\" dir=\"ltr\">Apple</code> התוכנית הבאה מדפיסה 1 במקום 2. באיזו שורה הבאג?",
+     "explainHtml": "<code class=\"tok\" dir=\"ltr\">\"A\" in \"aeiou\"</code> שקר, כי ההשוואה רגישה לגודל האות. צריך להמיר כל תו לאות קטנה לפני הבדיקה: <code class=\"tok\" dir=\"ltr\">ch.lower() in \"aeiou\"</code> (או להשתמש ב-<code class=\"tok\" dir=\"ltr\">s = s.lower()</code> לפני הלולאה).",
      "linesHtml": [
-      "def count_vowels(s):",
-      "    count = 0",
-      "    for ch in s:",
-      "        if ch in \"aeiou\":",
-      "            count += 1",
-      "    return count"
+      "s = input()",
+      "count = 0",
+      "for ch in s:",
+      "    if ch in \"aeiou\":",
+      "        count += 1",
+      "print(count)"
      ]
     },
     {
      "type": "numeric",
-     "prompt": "כמה פעמים יתבצע `count += 1` בקריאה `count_vowels(\"EDUCATION\")` בפתרון הנכון?",
+     "prompt": "כמה פעמים יתבצע `count += 1` בפתרון הנכון עבור הקלט `EDUCATION`?",
      "answer": 5,
      "tol": 0,
      "explain": "התנועות הן `E`, `U`, `A`, `I`, `O`: חמש.",
-     "promptHtml": "כמה פעמים יתבצע <code class=\"tok\" dir=\"ltr\">count += 1</code> בקריאה <code class=\"tok\" dir=\"ltr\">count_vowels(\"EDUCATION\")</code> בפתרון הנכון?",
+     "promptHtml": "כמה פעמים יתבצע <code class=\"tok\" dir=\"ltr\">count += 1</code> בפתרון הנכון עבור הקלט <code class=\"tok\" dir=\"ltr\">EDUCATION</code>?",
      "explainHtml": "התנועות הן <code class=\"tok\" dir=\"ltr\">E</code>, <code class=\"tok\" dir=\"ltr\">U</code>, <code class=\"tok\" dir=\"ltr\">A</code>, <code class=\"tok\" dir=\"ltr\">I</code>, <code class=\"tok\" dir=\"ltr\">O</code>: חמש."
     }
    ],
@@ -7234,8 +7266,8 @@
    "year": 2026,
    "source": "sample",
    "topicLabel": "לולאת for, range ומחרוזות",
-   "questionHtml": "כתבו פונקציה <code class=\"tok\" dir=\"ltr\">count_vowels(s)</code> שמחזירה כמה תנועות באנגלית (<code class=\"tok\" dir=\"ltr\">a</code>, <code class=\"tok\" dir=\"ltr\">e</code>, <code class=\"tok\" dir=\"ltr\">i</code>, <code class=\"tok\" dir=\"ltr\">o</code>, <code class=\"tok\" dir=\"ltr\">u</code>) יש במחרוזת <code class=\"tok\" dir=\"ltr\">s</code>, בלי הבחנה בין אותיות גדולות לקטנות. למשל <code class=\"tok\" dir=\"ltr\">count_vowels(\"Apple\")</code> מחזירה <code class=\"tok\" dir=\"ltr\">2</code>.",
-   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def count_vowels(s):\n    count = 0\n    for ch in s:\n        if ch.lower() in \"aeiou\":\n            count += 1\n    return count</code></pre>עוברים על התווים אחד אחד. <code class=\"tok\" dir=\"ltr\">ch.lower()</code> מחזיר את התו כאות קטנה (בלי לשנות את <code class=\"tok\" dir=\"ltr\">s</code>), ו-<code class=\"tok\" dir=\"ltr\">in</code> בודק אם הוא אחת התנועות. במחרוזת ריקה הלולאה לא רצה ומוחזר 0.",
+   "questionHtml": "כתבו תוכנית שקוראת מחרוזת <code class=\"tok\" dir=\"ltr\">s</code> מהמשתמש ומדפיסה כמה תנועות באנגלית (<code class=\"tok\" dir=\"ltr\">a</code>, <code class=\"tok\" dir=\"ltr\">e</code>, <code class=\"tok\" dir=\"ltr\">i</code>, <code class=\"tok\" dir=\"ltr\">o</code>, <code class=\"tok\" dir=\"ltr\">u</code>) יש בה, בלי הבחנה בין אותיות גדולות לקטנות. למשל עבור הקלט <code class=\"tok\" dir=\"ltr\">Apple</code> יודפס <code class=\"tok\" dir=\"ltr\">2</code>.",
+   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>s = input()\ncount = 0\nfor ch in s:\n    if ch.lower() in \"aeiou\":\n        count += 1\nprint(count)</code></pre>עוברים על התווים אחד אחד. <code class=\"tok\" dir=\"ltr\">ch.lower()</code> מחזיר את התו כאות קטנה (בלי לשנות את <code class=\"tok\" dir=\"ltr\">s</code>), ו-<code class=\"tok\" dir=\"ltr\">in</code> בודק אם הוא אחת התנועות. במחרוזת ריקה הלולאה לא רצה ומודפס 0.",
    "pointsTotal": 10,
    "pitfallsHtml": [
     "שכחת האותיות הגדולות: <code class=\"tok\" dir=\"ltr\">\"A\"</code> לא נספר.",
@@ -7247,10 +7279,10 @@
    "num": 20,
    "kind": "code",
    "topic": "for_strings",
-   "question": "כתבו פונקציה `longest_run(s)` שמחזירה את אורך הרצף הארוך ביותר של תווים **זהים וסמוכים** במחרוזת `s`. למשל `longest_run(\"aabbb\")` מחזירה `3`, `longest_run(\"abab\")` מחזירה `1` ו-`longest_run(\"\")` מחזירה `0`.",
+   "question": "כתבו תוכנית שקוראת מחרוזת `s` מהמשתמש ומדפיסה את אורך הרצף הארוך ביותר של תווים **זהים וסמוכים** בה. למשל עבור הקלט `aabbb` יודפס `3`, עבור `abab` יודפס `1`, ועבור מחרוזת ריקה יודפס `0`.",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef longest_run(s):\n    if s == \"\":\n        return 0\n    best = 1\n    cur = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            cur += 1\n        else:\n            cur = 1\n        if cur > best:\n            best = cur\n    return best\n```\n`cur` סופר את אורך הרצף הנוכחי ו-`best` את הארוך ביותר עד כה. כל תו משווים לקודמו: אם הוא זהה הרצף מתארך, ואחרת מתחיל רצף חדש באורך 1. את `best` מעדכנים בכל סיבוב, כך שגם רצף שמסתיים בסוף המחרוזת נספר. המחרוזת הריקה מטופלת לפני הלולאה.",
+   "solution": "```python\ns = input()\nbest = 1\ncur = 1\nif s == \"\":\n    best = 0\nfor i in range(1, len(s)):\n    if s[i] == s[i - 1]:\n        cur += 1\n    else:\n        cur = 1\n    if cur > best:\n        best = cur\nprint(best)\n```\n`cur` סופר את אורך הרצף הנוכחי ו-`best` את הארוך ביותר עד כה. כל תו משווים לקודמו: אם הוא זהה הרצף מתארך, ואחרת מתחיל רצף חדש באורך 1. את `best` מעדכנים בכל סיבוב, כך שגם רצף שמסתיים בסוף המחרוזת נספר. המחרוזת הריקה מטופלת לפני הלולאה (ועבורה הלולאה לא רצה).",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -7283,81 +7315,81 @@
    "steps": [
     {
      "type": "choice",
-     "prompt": "מה ידפיס הקוד הבא?\n```python\ndef longest_run(s):\n    if s == \"\":\n        return 0\n    best = 1\n    cur = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            cur += 1\n        else:\n            cur = 1\n        if cur > best:\n            best = cur\n    return best\n\nprint(longest_run(\"xxyyyyxx\"), longest_run(\"abcd\"))\n```",
+     "prompt": "מה ידפיס הפתרון עבור הקלט `xxyyyyxx`?\n```python\ns = input()\nbest = 1\ncur = 1\nif s == \"\":\n    best = 0\nfor i in range(1, len(s)):\n    if s[i] == s[i - 1]:\n        cur += 1\n    else:\n        cur = 1\n    if cur > best:\n        best = cur\nprint(best)\n```",
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "`8 0`",
-       "html": "<code class=\"tok\" dir=\"ltr\">8 0</code>"
+       "value": "`8`",
+       "html": "<code class=\"tok\" dir=\"ltr\">8</code>"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "`3 1`",
-       "html": "<code class=\"tok\" dir=\"ltr\">3 1</code>"
+       "value": "`3`",
+       "html": "<code class=\"tok\" dir=\"ltr\">3</code>"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "`4 4`",
-       "html": "<code class=\"tok\" dir=\"ltr\">4 4</code>"
+       "value": "`2`",
+       "html": "<code class=\"tok\" dir=\"ltr\">2</code>"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "`4 1`",
-       "html": "<code class=\"tok\" dir=\"ltr\">4 1</code>"
+       "value": "`4`",
+       "html": "<code class=\"tok\" dir=\"ltr\">4</code>"
       }
      ],
      "correctId": "d",
-     "explain": "ב-`xxyyyyxx` הרצף הארוך ביותר הוא `yyyy`, באורך 4. ב-`abcd` כל תו שונה מקודמו, `cur` מתאפס כל פעם ל-1, והתשובה 1.",
-     "promptHtml": "מה ידפיס הקוד הבא?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def longest_run(s):\n    if s == \"\":\n        return 0\n    best = 1\n    cur = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            cur += 1\n        else:\n            cur = 1\n        if cur &gt; best:\n            best = cur\n    return best\n\nprint(longest_run(\"xxyyyyxx\"), longest_run(\"abcd\"))</code></pre>",
-     "explainHtml": "ב-<code class=\"tok\" dir=\"ltr\">xxyyyyxx</code> הרצף הארוך ביותר הוא <code class=\"tok\" dir=\"ltr\">yyyy</code>, באורך 4. ב-<code class=\"tok\" dir=\"ltr\">abcd</code> כל תו שונה מקודמו, <code class=\"tok\" dir=\"ltr\">cur</code> מתאפס כל פעם ל-1, והתשובה 1."
+     "explain": "הרצף הארוך ביותר הוא `yyyy`, באורך 4. `cur` מתאפס ל-1 בכל מעבר בין `x` ל-`y`, ו-`best` זוכר את המקסימום. 8 הוא אורך המחרוזת כולה.",
+     "promptHtml": "מה ידפיס הפתרון עבור הקלט <code class=\"tok\" dir=\"ltr\">xxyyyyxx</code>?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>s = input()\nbest = 1\ncur = 1\nif s == \"\":\n    best = 0\nfor i in range(1, len(s)):\n    if s[i] == s[i - 1]:\n        cur += 1\n    else:\n        cur = 1\n    if cur &gt; best:\n        best = cur\nprint(best)</code></pre>",
+     "explainHtml": "הרצף הארוך ביותר הוא <code class=\"tok\" dir=\"ltr\">yyyy</code>, באורך 4. <code class=\"tok\" dir=\"ltr\">cur</code> מתאפס ל-1 בכל מעבר בין <code class=\"tok\" dir=\"ltr\">x</code> ל-<code class=\"tok\" dir=\"ltr\">y</code>, ו-<code class=\"tok\" dir=\"ltr\">best</code> זוכר את המקסימום. 8 הוא אורך המחרוזת כולה."
     },
     {
      "type": "fillblank",
      "prompt": "השלימו את השורה בענף ה-`else`.",
      "lines": [
-      "def longest_run(s):",
-      "    if s == \"\":",
-      "        return 0",
-      "    best = 1",
-      "    cur = 1",
-      "    for i in range(1, len(s)):",
-      "        if s[i] == s[i - 1]:",
-      "            cur += 1",
-      "        else:",
+      "s = input()",
+      "best = 1",
+      "cur = 1",
+      "if s == \"\":",
+      "    best = 0",
+      "for i in range(1, len(s)):",
+      "    if s[i] == s[i - 1]:",
+      "        cur += 1",
+      "    else:",
       "___",
-      "        if cur > best:",
-      "            best = cur",
-      "    return best"
+      "    if cur > best:",
+      "        best = cur",
+      "print(best)"
      ],
      "blankIndex": 9,
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "            cur += 1",
-       "html": "            cur += 1"
+       "value": "        cur += 1",
+       "html": "        cur += 1"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "            cur = 1",
-       "html": "            cur = 1"
+       "value": "        cur = 1",
+       "html": "        cur = 1"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "            cur = 0",
-       "html": "            cur = 0"
+       "value": "        cur = 0",
+       "html": "        cur = 0"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "            best = 1",
-       "html": "            best = 1"
+       "value": "        best = 1",
+       "html": "        best = 1"
       }
      ],
      "correctId": "b",
@@ -7366,19 +7398,19 @@
      "promptHtml": "השלימו את השורה בענף ה-<code class=\"tok\" dir=\"ltr\">else</code>.",
      "explainHtml": "תו שונה מקודמו פותח רצף חדש, והרצף הזה כבר מכיל תו אחד, לכן <code class=\"tok\" dir=\"ltr\">cur = 1</code>. עם <code class=\"tok\" dir=\"ltr\">cur = 0</code> כל רצף נספר קצר באחד; <code class=\"tok\" dir=\"ltr\">best = 1</code> מוחק את המקסימום ולא מאפס את הרצף; ו-<code class=\"tok\" dir=\"ltr\">cur += 1</code> סופר את כל המחרוזת.",
      "linesHtml": [
-      "def longest_run(s):",
-      "    if s == \"\":",
-      "        return 0",
-      "    best = 1",
-      "    cur = 1",
-      "    for i in range(1, len(s)):",
-      "        if s[i] == s[i - 1]:",
-      "            cur += 1",
-      "        else:",
+      "s = input()",
+      "best = 1",
+      "cur = 1",
+      "if s == \"\":",
+      "    best = 0",
+      "for i in range(1, len(s)):",
+      "    if s[i] == s[i - 1]:",
+      "        cur += 1",
+      "    else:",
       "___",
-      "        if cur &gt; best:",
-      "            best = cur",
-      "    return best"
+      "    if cur &gt; best:",
+      "        best = cur",
+      "print(best)"
      ]
     },
     {
@@ -7425,8 +7457,8 @@
    "year": 2026,
    "source": "sample",
    "topicLabel": "לולאת for, range ומחרוזות",
-   "questionHtml": "כתבו פונקציה <code class=\"tok\" dir=\"ltr\">longest_run(s)</code> שמחזירה את אורך הרצף הארוך ביותר של תווים <strong>זהים וסמוכים</strong> במחרוזת <code class=\"tok\" dir=\"ltr\">s</code>. למשל <code class=\"tok\" dir=\"ltr\">longest_run(\"aabbb\")</code> מחזירה <code class=\"tok\" dir=\"ltr\">3</code>, <code class=\"tok\" dir=\"ltr\">longest_run(\"abab\")</code> מחזירה <code class=\"tok\" dir=\"ltr\">1</code> ו-<code class=\"tok\" dir=\"ltr\">longest_run(\"\")</code> מחזירה <code class=\"tok\" dir=\"ltr\">0</code>.",
-   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def longest_run(s):\n    if s == \"\":\n        return 0\n    best = 1\n    cur = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            cur += 1\n        else:\n            cur = 1\n        if cur &gt; best:\n            best = cur\n    return best</code></pre><code class=\"tok\" dir=\"ltr\">cur</code> סופר את אורך הרצף הנוכחי ו-<code class=\"tok\" dir=\"ltr\">best</code> את הארוך ביותר עד כה. כל תו משווים לקודמו: אם הוא זהה הרצף מתארך, ואחרת מתחיל רצף חדש באורך 1. את <code class=\"tok\" dir=\"ltr\">best</code> מעדכנים בכל סיבוב, כך שגם רצף שמסתיים בסוף המחרוזת נספר. המחרוזת הריקה מטופלת לפני הלולאה.",
+   "questionHtml": "כתבו תוכנית שקוראת מחרוזת <code class=\"tok\" dir=\"ltr\">s</code> מהמשתמש ומדפיסה את אורך הרצף הארוך ביותר של תווים <strong>זהים וסמוכים</strong> בה. למשל עבור הקלט <code class=\"tok\" dir=\"ltr\">aabbb</code> יודפס <code class=\"tok\" dir=\"ltr\">3</code>, עבור <code class=\"tok\" dir=\"ltr\">abab</code> יודפס <code class=\"tok\" dir=\"ltr\">1</code>, ועבור מחרוזת ריקה יודפס <code class=\"tok\" dir=\"ltr\">0</code>.",
+   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>s = input()\nbest = 1\ncur = 1\nif s == \"\":\n    best = 0\nfor i in range(1, len(s)):\n    if s[i] == s[i - 1]:\n        cur += 1\n    else:\n        cur = 1\n    if cur &gt; best:\n        best = cur\nprint(best)</code></pre><code class=\"tok\" dir=\"ltr\">cur</code> סופר את אורך הרצף הנוכחי ו-<code class=\"tok\" dir=\"ltr\">best</code> את הארוך ביותר עד כה. כל תו משווים לקודמו: אם הוא זהה הרצף מתארך, ואחרת מתחיל רצף חדש באורך 1. את <code class=\"tok\" dir=\"ltr\">best</code> מעדכנים בכל סיבוב, כך שגם רצף שמסתיים בסוף המחרוזת נספר. המחרוזת הריקה מטופלת לפני הלולאה (ועבורה הלולאה לא רצה).",
    "pointsTotal": 10,
    "pitfallsHtml": [
     "עדכון <code class=\"tok\" dir=\"ltr\">best</code> רק בענף ה-<code class=\"tok\" dir=\"ltr\">else</code> מפספס רצף שמסתיים בסוף המחרוזת (<code class=\"tok\" dir=\"ltr\">\"abbb\"</code>).",
@@ -7438,10 +7470,10 @@
    "num": 21,
    "kind": "code",
    "topic": "for_strings",
-   "question": "כתבו פונקציה `max_window_sum(digits, k)` שמקבלת מחרוזת של ספרות ומספר $1\\le k\\le$ `len(digits)`, ומחזירה את הסכום הגדול ביותר של $k$ ספרות **סמוכות**. השתמשו בחלון מחליק: אל תחשבו כל חלון מחדש, אלא עדכנו את הסכום כשהחלון זז. למשל `max_window_sum(\"3172946\", 3)` מחזירה `19`.",
+   "question": "כתבו תוכנית שקוראת מהמשתמש מחרוזת של ספרות `digits` ואחריה (בשורה נפרדת) מספר $1\\le k\\le$ `len(digits)`, ומדפיסה את הסכום הגדול ביותר של $k$ ספרות **סמוכות**. השתמשו בחלון מחליק: אל תחשבו כל חלון מחדש, אלא עדכנו את הסכום כשהחלון זז. למשל עבור הקלט `3172946` ו-`3` יודפס `19`.",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef max_window_sum(digits, k):\n    total = 0\n    for i in range(k):\n        total += int(digits[i])\n    best = total\n    for i in range(k, len(digits)):\n        total = total + int(digits[i]) - int(digits[i - k])\n        if total > best:\n            best = total\n    return best\n```\nקודם מחשבים את סכום החלון הראשון (`k` הספרות הראשונות). כל הזזה של החלון ימינה מכניסה את `digits[i]` ומוציאה את `digits[i - k]`, ולכן העדכון עולה שתי פעולות בלבד. אחרי כל עדכון משווים למקסימום. סך הכול עוברים על המחרוזת פעם אחת.",
+   "solution": "```python\ndigits = input()\nk = int(input())\ntotal = 0\nfor i in range(k):\n    total += int(digits[i])\nbest = total\nfor i in range(k, len(digits)):\n    total = total + int(digits[i]) - int(digits[i - k])\n    if total > best:\n        best = total\nprint(best)\n```\nקודם מחשבים את סכום החלון הראשון (`k` הספרות הראשונות). כל הזזה של החלון ימינה מכניסה את `digits[i]` ומוציאה את `digits[i - k]`, ולכן העדכון עולה שתי פעולות בלבד. אחרי כל עדכון משווים למקסימום. סך הכול עוברים על המחרוזת פעם אחת.",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -7460,9 +7492,9 @@
      "html": "עדכון מקסימום, כולל החלון הראשון"
     },
     {
-     "text": "המרה `int(...)` של כל ספרה",
+     "text": "המרה `int(...)` של כל ספרה ושל `k`",
      "points": 1,
-     "html": "המרה <code class=\"tok\" dir=\"ltr\">int(...)</code> של כל ספרה"
+     "html": "המרה <code class=\"tok\" dir=\"ltr\">int(...)</code> של כל ספרה ושל <code class=\"tok\" dir=\"ltr\">k</code>"
     }
    ],
    "rubricSource": "ai-verified",
@@ -7474,16 +7506,16 @@
    "steps": [
     {
      "type": "numeric",
-     "prompt": "מה תחזיר `max_window_sum(\"40817263\", 3)`?",
+     "prompt": "מה ידפיס הפתרון עבור הקלט `40817263` ואחריו `3`?",
      "answer": 16,
      "tol": 0,
      "explain": "החלונות: `408`=12, `081`=9, `817`=16, `172`=10, `726`=15, `263`=11. המקסימום 16.",
-     "promptHtml": "מה תחזיר <code class=\"tok\" dir=\"ltr\">max_window_sum(\"40817263\", 3)</code>?",
+     "promptHtml": "מה ידפיס הפתרון עבור הקלט <code class=\"tok\" dir=\"ltr\">40817263</code> ואחריו <code class=\"tok\" dir=\"ltr\">3</code>?",
      "explainHtml": "החלונות: <code class=\"tok\" dir=\"ltr\">408</code>=12, <code class=\"tok\" dir=\"ltr\">081</code>=9, <code class=\"tok\" dir=\"ltr\">817</code>=16, <code class=\"tok\" dir=\"ltr\">172</code>=10, <code class=\"tok\" dir=\"ltr\">726</code>=15, <code class=\"tok\" dir=\"ltr\">263</code>=11. המקסימום 16."
     },
     {
      "type": "choice",
-     "prompt": "בקריאה `max_window_sum(\"40817263\", 3)`, מה ערכו של `total` אחרי הסיבוב הראשון של הלולאה **השנייה** (`i = 3`)?",
+     "prompt": "עבור הקלט `40817263` ו-`3`, מה ערכו של `total` אחרי הסיבוב הראשון של הלולאה **השנייה** (`i = 3`)?",
      "options": [
       {
        "id": "a",
@@ -7512,49 +7544,50 @@
      ],
      "correctId": "a",
      "explain": "לפני הלולאה השנייה `total` הוא סכום החלון הראשון `408`, כלומר 12. ב-`i = 3` מוסיפים את `digits[3]` (1) ומחסירים את `digits[0]` (4): $12+1-4=9$, סכום החלון `081`. מי שבחר 13 הוסיף בלי להחסיר.",
-     "promptHtml": "בקריאה <code class=\"tok\" dir=\"ltr\">max_window_sum(\"40817263\", 3)</code>, מה ערכו של <code class=\"tok\" dir=\"ltr\">total</code> אחרי הסיבוב הראשון של הלולאה <strong>השנייה</strong> (<code class=\"tok\" dir=\"ltr\">i = 3</code>)?",
+     "promptHtml": "עבור הקלט <code class=\"tok\" dir=\"ltr\">40817263</code> ו-<code class=\"tok\" dir=\"ltr\">3</code>, מה ערכו של <code class=\"tok\" dir=\"ltr\">total</code> אחרי הסיבוב הראשון של הלולאה <strong>השנייה</strong> (<code class=\"tok\" dir=\"ltr\">i = 3</code>)?",
      "explainHtml": "לפני הלולאה השנייה <code class=\"tok\" dir=\"ltr\">total</code> הוא סכום החלון הראשון <code class=\"tok\" dir=\"ltr\">408</code>, כלומר 12. ב-<code class=\"tok\" dir=\"ltr\">i = 3</code> מוסיפים את <code class=\"tok\" dir=\"ltr\">digits[3]</code> (1) ומחסירים את <code class=\"tok\" dir=\"ltr\">digits[0]</code> (4): <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn><mo>+</mo><mn>1</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>9</mn></mrow><annotation encoding=\"application/x-tex\">12+1-4=9</annotation></semantics></math></span>, סכום החלון <code class=\"tok\" dir=\"ltr\">081</code>. מי שבחר 13 הוסיף בלי להחסיר."
     },
     {
      "type": "fillblank",
      "prompt": "השלימו את עדכון החלון.",
      "lines": [
-      "def max_window_sum(digits, k):",
-      "    total = 0",
-      "    for i in range(k):",
-      "        total += int(digits[i])",
-      "    best = total",
-      "    for i in range(k, len(digits)):",
+      "digits = input()",
+      "k = int(input())",
+      "total = 0",
+      "for i in range(k):",
+      "    total += int(digits[i])",
+      "best = total",
+      "for i in range(k, len(digits)):",
       "___",
-      "        if total > best:",
-      "            best = total",
-      "    return best"
+      "    if total > best:",
+      "        best = total",
+      "print(best)"
      ],
-     "blankIndex": 6,
+     "blankIndex": 7,
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "        total = total + int(digits[i])",
-       "html": "        total = total + int(digits[i])"
+       "value": "    total = total + int(digits[i])",
+       "html": "    total = total + int(digits[i])"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "        total = total + int(digits[i]) - int(digits[i - k])",
-       "html": "        total = total + int(digits[i]) - int(digits[i - k])"
+       "value": "    total = total + int(digits[i]) - int(digits[i - k])",
+       "html": "    total = total + int(digits[i]) - int(digits[i - k])"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "        total = total + int(digits[i]) - int(digits[i - 1])",
-       "html": "        total = total + int(digits[i]) - int(digits[i - 1])"
+       "value": "    total = total + int(digits[i]) - int(digits[i - 1])",
+       "html": "    total = total + int(digits[i]) - int(digits[i - 1])"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "        total = total + int(digits[i]) - int(digits[i - k + 1])",
-       "html": "        total = total + int(digits[i]) - int(digits[i - k + 1])"
+       "value": "    total = total + int(digits[i]) - int(digits[i - k + 1])",
+       "html": "    total = total + int(digits[i]) - int(digits[i - k + 1])"
       }
      ],
      "correctId": "b",
@@ -7563,25 +7596,26 @@
      "promptHtml": "השלימו את עדכון החלון.",
      "explainHtml": "החלון החדש מסתיים ב-<code class=\"tok\" dir=\"ltr\">i</code> ומתחיל ב-<code class=\"tok\" dir=\"ltr\">i - k + 1</code>, ולכן התו שיוצא ממנו הוא <code class=\"tok\" dir=\"ltr\">digits[i - k]</code>. <code class=\"tok\" dir=\"ltr\">i - k + 1</code> מוציא תו שעדיין בתוך החלון, <code class=\"tok\" dir=\"ltr\">i - 1</code> מוציא את השכן, ובלי חיסור <code class=\"tok\" dir=\"ltr\">total</code> הוא סכום כל הקידומת.",
      "linesHtml": [
-      "def max_window_sum(digits, k):",
-      "    total = 0",
-      "    for i in range(k):",
-      "        total += int(digits[i])",
-      "    best = total",
-      "    for i in range(k, len(digits)):",
+      "digits = input()",
+      "k = int(input())",
+      "total = 0",
+      "for i in range(k):",
+      "    total += int(digits[i])",
+      "best = total",
+      "for i in range(k, len(digits)):",
       "___",
-      "        if total &gt; best:",
-      "            best = total",
-      "    return best"
+      "    if total &gt; best:",
+      "        best = total",
+      "print(best)"
      ]
     },
     {
      "type": "numeric",
-     "prompt": "לכמה תווים ניגשת הפונקציה (כמה פעמים מתבצע `int(...)`) בקריאה על מחרוזת באורך 1000 עם `k = 50`? (לשם השוואה: חישוב כל חלון מחדש היה עולה $951\\cdot 50=47550$.)",
+     "prompt": "לכמה תווים ניגשת התוכנית (כמה פעמים מתבצע `int(digits[...])`) עבור מחרוזת באורך 1000 ו-`k = 50`? (לשם השוואה: חישוב כל חלון מחדש היה עולה $951\\cdot 50=47550$.)",
      "answer": 1950,
      "tol": 0,
      "explain": "בלולאה הראשונה `k = 50` קריאות, ובכל אחד מ-`n - k = 950` הסיבובים של השנייה שתי קריאות: $50+1900=1950$. זה היתרון של חלון מחליק: עדכון בעלות קבועה במקום לחשב כל חלון מחדש.",
-     "promptHtml": "לכמה תווים ניגשת הפונקציה (כמה פעמים מתבצע <code class=\"tok\" dir=\"ltr\">int(...)</code>) בקריאה על מחרוזת באורך 1000 עם <code class=\"tok\" dir=\"ltr\">k = 50</code>? (לשם השוואה: חישוב כל חלון מחדש היה עולה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>951</mn><mo>⋅</mo><mn>50</mn><mo>=</mo><mn>47550</mn></mrow><annotation encoding=\"application/x-tex\">951\\cdot 50=47550</annotation></semantics></math></span>.)",
+     "promptHtml": "לכמה תווים ניגשת התוכנית (כמה פעמים מתבצע <code class=\"tok\" dir=\"ltr\">int(digits[...])</code>) עבור מחרוזת באורך 1000 ו-<code class=\"tok\" dir=\"ltr\">k = 50</code>? (לשם השוואה: חישוב כל חלון מחדש היה עולה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>951</mn><mo>⋅</mo><mn>50</mn><mo>=</mo><mn>47550</mn></mrow><annotation encoding=\"application/x-tex\">951\\cdot 50=47550</annotation></semantics></math></span>.)",
      "explainHtml": "בלולאה הראשונה <code class=\"tok\" dir=\"ltr\">k = 50</code> קריאות, ובכל אחד מ-<code class=\"tok\" dir=\"ltr\">n - k = 950</code> הסיבובים של השנייה שתי קריאות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>50</mn><mo>+</mo><mn>1900</mn><mo>=</mo><mn>1950</mn></mrow><annotation encoding=\"application/x-tex\">50+1900=1950</annotation></semantics></math></span>. זה היתרון של חלון מחליק: עדכון בעלות קבועה במקום לחשב כל חלון מחדש."
     }
    ],
@@ -7594,8 +7628,8 @@
    "year": 2026,
    "source": "sample",
    "topicLabel": "לולאת for, range ומחרוזות",
-   "questionHtml": "כתבו פונקציה <code class=\"tok\" dir=\"ltr\">max_window_sum(digits, k)</code> שמקבלת מחרוזת של ספרות ומספר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo></mrow><annotation encoding=\"application/x-tex\">1\\le k\\le</annotation></semantics></math></span> <code class=\"tok\" dir=\"ltr\">len(digits)</code>, ומחזירה את הסכום הגדול ביותר של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> ספרות <strong>סמוכות</strong>. השתמשו בחלון מחליק: אל תחשבו כל חלון מחדש, אלא עדכנו את הסכום כשהחלון זז. למשל <code class=\"tok\" dir=\"ltr\">max_window_sum(\"3172946\", 3)</code> מחזירה <code class=\"tok\" dir=\"ltr\">19</code>.",
-   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def max_window_sum(digits, k):\n    total = 0\n    for i in range(k):\n        total += int(digits[i])\n    best = total\n    for i in range(k, len(digits)):\n        total = total + int(digits[i]) - int(digits[i - k])\n        if total &gt; best:\n            best = total\n    return best</code></pre>קודם מחשבים את סכום החלון הראשון (<code class=\"tok\" dir=\"ltr\">k</code> הספרות הראשונות). כל הזזה של החלון ימינה מכניסה את <code class=\"tok\" dir=\"ltr\">digits[i]</code> ומוציאה את <code class=\"tok\" dir=\"ltr\">digits[i - k]</code>, ולכן העדכון עולה שתי פעולות בלבד. אחרי כל עדכון משווים למקסימום. סך הכול עוברים על המחרוזת פעם אחת.",
+   "questionHtml": "כתבו תוכנית שקוראת מהמשתמש מחרוזת של ספרות <code class=\"tok\" dir=\"ltr\">digits</code> ואחריה (בשורה נפרדת) מספר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo></mrow><annotation encoding=\"application/x-tex\">1\\le k\\le</annotation></semantics></math></span> <code class=\"tok\" dir=\"ltr\">len(digits)</code>, ומדפיסה את הסכום הגדול ביותר של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> ספרות <strong>סמוכות</strong>. השתמשו בחלון מחליק: אל תחשבו כל חלון מחדש, אלא עדכנו את הסכום כשהחלון זז. למשל עבור הקלט <code class=\"tok\" dir=\"ltr\">3172946</code> ו-<code class=\"tok\" dir=\"ltr\">3</code> יודפס <code class=\"tok\" dir=\"ltr\">19</code>.",
+   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>digits = input()\nk = int(input())\ntotal = 0\nfor i in range(k):\n    total += int(digits[i])\nbest = total\nfor i in range(k, len(digits)):\n    total = total + int(digits[i]) - int(digits[i - k])\n    if total &gt; best:\n        best = total\nprint(best)</code></pre>קודם מחשבים את סכום החלון הראשון (<code class=\"tok\" dir=\"ltr\">k</code> הספרות הראשונות). כל הזזה של החלון ימינה מכניסה את <code class=\"tok\" dir=\"ltr\">digits[i]</code> ומוציאה את <code class=\"tok\" dir=\"ltr\">digits[i - k]</code>, ולכן העדכון עולה שתי פעולות בלבד. אחרי כל עדכון משווים למקסימום. סך הכול עוברים על המחרוזת פעם אחת.",
    "pointsTotal": 10,
    "pitfallsHtml": [
     "אתחול <code class=\"tok\" dir=\"ltr\">best = 0</code> ולא לסכום החלון הראשון עובד כאן (ספרות אינן שליליות), אבל לא היה עובד למספרים שליליים.",
@@ -7607,10 +7641,10 @@
    "num": 22,
    "kind": "code",
    "topic": "for_strings",
-   "question": "המתודה `s.count(sub)` לא סופרת מופעים חופפים: `\"aaaa\".count(\"aa\")` היא 2. כתבו פונקציה `count_overlapping(s, sub)` שסופרת **גם** מופעים חופפים, בעזרת לולאת `for` וחיתוך. למשל `count_overlapping(\"aaaa\", \"aa\")` מחזירה `3`. אם `sub` ארוכה מ-`s` התשובה 0.",
+   "question": "המתודה `s.count(sub)` לא סופרת מופעים חופפים: `\"aaaa\".count(\"aa\")` היא 2. כתבו תוכנית שקוראת מהמשתמש מחרוזת `s` ואחריה (בשורה נפרדת) מחרוזת `sub`, ומדפיסה כמה פעמים `sub` מופיעה ב-`s`, **כולל** מופעים חופפים, בעזרת לולאת `for` וחיתוך. למשל עבור הקלט `aaaa` ו-`aa` יודפס `3`. אם `sub` ארוכה מ-`s` מודפס 0.",
    "official": false,
    "confidence": "high",
-   "solution": "```python\ndef count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i + len(sub)] == sub:\n            count += 1\n    return count\n```\nבודקים כל נקודת התחלה `i` שבה `sub` עוד נכנסת בתוך `s`, וחותכים חלון באורך `len(sub)`. מכיוון שמתקדמים בצעד 1 ולא קופצים אחרי מופע שנמצא, גם מופעים חופפים נספרים. אם `sub` ארוכה מ-`s`, הטווח ריק ומוחזר 0.",
+   "solution": "```python\ns = input()\nsub = input()\ncount = 0\nfor i in range(len(s) - len(sub) + 1):\n    if s[i:i + len(sub)] == sub:\n        count += 1\nprint(count)\n```\nבודקים כל נקודת התחלה `i` שבה `sub` עוד נכנסת בתוך `s`, וחותכים חלון באורך `len(sub)`. מכיוון שמתקדמים בצעד 1 ולא קופצים אחרי מופע שנמצא, גם מופעים חופפים נספרים. אם `sub` ארוכה מ-`s`, הטווח ריק ומודפס 0.",
    "solutionSource": "solved",
    "rubric": [
     {
@@ -7624,9 +7658,9 @@
      "html": "חיתוך באורך <code class=\"tok\" dir=\"ltr\">len(sub)</code> והשוואה"
     },
     {
-     "text": "מונה והחזרה",
+     "text": "מונה והדפסתו אחרי הלולאה",
      "points": 2,
-     "html": "מונה והחזרה"
+     "html": "מונה והדפסתו אחרי הלולאה"
     }
    ],
    "rubricSource": "ai-verified",
@@ -7638,7 +7672,7 @@
    "steps": [
     {
      "type": "choice",
-     "prompt": "מה ידפיס הקוד הבא?\n```python\ndef count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i + len(sub)] == sub:\n            count += 1\n    return count\n\nprint(\"aaaa\".count(\"aa\"), count_overlapping(\"aaaa\", \"aa\"))\n```",
+     "prompt": "מה ידפיס הקוד הבא?\n```python\ns = \"aaaa\"\nsub = \"aa\"\ncount = 0\nfor i in range(len(s) - len(sub) + 1):\n    if s[i:i + len(sub)] == sub:\n        count += 1\nprint(s.count(sub), count)\n```",
      "options": [
       {
        "id": "a",
@@ -7666,55 +7700,56 @@
       }
      ],
      "correctId": "b",
-     "explain": "`str.count` סופרת מופעים **שאינם חופפים**: אחרי `aa` במקומות 0 עד 1 היא ממשיכה ממקום 2, ולכן 2. הפונקציה בודקת כל נקודת התחלה 0, 1, 2, ומוצאת 3 מופעים.",
-     "promptHtml": "מה ידפיס הקוד הבא?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i + len(sub)] == sub:\n            count += 1\n    return count\n\nprint(\"aaaa\".count(\"aa\"), count_overlapping(\"aaaa\", \"aa\"))</code></pre>",
-     "explainHtml": "<code class=\"tok\" dir=\"ltr\">str.count</code> סופרת מופעים <strong>שאינם חופפים</strong>: אחרי <code class=\"tok\" dir=\"ltr\">aa</code> במקומות 0 עד 1 היא ממשיכה ממקום 2, ולכן 2. הפונקציה בודקת כל נקודת התחלה 0, 1, 2, ומוצאת 3 מופעים."
+     "explain": "`str.count` סופרת מופעים **שאינם חופפים**: אחרי `aa` במקומות 0 עד 1 היא ממשיכה ממקום 2, ולכן 2. הלולאה בודקת כל נקודת התחלה 0, 1, 2, ומוצאת 3 מופעים.",
+     "promptHtml": "מה ידפיס הקוד הבא?<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>s = \"aaaa\"\nsub = \"aa\"\ncount = 0\nfor i in range(len(s) - len(sub) + 1):\n    if s[i:i + len(sub)] == sub:\n        count += 1\nprint(s.count(sub), count)</code></pre>",
+     "explainHtml": "<code class=\"tok\" dir=\"ltr\">str.count</code> סופרת מופעים <strong>שאינם חופפים</strong>: אחרי <code class=\"tok\" dir=\"ltr\">aa</code> במקומות 0 עד 1 היא ממשיכה ממקום 2, ולכן 2. הלולאה בודקת כל נקודת התחלה 0, 1, 2, ומוצאת 3 מופעים."
     },
     {
      "type": "numeric",
-     "prompt": "כמה פעמים מתבצעת ההשוואה `s[i:i + len(sub)] == sub` בקריאה `count_overlapping(\"mississippi\", \"issi\")`?",
+     "prompt": "כמה פעמים מתבצעת ההשוואה `s[i:i + len(sub)] == sub` עבור הקלט `mississippi` ו-`issi`?",
      "answer": 8,
      "tol": 0,
      "explain": "נקודות ההתחלה האפשריות הן `0` עד `len(s) - len(sub)`, כלומר $11-4+1=8$ השוואות.",
-     "promptHtml": "כמה פעמים מתבצעת ההשוואה <code class=\"tok\" dir=\"ltr\">s[i:i + len(sub)] == sub</code> בקריאה <code class=\"tok\" dir=\"ltr\">count_overlapping(\"mississippi\", \"issi\")</code>?",
+     "promptHtml": "כמה פעמים מתבצעת ההשוואה <code class=\"tok\" dir=\"ltr\">s[i:i + len(sub)] == sub</code> עבור הקלט <code class=\"tok\" dir=\"ltr\">mississippi</code> ו-<code class=\"tok\" dir=\"ltr\">issi</code>?",
      "explainHtml": "נקודות ההתחלה האפשריות הן <code class=\"tok\" dir=\"ltr\">0</code> עד <code class=\"tok\" dir=\"ltr\">len(s) - len(sub)</code>, כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>11</mn><mo>−</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">11-4+1=8</annotation></semantics></math></span> השוואות."
     },
     {
      "type": "fillblank",
      "prompt": "השלימו את שורת הלולאה.",
      "lines": [
-      "def count_overlapping(s, sub):",
-      "    count = 0",
+      "s = input()",
+      "sub = input()",
+      "count = 0",
       "___",
-      "        if s[i:i + len(sub)] == sub:",
-      "            count += 1",
-      "    return count"
+      "    if s[i:i + len(sub)] == sub:",
+      "        count += 1",
+      "print(count)"
      ],
-     "blankIndex": 2,
+     "blankIndex": 3,
      "options": [
       {
        "id": "a",
        "type": "text",
-       "value": "    for i in range(1, len(s) - len(sub) + 1):",
-       "html": "    for i in range(1, len(s) - len(sub) + 1):"
+       "value": "for i in range(1, len(s) - len(sub) + 1):",
+       "html": "for i in range(1, len(s) - len(sub) + 1):"
       },
       {
        "id": "b",
        "type": "text",
-       "value": "    for i in range(len(s) - len(sub) + 1):",
-       "html": "    for i in range(len(s) - len(sub) + 1):"
+       "value": "for i in range(len(s) - len(sub) + 1):",
+       "html": "for i in range(len(s) - len(sub) + 1):"
       },
       {
        "id": "c",
        "type": "text",
-       "value": "    for i in range(len(s) - len(sub)):",
-       "html": "    for i in range(len(s) - len(sub)):"
+       "value": "for i in range(len(s) - len(sub)):",
+       "html": "for i in range(len(s) - len(sub)):"
       },
       {
        "id": "d",
        "type": "text",
-       "value": "    for i in range(len(sub)):",
-       "html": "    for i in range(len(sub)):"
+       "value": "for i in range(len(sub)):",
+       "html": "for i in range(len(sub)):"
       }
      ],
      "correctId": "b",
@@ -7723,37 +7758,40 @@
      "promptHtml": "השלימו את שורת הלולאה.",
      "explainHtml": "נקודת ההתחלה האחרונה שבה <code class=\"tok\" dir=\"ltr\">sub</code> עוד נכנסת היא <code class=\"tok\" dir=\"ltr\">len(s) - len(sub)</code>, ו-<code class=\"tok\" dir=\"ltr\">range</code> לא כולל את הגבול, לכן <code class=\"tok\" dir=\"ltr\">+ 1</code>. בלי <code class=\"tok\" dir=\"ltr\">+ 1</code> מפספסים מופע בסוף (<code class=\"tok\" dir=\"ltr\">\"xyz\"</code>, <code class=\"tok\" dir=\"ltr\">\"z\"</code>), <code class=\"tok\" dir=\"ltr\">range(len(sub))</code> בודק רק את ההתחלה, ו-<code class=\"tok\" dir=\"ltr\">range(1, ...)</code> מפספס מופע בתחילת המחרוזת.",
      "linesHtml": [
-      "def count_overlapping(s, sub):",
-      "    count = 0",
+      "s = input()",
+      "sub = input()",
+      "count = 0",
       "___",
-      "        if s[i:i + len(sub)] == sub:",
-      "            count += 1",
-      "    return count"
+      "    if s[i:i + len(sub)] == sub:",
+      "        count += 1",
+      "print(count)"
      ]
     },
     {
      "type": "findbug",
      "prompt": "כלי AI הציע את הגרסה הבאה. באיזו שורה הבאג?",
      "lines": [
-      "def count_overlapping(s, sub):",
-      "    count = 0",
-      "    for i in range(len(s) - len(sub) + 1):",
-      "        if s[i:i + len(sub) - 1] == sub:",
-      "            count += 1",
-      "    return count"
+      "s = input()",
+      "sub = input()",
+      "count = 0",
+      "for i in range(len(s) - len(sub) + 1):",
+      "    if s[i:i + len(sub) - 1] == sub:",
+      "        count += 1",
+      "print(count)"
      ],
-     "bugIndex": 3,
+     "bugIndex": 4,
      "code": true,
-     "explain": "החיתוך `s[i:i + len(sub) - 1]` קצר בתו אחד מ-`sub` (הגבול העליון של slice לא נכלל), ולכן הוא לעולם לא שווה ל-`sub` והפונקציה מחזירה 0. החיתוך הנכון באורך `len(sub)` הוא `s[i:i + len(sub)]`.",
+     "explain": "החיתוך `s[i:i + len(sub) - 1]` קצר בתו אחד מ-`sub` (הגבול העליון של slice לא נכלל), ולכן הוא לעולם לא שווה ל-`sub` ומודפס 0. החיתוך הנכון באורך `len(sub)` הוא `s[i:i + len(sub)]`.",
      "promptHtml": "כלי AI הציע את הגרסה הבאה. באיזו שורה הבאג?",
-     "explainHtml": "החיתוך <code class=\"tok\" dir=\"ltr\">s[i:i + len(sub) - 1]</code> קצר בתו אחד מ-<code class=\"tok\" dir=\"ltr\">sub</code> (הגבול העליון של slice לא נכלל), ולכן הוא לעולם לא שווה ל-<code class=\"tok\" dir=\"ltr\">sub</code> והפונקציה מחזירה 0. החיתוך הנכון באורך <code class=\"tok\" dir=\"ltr\">len(sub)</code> הוא <code class=\"tok\" dir=\"ltr\">s[i:i + len(sub)]</code>.",
+     "explainHtml": "החיתוך <code class=\"tok\" dir=\"ltr\">s[i:i + len(sub) - 1]</code> קצר בתו אחד מ-<code class=\"tok\" dir=\"ltr\">sub</code> (הגבול העליון של slice לא נכלל), ולכן הוא לעולם לא שווה ל-<code class=\"tok\" dir=\"ltr\">sub</code> ומודפס 0. החיתוך הנכון באורך <code class=\"tok\" dir=\"ltr\">len(sub)</code> הוא <code class=\"tok\" dir=\"ltr\">s[i:i + len(sub)]</code>.",
      "linesHtml": [
-      "def count_overlapping(s, sub):",
-      "    count = 0",
-      "    for i in range(len(s) - len(sub) + 1):",
-      "        if s[i:i + len(sub) - 1] == sub:",
-      "            count += 1",
-      "    return count"
+      "s = input()",
+      "sub = input()",
+      "count = 0",
+      "for i in range(len(s) - len(sub) + 1):",
+      "    if s[i:i + len(sub) - 1] == sub:",
+      "        count += 1",
+      "print(count)"
      ]
     }
    ],
@@ -7766,8 +7804,8 @@
    "year": 2026,
    "source": "sample",
    "topicLabel": "לולאת for, range ומחרוזות",
-   "questionHtml": "המתודה <code class=\"tok\" dir=\"ltr\">s.count(sub)</code> לא סופרת מופעים חופפים: <code class=\"tok\" dir=\"ltr\">\"aaaa\".count(\"aa\")</code> היא 2. כתבו פונקציה <code class=\"tok\" dir=\"ltr\">count_overlapping(s, sub)</code> שסופרת <strong>גם</strong> מופעים חופפים, בעזרת לולאת <code class=\"tok\" dir=\"ltr\">for</code> וחיתוך. למשל <code class=\"tok\" dir=\"ltr\">count_overlapping(\"aaaa\", \"aa\")</code> מחזירה <code class=\"tok\" dir=\"ltr\">3</code>. אם <code class=\"tok\" dir=\"ltr\">sub</code> ארוכה מ-<code class=\"tok\" dir=\"ltr\">s</code> התשובה 0.",
-   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>def count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i + len(sub)] == sub:\n            count += 1\n    return count</code></pre>בודקים כל נקודת התחלה <code class=\"tok\" dir=\"ltr\">i</code> שבה <code class=\"tok\" dir=\"ltr\">sub</code> עוד נכנסת בתוך <code class=\"tok\" dir=\"ltr\">s</code>, וחותכים חלון באורך <code class=\"tok\" dir=\"ltr\">len(sub)</code>. מכיוון שמתקדמים בצעד 1 ולא קופצים אחרי מופע שנמצא, גם מופעים חופפים נספרים. אם <code class=\"tok\" dir=\"ltr\">sub</code> ארוכה מ-<code class=\"tok\" dir=\"ltr\">s</code>, הטווח ריק ומוחזר 0.",
+   "questionHtml": "המתודה <code class=\"tok\" dir=\"ltr\">s.count(sub)</code> לא סופרת מופעים חופפים: <code class=\"tok\" dir=\"ltr\">\"aaaa\".count(\"aa\")</code> היא 2. כתבו תוכנית שקוראת מהמשתמש מחרוזת <code class=\"tok\" dir=\"ltr\">s</code> ואחריה (בשורה נפרדת) מחרוזת <code class=\"tok\" dir=\"ltr\">sub</code>, ומדפיסה כמה פעמים <code class=\"tok\" dir=\"ltr\">sub</code> מופיעה ב-<code class=\"tok\" dir=\"ltr\">s</code>, <strong>כולל</strong> מופעים חופפים, בעזרת לולאת <code class=\"tok\" dir=\"ltr\">for</code> וחיתוך. למשל עבור הקלט <code class=\"tok\" dir=\"ltr\">aaaa</code> ו-<code class=\"tok\" dir=\"ltr\">aa</code> יודפס <code class=\"tok\" dir=\"ltr\">3</code>. אם <code class=\"tok\" dir=\"ltr\">sub</code> ארוכה מ-<code class=\"tok\" dir=\"ltr\">s</code> מודפס 0.",
+   "solutionHtml": "<pre class=\"code-block\" dir=\"ltr\" data-lang=\"python\"><code>s = input()\nsub = input()\ncount = 0\nfor i in range(len(s) - len(sub) + 1):\n    if s[i:i + len(sub)] == sub:\n        count += 1\nprint(count)</code></pre>בודקים כל נקודת התחלה <code class=\"tok\" dir=\"ltr\">i</code> שבה <code class=\"tok\" dir=\"ltr\">sub</code> עוד נכנסת בתוך <code class=\"tok\" dir=\"ltr\">s</code>, וחותכים חלון באורך <code class=\"tok\" dir=\"ltr\">len(sub)</code>. מכיוון שמתקדמים בצעד 1 ולא קופצים אחרי מופע שנמצא, גם מופעים חופפים נספרים. אם <code class=\"tok\" dir=\"ltr\">sub</code> ארוכה מ-<code class=\"tok\" dir=\"ltr\">s</code>, הטווח ריק ומודפס 0.",
    "pointsTotal": 10,
    "pitfallsHtml": [
     "שימוש ב-<code class=\"tok\" dir=\"ltr\">s.count(sub)</code>: לא סופר חפיפות.",

@@ -159,20 +159,18 @@ print(total)
 > 🪤 `input()` מחזירה מחרוזת. בלי `int(...)` התנאי `x != 0` תמיד אמת (`"0" != 0`), והלולאה לא תיעצר.
 
 ## דוגמה פתורה בשיטת PRIMM
-**קראו וחזו**: מה מחזירה `collatz_steps(6)`? (אם `n` זוגי מחלקים ב-2, אחרת $3n+1$, עד שמגיעים ל-1.)
+**קראו וחזו**: מה ידפיס הקוד? (אם `n` זוגי מחלקים ב-2, אחרת $3n+1$, עד שמגיעים ל-1.)
 
 ```python
-def collatz_steps(n):
-    steps = 0
-    while n != 1:
-        if n % 2 == 0:
-            n = n // 2
-        else:
-            n = 3 * n + 1
-        steps += 1
-    return steps
-
-print(collatz_steps(6))
+n = 6
+steps = 0
+while n != 1:
+    if n % 2 == 0:
+        n = n // 2
+    else:
+        n = 3 * n + 1
+    steps += 1
+print(steps)
 ```
 **הריצו**: הפלט `8`.
 

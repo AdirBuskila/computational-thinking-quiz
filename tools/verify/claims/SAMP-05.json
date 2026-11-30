@@ -157,7 +157,28 @@
   {
    "type": "tests",
    "code": null,
-   "tests": "assert count_digits(0) == 1\nassert count_digits(7) == 1\nassert count_digits(70500) == 5\nassert count_digits(999999) == 6",
+   "tests": [
+    [
+     "0\n",
+     "1"
+    ],
+    [
+     "7\n",
+     "1"
+    ],
+    [
+     "10\n",
+     "2"
+    ],
+    [
+     "70500\n",
+     "5"
+    ],
+    [
+     "999999\n",
+     "6"
+    ]
+   ],
    "target": "solution"
   },
   {
@@ -178,31 +199,73 @@
   {
    "type": "fill",
    "lines": [
-    "def count_digits(n):",
-    "    if n == 0:",
-    "        return 1",
-    "    count = 0",
+    "n = int(input())",
+    "count = 0",
+    "if n == 0:",
+    "    count = 1",
     "___",
-    "        count += 1",
-    "        n //= 10",
-    "    return count"
+    "    count += 1",
+    "    n //= 10",
+    "print(count)"
    ],
    "blank": 4,
-   "right": "    while n > 0:",
+   "right": "while n > 0:",
    "wrong": [
-    "    while n > 9:",
-    "    while n >= 0:",
-    "    while n > 1:"
+    "while n > 9:",
+    "while n % 10 > 0:",
+    "while n > 1:"
    ],
-   "tests": "assert count_digits(0) == 1\nassert count_digits(7) == 1\nassert count_digits(70500) == 5\nassert count_digits(10) == 2",
+   "tests": [
+    [
+     "0\n",
+     "1"
+    ],
+    [
+     "7\n",
+     "1"
+    ],
+    [
+     "10\n",
+     "2"
+    ],
+    [
+     "70500\n",
+     "5"
+    ],
+    [
+     "999999\n",
+     "6"
+    ]
+   ],
    "target": "step:2"
   },
   {
    "type": "findbug",
-   "code": "def count_digits(n):\n    if n == 0:\n        return 1\n    count = 0\n    while n > 0:\n        count += 1\n        n = n / 10\n    return count",
+   "code": "n = int(input())\ncount = 0\nif n == 0:\n    count = 1\nwhile n > 0:\n    count += 1\n    n = n / 10\nprint(count)",
    "line": 7,
-   "fix": "        n = n // 10",
-   "tests": "assert count_digits(0) == 1\nassert count_digits(7) == 1\nassert count_digits(70500) == 5",
+   "fix": "    n //= 10",
+   "tests": [
+    [
+     "0\n",
+     "1"
+    ],
+    [
+     "7\n",
+     "1"
+    ],
+    [
+     "10\n",
+     "2"
+    ],
+    [
+     "70500\n",
+     "5"
+    ],
+    [
+     "999999\n",
+     "6"
+    ]
+   ],
    "target": "step:3"
   }
  ],
@@ -210,13 +273,34 @@
   {
    "type": "tests",
    "code": null,
-   "tests": "assert reverse_number(4731) == 1374\nassert reverse_number(0) == 0\nassert reverse_number(1200) == 21\nassert reverse_number(9) == 9",
+   "tests": [
+    [
+     "4731\n",
+     "1374"
+    ],
+    [
+     "0\n",
+     "0"
+    ],
+    [
+     "1200\n",
+     "21"
+    ],
+    [
+     "9\n",
+     "9"
+    ],
+    [
+     "907\n",
+     "709"
+    ]
+   ],
    "target": "solution"
   },
   {
    "type": "stdout",
-   "code": "def reverse_number(n):\n    r = 0\n    while n > 0:\n        r = r * 10 + n % 10\n        n //= 10\n    return r\n\nprint(reverse_number(1200), reverse_number(907))",
-   "stdin": "",
+   "code": "n = int(input())\nr = 0\nwhile n > 0:\n    r = r * 10 + n % 10\n    n //= 10\nprint(r)",
+   "stdin": "1200\n",
    "fmt": "code",
    "shown": true,
    "target": "step:0"
@@ -228,24 +312,73 @@
    "target": "step:1"
   },
   {
-   "type": "order",
+   "type": "fill",
    "lines": [
-    "def reverse_number(n):",
-    "    r = 0",
-    "    while n > 0:",
-    "        r = r * 10 + n % 10",
-    "        n //= 10",
-    "    return r"
+    "n = int(input())",
+    "r = 0",
+    "while n > 0:",
+    "___",
+    "    n //= 10",
+    "print(r)"
    ],
-   "tests": "assert reverse_number(4731) == 1374\nassert reverse_number(5) == 5\nassert reverse_number(1200) == 21",
+   "blank": 3,
+   "right": "    r = r * 10 + n % 10",
+   "wrong": [
+    "    r = r + n % 10",
+    "    r = r * 10 + n // 10",
+    "    r = n % 10 * 10 + r"
+   ],
+   "tests": [
+    [
+     "4731\n",
+     "1374"
+    ],
+    [
+     "0\n",
+     "0"
+    ],
+    [
+     "1200\n",
+     "21"
+    ],
+    [
+     "9\n",
+     "9"
+    ],
+    [
+     "907\n",
+     "709"
+    ]
+   ],
    "target": "step:2"
   },
   {
    "type": "findbug",
-   "code": "def reverse_number(n):\n    r = 0\n    while n > 0:\n        r = r + n % 10\n        n //= 10\n    return r",
-   "line": 4,
-   "fix": "        r = r * 10 + n % 10",
-   "tests": "assert reverse_number(4731) == 1374\nassert reverse_number(5) == 5",
+   "code": "n = int(input())\nr = 0\nwhile n > 9:\n    r = r * 10 + n % 10\n    n //= 10\nprint(r)",
+   "line": 3,
+   "fix": "while n > 0:",
+   "tests": [
+    [
+     "4731\n",
+     "1374"
+    ],
+    [
+     "0\n",
+     "0"
+    ],
+    [
+     "1200\n",
+     "21"
+    ],
+    [
+     "9\n",
+     "9"
+    ],
+    [
+     "907\n",
+     "709"
+    ]
+   ],
    "target": "step:3"
   }
  ],
@@ -253,13 +386,34 @@
   {
    "type": "tests",
    "code": null,
-   "tests": "assert collatz_steps(1) == 0\nassert collatz_steps(6) == 8\nassert collatz_steps(7) == 16\nassert collatz_steps(27) == 111",
+   "tests": [
+    [
+     "1\n",
+     "0"
+    ],
+    [
+     "2\n",
+     "1"
+    ],
+    [
+     "6\n",
+     "8"
+    ],
+    [
+     "7\n",
+     "16"
+    ],
+    [
+     "27\n",
+     "111"
+    ]
+   ],
    "target": "solution"
   },
   {
    "type": "stdout",
-   "code": "n, s = 6, 0\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\n    s += 1\nprint(s)",
-   "stdin": "",
+   "code": "n = int(input())\nsteps = 0\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\n    steps += 1\nprint(steps)",
+   "stdin": "6\n",
    "fmt": "number",
    "target": "step:0"
   },
@@ -273,32 +427,74 @@
   {
    "type": "fill",
    "lines": [
-    "def collatz_steps(n):",
-    "    steps = 0",
+    "n = int(input())",
+    "steps = 0",
     "___",
-    "        if n % 2 == 0:",
-    "            n = n // 2",
-    "        else:",
-    "            n = 3 * n + 1",
-    "        steps += 1",
-    "    return steps"
+    "    if n % 2 == 0:",
+    "        n = n // 2",
+    "    else:",
+    "        n = 3 * n + 1",
+    "    steps += 1",
+    "print(steps)"
    ],
    "blank": 2,
-   "right": "    while n != 1:",
+   "right": "while n != 1:",
    "wrong": [
-    "    while n > 2:",
-    "    while n % 2 == 0:",
-    "    while n != 2:"
+    "while n > 2:",
+    "while n % 2 == 0:",
+    "while n != 2:"
    ],
-   "tests": "assert collatz_steps(1) == 0\nassert collatz_steps(2) == 1\nassert collatz_steps(6) == 8\nassert collatz_steps(7) == 16",
+   "tests": [
+    [
+     "1\n",
+     "0"
+    ],
+    [
+     "2\n",
+     "1"
+    ],
+    [
+     "6\n",
+     "8"
+    ],
+    [
+     "7\n",
+     "16"
+    ],
+    [
+     "27\n",
+     "111"
+    ]
+   ],
    "target": "step:2"
   },
   {
    "type": "findbug",
-   "code": "def collatz_steps(n):\n    steps = 0\n    while n != 1:\n        if n % 2 == 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n    steps += 1\n    return steps",
+   "code": "n = int(input())\nsteps = 0\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\nsteps += 1\nprint(steps)",
    "line": 8,
-   "fix": "        steps += 1",
-   "tests": "assert collatz_steps(6) == 8\nassert collatz_steps(1) == 0",
+   "fix": "    steps += 1",
+   "tests": [
+    [
+     "1\n",
+     "0"
+    ],
+    [
+     "2\n",
+     "1"
+    ],
+    [
+     "6\n",
+     "8"
+    ],
+    [
+     "7\n",
+     "16"
+    ],
+    [
+     "27\n",
+     "111"
+    ]
+   ],
    "target": "step:3"
   }
  ],
@@ -306,13 +502,26 @@
   {
    "type": "tests",
    "code": null,
-   "tests": "feed = iter([\"50\", \"25\", \"37\"])\ninput = lambda *a: next(feed)\nassert guess_game(37) == 3\nfeed = iter([\"8\"])\nassert guess_game(8) == 1\nfeed = iter([\"1\", \"99\", \"2\", \"3\"])\nassert guess_game(3) == 4",
+   "tests": [
+    [
+     "37\n50\n25\n37\n",
+     "lower\nhigher\ncorrect\n3"
+    ],
+    [
+     "8\n8\n",
+     "correct\n1"
+    ],
+    [
+     "3\n1\n99\n2\n3\n",
+     "higher\nlower\nhigher\ncorrect\n4"
+    ]
+   ],
    "target": "solution"
   },
   {
    "type": "stdout",
-   "code": "def guess_game(secret):\n    tries = 0\n    guess = -1\n    while guess != secret:\n        guess = int(input())\n        tries += 1\n        if guess < secret:\n            print(\"higher\")\n        elif guess > secret:\n            print(\"lower\")\n    print(\"correct\")\n    return tries\n\nprint(guess_game(37))",
-   "stdin": "50\n25\n37\n",
+   "code": "secret = int(input())\ntries = 0\nguess = -1\nwhile guess != secret:\n    guess = int(input())\n    tries += 1\n    if guess < secret:\n        print(\"higher\")\n    elif guess > secret:\n        print(\"lower\")\nprint(\"correct\")\nprint(tries)",
+   "stdin": "37\n50\n25\n37\n",
    "fmt": "code",
    "shown": true,
    "target": "step:0"
@@ -326,8 +535,8 @@
   },
   {
    "type": "stdout",
-   "code": "def guess_game(secret):\n    tries = 0\n    guess = secret\n    while guess != secret:\n        guess = int(input())\n        tries += 1\n        if guess < secret:\n            print(\"higher\")\n        elif guess > secret:\n            print(\"lower\")\n    print(\"correct\")\n    return tries\n\nprint(guess_game(5))",
-   "stdin": "5\n",
+   "code": "secret = int(input())\ntries = 0\nguess = secret\nwhile guess != secret:\n    guess = int(input())\n    tries += 1\n    if guess < secret:\n        print(\"higher\")\n    elif guess > secret:\n        print(\"lower\")\nprint(\"correct\")\nprint(tries)",
+   "stdin": "5\n5\n",
    "fmt": "code",
    "shown": true,
    "target": "step:2"
@@ -335,27 +544,40 @@
   {
    "type": "fill",
    "lines": [
-    "def guess_game(secret):",
-    "    tries = 0",
-    "    guess = -1",
+    "secret = int(input())",
+    "tries = 0",
+    "guess = -1",
     "___",
-    "        guess = int(input())",
-    "        tries += 1",
-    "        if guess < secret:",
-    "            print(\"higher\")",
-    "        elif guess > secret:",
-    "            print(\"lower\")",
-    "    print(\"correct\")",
-    "    return tries"
+    "    guess = int(input())",
+    "    tries += 1",
+    "    if guess < secret:",
+    "        print(\"higher\")",
+    "    elif guess > secret:",
+    "        print(\"lower\")",
+    "print(\"correct\")",
+    "print(tries)"
    ],
    "blank": 3,
-   "right": "    while guess != secret:",
+   "right": "while guess != secret:",
    "wrong": [
-    "    while guess == secret:",
-    "    while guess < secret:",
-    "    while tries < 3:"
+    "while guess == secret:",
+    "while guess < secret:",
+    "while tries < 3:"
    ],
-   "tests": "feed = iter([\"50\", \"25\", \"37\"])\ninput = lambda *a: next(feed)\nassert guess_game(37) == 3\nfeed = iter([\"8\"])\nassert guess_game(8) == 1\nfeed = iter([\"1\", \"99\", \"2\", \"3\"])\nassert guess_game(3) == 4",
+   "tests": [
+    [
+     "37\n50\n25\n37\n",
+     "lower\nhigher\ncorrect\n3"
+    ],
+    [
+     "8\n8\n",
+     "correct\n1"
+    ],
+    [
+     "3\n1\n99\n2\n3\n",
+     "higher\nlower\nhigher\ncorrect\n4"
+    ]
+   ],
    "target": "step:3"
   }
  ],
@@ -363,7 +585,32 @@
   {
    "type": "tests",
    "code": null,
-   "tests": "assert first_sum_over(10) == 5\nassert first_sum_over(0) == 1\nassert first_sum_over(20) == 6\nassert first_sum_over(14) == 5\nassert first_sum_over(15) == 6",
+   "tests": [
+    [
+     "10\n",
+     "5"
+    ],
+    [
+     "0\n",
+     "1"
+    ],
+    [
+     "20\n",
+     "6"
+    ],
+    [
+     "14\n",
+     "5"
+    ],
+    [
+     "15\n",
+     "6"
+    ],
+    [
+     "11\n",
+     "5"
+    ]
+   ],
    "target": "solution"
   },
   {
@@ -383,10 +630,35 @@
   },
   {
    "type": "findbug",
-   "code": "def first_sum_over(limit):\n    k = 0\n    total = 0\n    while total < limit:\n        k += 1\n        total += k\n    return k",
+   "code": "limit = int(input())\nk = 0\ntotal = 0\nwhile total < limit:\n    k += 1\n    total += k\nprint(k)",
    "line": 4,
-   "fix": "    while total <= limit:",
-   "tests": "assert first_sum_over(10) == 5\nassert first_sum_over(0) == 1\nassert first_sum_over(11) == 5",
+   "fix": "while total <= limit:",
+   "tests": [
+    [
+     "10\n",
+     "5"
+    ],
+    [
+     "0\n",
+     "1"
+    ],
+    [
+     "20\n",
+     "6"
+    ],
+    [
+     "14\n",
+     "5"
+    ],
+    [
+     "15\n",
+     "6"
+    ],
+    [
+     "11\n",
+     "5"
+    ]
+   ],
    "target": "step:2"
   }
  ]
