@@ -1,0 +1,168 @@
+{
+  "slug": "computational-thinking",
+  "titleHe": "חשיבה חישובית ותכנותית",
+  "descriptionHe": "תרגול לבוחן ולמבחן - חשיבה חישובית ותכנותית (פייתון)",
+  "accent": "#bef264",
+  "accent2": "#3776ab",
+  "sourceFolder": "none (new 2026-27 course, original questions)",
+  "topics": [
+    [
+      "why_cs",
+      "למה מדעי המחשב בעידן ה-AI"
+    ],
+    [
+      "algorithmic_problem",
+      "בעיה אלגוריתמית ופתרון שיטתי"
+    ],
+    [
+      "representation",
+      "מסיליקון לשפה עילית: ייצוג בינארי, שערים, מפרש ומהדר"
+    ],
+    [
+      "python_basics",
+      "יסודות פייתון: משתנים, טיפוסים, ביטויים והמרות"
+    ],
+    [
+      "conditions_while",
+      "תנאים ולולאת while"
+    ],
+    [
+      "for_strings",
+      "לולאת for, range ומחרוזות"
+    ],
+    [
+      "ai_dialogue",
+      "דיאלוג סוקרטי עם AI"
+    ],
+    [
+      "functions_debugging",
+      "פונקציות וניפוי שגיאות"
+    ],
+    [
+      "lists",
+      "רשימות ווקטורים: שוויון, זהות והעתקה"
+    ],
+    [
+      "complexity",
+      "סיבוכיות: חיפוש ומיון"
+    ],
+    [
+      "recursion",
+      "רקורסיה"
+    ]
+  ],
+  "briefs": [
+    [
+      "01 - why_cs.md",
+      "why_cs",
+      "why_cs",
+      "topic"
+    ],
+    [
+      "02 - algorithmic_problem.md",
+      "algorithmic_problem",
+      "algorithmic_problem",
+      "topic"
+    ],
+    [
+      "03 - representation.md",
+      "representation",
+      "representation",
+      "topic"
+    ],
+    [
+      "04 - python_basics.md",
+      "python_basics",
+      "python_basics",
+      "topic"
+    ],
+    [
+      "05 - conditions_while.md",
+      "conditions_while",
+      "conditions_while",
+      "topic"
+    ],
+    [
+      "06 - for_strings.md",
+      "for_strings",
+      "for_strings",
+      "topic"
+    ],
+    [
+      "07 - ai_dialogue.md",
+      "ai_dialogue",
+      "ai_dialogue",
+      "topic"
+    ],
+    [
+      "08 - functions_debugging.md",
+      "functions_debugging",
+      "functions_debugging",
+      "topic"
+    ],
+    [
+      "09 - lists.md",
+      "lists",
+      "lists",
+      "topic"
+    ],
+    [
+      "10 - complexity.md",
+      "complexity",
+      "complexity",
+      "topic"
+    ],
+    [
+      "11 - recursion.md",
+      "recursion",
+      "recursion",
+      "topic"
+    ]
+  ],
+  "needHelp": [
+    {
+      "id": "algo_repr",
+      "titleHe": "חשיבה אלגוריתמית וייצוג בינארי",
+      "icon": "🧮",
+      "topic": "representation",
+      "entryLabelHe": "צריך עזרה בבינארי ובפירוק בעיות?"
+    },
+    {
+      "id": "python_primm",
+      "titleHe": "יסודות פייתון: קרא-חזה-הרץ",
+      "icon": "🐍",
+      "topic": "python_basics",
+      "entryLabelHe": "צריך עזרה בחיזוי פלט?"
+    },
+    {
+      "id": "loops",
+      "titleHe": "תנאים ולולאות",
+      "icon": "🔄",
+      "topic": "conditions_while",
+      "entryLabelHe": "צריך עזרה בלולאות?"
+    },
+    {
+      "id": "functions_debug",
+      "titleHe": "פונקציות וניפוי שגיאות (גם בקוד של AI)",
+      "icon": "🐞",
+      "topic": "functions_debugging",
+      "entryLabelHe": "צריך עזרה בפונקציות ובאיתור באגים?"
+    },
+    {
+      "id": "lists_complexity",
+      "titleHe": "רשימות וסיבוכיות",
+      "icon": "📊",
+      "topic": "complexity",
+      "entryLabelHe": "צריך עזרה ברשימות ובסיבוכיות?"
+    },
+    {
+      "id": "recursion",
+      "titleHe": "רקורסיה",
+      "icon": "🔁",
+      "topic": "recursion",
+      "entryLabelHe": "צריך עזרה ברקורסיה?"
+    }
+  ],
+  "storePrefix": "computational-thinking",
+  "includeDrafts": false
+}
