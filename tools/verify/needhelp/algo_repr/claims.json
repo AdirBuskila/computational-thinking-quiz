@@ -1,0 +1,314 @@
+{
+ "C01-Q1": [
+  {
+   "type": "concept",
+   "why": "Spec choice: typed input is a str (keeps leading zeros, may hold bad chars), a yes/no answer is a bool; taught in the C01 lesson."
+  }
+ ],
+ "C01-Q2": [
+  {
+   "type": "stdout",
+   "code": "zip_text = \"0123456\"\nprint(int(zip_text))",
+   "target": "answer"
+  }
+ ],
+ "C01-Q3": [
+  {
+   "type": "stdout",
+   "code": "s = \"51\"\ns = \"0\" * (7 - len(s)) + s\nprint(s)",
+   "target": "answer"
+  }
+ ],
+ "C01-Q4": [
+  {
+   "type": "concept",
+   "why": "Edge case rule from the C01 lesson: a non-digit char is rejected before computing; a short number is padded, 9-digit strings go on to the check."
+  }
+ ],
+ "C01-Q5": [
+  {
+   "type": "concept",
+   "why": "Each sub-problem consumes the previous one's result (input -> minutes -> billable hours -> price), so the order is forced."
+  }
+ ],
+ "C01-Q6": [
+  {
+   "type": "concept",
+   "why": "'Right problem' step from the C01 lesson: a format check cannot prove ownership; clarify the real need with the client."
+  }
+ ],
+ "C02-Q1": [
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\n\ndef wsum(s):\n    return sum(contrib(int(ch), 1 if i % 2 == 0 else 2) for i, ch in enumerate(s))\nprint(contrib(7, 2))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C02-Q2": [
+  {
+   "type": "stdout",
+   "code": "p = 9 * 2\nprint(p // 10, p % 10, p // 10 + p % 10)",
+   "target": "answer"
+  }
+ ],
+ "C02-Q3": [
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\n\ndef wsum(s):\n    return sum(contrib(int(ch), 1 if i % 2 == 0 else 2) for i, ch in enumerate(s))\nprint(wsum(\"314159265\"))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C02-Q4": [
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\n\ndef wsum(s):\n    return sum(contrib(int(ch), 1 if i % 2 == 0 else 2) for i, ch in enumerate(s))\ns = wsum(\"997220033\")\nprint(f\"סכום {s}, \" + (\"תקין\" if s % 10 == 0 else \"לא תקין\"))",
+   "fmt": "raw",
+   "shown": false,
+   "target": "answer"
+  }
+ ],
+ "C02-Q5": [
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\n\ndef wsum(s):\n    return sum(contrib(int(ch), 1 if i % 2 == 0 else 2) for i, ch in enumerate(s))\nok = \"123456782\"\none = all(wsum(ok[:i] + str(d) + ok[i + 1:]) % 10 != 0 for i in range(9) for d in range(10) if str(d) != ok[i])\nsw = \"090000000\"\nsw2 = \"900000000\"\nassert wsum(sw) == wsum(sw2)\nprint(\"החלפת המקומות של שתי ספרות סמוכות\" if one else \"שינוי של ספרה אחת\")",
+   "fmt": "raw",
+   "shown": false,
+   "target": "answer"
+  }
+ ],
+ "C03-Q1": [
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\n\ndef wsum(s):\n    return sum(contrib(int(ch), 1 if i % 2 == 0 else 2) for i, ch in enumerate(s))\nprint(wsum(\"12345678\"))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C03-Q2": [
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\n\ndef wsum(s):\n    return sum(contrib(int(ch), 1 if i % 2 == 0 else 2) for i, ch in enumerate(s))\nS = wsum(\"12345678\")\nprint((10 - S % 10) % 10)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C03-Q3": [
+  {
+   "type": "stdout",
+   "code": "cands = [\"S % 10\", \"10 - S % 10\", \"(10 - S % 10) % 10\", \"10 - S // 10\"]\nok = [c for c in cands if all(0 <= eval(c, {\"S\": S}) <= 9 and (S + eval(c, {\"S\": S})) % 10 == 0 for S in range(150))]\nprint(*ok)",
+   "fmt": "code",
+   "shown": false,
+   "target": "answer"
+  }
+ ],
+ "C03-Q4": [
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\n\ndef wsum(s):\n    return sum(contrib(int(ch), 1 if i % 2 == 0 else 2) for i, ch in enumerate(s))\nS = wsum(\"31415926\")\nprint((10 - S % 10) % 10)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C03-Q5": [
+  {
+   "type": "fill",
+   "lines": [
+    "def check_digit(S):",
+    "    d = ___",
+    "    return d"
+   ],
+   "blank": 1,
+   "right": "    d = (10 - S % 10) % 10",
+   "wrong": [
+    "    d = 10 - S % 10",
+    "    d = S % 10",
+    "    d = (S + 10) % 10"
+   ],
+   "tests": "for S in range(150):\n    d = check_digit(S)\n    assert 0 <= d <= 9 and (S + d) % 10 == 0",
+   "target": "step"
+  }
+ ],
+ "C03-Q6": [
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\n\ndef wsum(s):\n    return sum(contrib(int(ch), 1 if i % 2 == 0 else 2) for i, ch in enumerate(s))\nS = wsum(\"20481632\")\nprint((10 - S % 10) % 10)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C04-Q1": [
+  {
+   "type": "stdout",
+   "code": "print(int(\"10110\", 2))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C04-Q2": [
+  {
+   "type": "stdout",
+   "code": "print(bin(45)[2:])",
+   "fmt": "raw",
+   "shown": false,
+   "target": "step"
+  }
+ ],
+ "C04-Q3": [
+  {
+   "type": "stdout",
+   "code": "print(int(\"100000\", 2))",
+   "fmt": "code",
+   "shown": false,
+   "target": "answer"
+  }
+ ],
+ "C04-Q4": [
+  {
+   "type": "stdout",
+   "code": "r = [1, 1, 0, 0, 1]\nprint(\"\".join(str(b) for b in reversed(r)))",
+   "fmt": "raw",
+   "shown": false,
+   "target": "step"
+  }
+ ],
+ "C04-Q5": [
+  {
+   "type": "stdout",
+   "code": "print(bin(6), int(\"110\", 2) + 1)",
+   "target": "answer"
+  }
+ ],
+ "C05-Q1": [
+  {
+   "type": "stdout",
+   "code": "print(2 ** 5)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C05-Q2": [
+  {
+   "type": "stdout",
+   "code": "print(2 ** 6 - 1)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C05-Q3": [
+  {
+   "type": "stdout",
+   "code": "n = 300\nk = 0\nwhile 2 ** k < n:\n    k = k + 1\nprint(k)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C05-Q4": [
+  {
+   "type": "stdout",
+   "code": "print(bin(int(\"1011\", 2) + int(\"0111\", 2))[2:])",
+   "fmt": "raw",
+   "shown": false,
+   "target": "step"
+  }
+ ],
+ "C05-Q5": [
+  {
+   "type": "stdout",
+   "code": "print(bin(0b1101 + 0b1011)[2:])",
+   "fmt": "code",
+   "shown": false,
+   "target": "answer"
+  }
+ ],
+ "C05-Q6": [
+  {
+   "type": "stdout",
+   "code": "print(int(\"1A\", 16))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C06-Q1": [
+  {
+   "type": "stdout",
+   "code": "print(\"\".join(str(1 - (a & b)) for a in (0, 1) for b in (0, 1)))",
+   "fmt": "raw",
+   "shown": false,
+   "target": "step"
+  }
+ ],
+ "C06-Q2": [
+  {
+   "type": "stdout",
+   "code": "g = {\"AND\": lambda a, b: a & b, \"OR\": lambda a, b: a | b, \"XOR\": lambda a, b: a ^ b, \"NAND\": lambda a, b: 1 - (a & b)}\ncol = lambda f: \"\".join(str(f(a, b)) for a in (0, 1) for b in (0, 1))\nprint(*[n for n, f in g.items() if col(f) == \"0110\"])",
+   "fmt": "raw",
+   "shown": false,
+   "target": "answer"
+  }
+ ],
+ "C06-Q3": [
+  {
+   "type": "stdout",
+   "code": "A, B, C = 1, 0, 1\nprint((A | B) & (1 - C))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C06-Q4": [
+  {
+   "type": "stdout",
+   "code": "print(sum((A & (1 - B)) | C for A in (0, 1) for B in (0, 1) for C in (0, 1)))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C06-Q5": [
+  {
+   "type": "stdout",
+   "code": "c = {r\"$(\\text{NOT } A) \\text{ OR } (\\text{NOT } B)$\": lambda a, b: (1 - a) | (1 - b),\n     r\"$(\\text{NOT } A) \\text{ AND } (\\text{NOT } B)$\": lambda a, b: (1 - a) & (1 - b),\n     r\"$\\text{NOT } (A \\text{ OR } B)$\": lambda a, b: 1 - (a | b),\n     r\"$A \\text{ XOR } B$\": lambda a, b: a ^ b}\nprint(*[k for k, f in c.items() if all(f(a, b) == 1 - (a & b) for a in (0, 1) for b in (0, 1))])",
+   "fmt": "raw",
+   "shown": false,
+   "target": "answer"
+  }
+ ],
+ "C06-Q6": [
+  {
+   "type": "stdout",
+   "code": "print(5 & 3, 5 | 3, 5 ^ 3)",
+   "target": "answer"
+  }
+ ],
+ "C07-Q1": [
+  {
+   "type": "concept",
+   "why": "Abstraction ladder as taught in the C07 lesson (brief 03): each level is built from the one below it."
+  }
+ ],
+ "C07-Q2": [
+  {
+   "type": "concept",
+   "why": "Definitions of compiler vs interpreter from brief 03 / C07 lesson."
+  }
+ ],
+ "C07-Q3": [
+  {
+   "type": "concept",
+   "why": "Runtime error semantics: the interpreter runs line by line, so start is printed and line 3 raises ZeroDivisionError before print(\"end\"). Not a stdout claim because the program prints and then raises."
+  }
+ ],
+ "C07-Q4": [
+  {
+   "type": "stdout",
+   "code": "print(\"hello\")\nx = 5\nprint(x + 1",
+   "target": "answer"
+  }
+ ],
+ "C07-Q5": [
+  {
+   "type": "concept",
+   "why": "Machine-language facts from brief 03 / C07 lesson (processor-specific, executed directly, above transistors/gates)."
+  }
+ ]
+}

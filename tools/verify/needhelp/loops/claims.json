@@ -1,0 +1,341 @@
+{
+ "C01-Q1": [
+  {
+   "type": "stdout",
+   "code": "x = 4\nprint(x > 2 and x < 4, x == 4 or x > 100, not x > 3)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C01-Q2": [
+  {
+   "type": "stdout",
+   "code": "print(True or False and False, not (True or False))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C01-Q3": [
+  {
+   "type": "stdout",
+   "code": "x = 0\nif x == 0 or 10 / x > 1:\n    print(\"A\")\nelse:\n    print(\"B\")",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C01-Q4": [
+  {
+   "type": "stdout",
+   "code": "print(bool(\"\"), bool(\"0\"), bool(0.0), bool(\" \"))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C01-Q5": [
+  {
+   "type": "stdout",
+   "code": "print(5 or 0, 0 and 7, \"\" or \"x\")",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C01-Q6": [
+  {
+   "type": "stdout",
+   "code": "x = 7\ncount = 0\nif 1 < x < 5:\n    count += 1\nif 5 < x <= 7:\n    count += 10\nif not x > 7:\n    count += 100\nprint(count)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C02-Q1": [
+  {
+   "type": "stdout",
+   "code": "t = 25\nif t > 30:\n    print(\"hot\")\nelif t > 20:\n    print(\"warm\")\nelif t > 10:\n    print(\"mild\")\nelse:\n    print(\"cold\")",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C02-Q2": [
+  {
+   "type": "stdout",
+   "code": "n = 12\nif n % 2 == 0:\n    print(\"even\")\nif n % 3 == 0:\n    print(\"three\")\nelif n % 4 == 0:\n    print(\"four\")",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C02-Q3": [
+  {
+   "type": "stdout",
+   "code": "x = 7\ny = 0\nif x > 5:\n    y += 1\n    if x > 8:\n        y += 10\n    else:\n        y += 100\nelse:\n    y += 1000\nprint(y)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C02-Q4": [
+  {
+   "type": "stdout",
+   "shown": false,
+   "fmt": "code",
+   "target": "step",
+   "code": "for n in [9, 10, 99, 100]:\n    out = \"\"\n    if n < 10:\n        out = \"small\"\n    elif n > 10 and n < 100:\n        out = \"medium\"\n    elif n >= 100:\n        out = \"big\"\n    if out == \"\":\n        print(n)"
+  }
+ ],
+ "C02-Q5": [
+  {
+   "type": "stdout",
+   "code": "x = -3\nif x:\n    print(\"A\")\nelif x < 0:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C03-Q1": [
+  {
+   "type": "stdout",
+   "code": "i = 1\ns = 0\nwhile i <= 4:\n    s += i\n    i += 1\nprint(s, i)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C03-Q2": [
+  {
+   "type": "stdout",
+   "code": "n = 50\ncount = 0\nwhile n > 1:\n    n = n // 2\n    count += 1\nprint(count)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C03-Q3": [
+  {
+   "type": "stdout",
+   "code": "x = 3\nwhile x < 20:\n    x = x * 2 + 1\n    print(x)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C03-Q4": [
+  {
+   "type": "stdout",
+   "code": "a = 1\nb = 10\nwhile a < b:\n    a = a * 2\n    b = b - 1\nprint(a, b)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C03-Q5": [
+  {
+   "type": "stdout",
+   "code": "n = 1\nk = 0\nwhile True:\n    n = n * 3\n    k += 1\n    if n > 100:\n        break\nprint(k)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C04-Q1": [
+  {
+   "type": "stdout",
+   "shown": false,
+   "fmt": "code",
+   "target": "answer",
+   "code": "for n0 in [7, 8, 0, 2]:\n    n = n0\n    k = 0\n    while n != 0 and k < 1000:\n        n = n - 2\n        k += 1\n    if k == 1000:\n        print(n0)"
+  }
+ ],
+ "C04-Q2": [
+  {
+   "type": "findbug",
+   "code": "i = 1\ntotal = 0\nwhile i <= 5:\n    total += i\ni += 1\nprint(total)",
+   "line": 5,
+   "fix": "    i += 1",
+   "tests": "assert total == 15",
+   "target": "step"
+  }
+ ],
+ "C04-Q3": [
+  {
+   "type": "stdout",
+   "code": "count = 0\ni = 0\nwhile i < 10:\n    i += 3\n    count += 1\nprint(count, i)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C04-Q4": [
+  {
+   "type": "stdout",
+   "shown": false,
+   "fmt": "code",
+   "target": "step",
+   "code": "conds = {\"n > 0\": lambda n: n > 0, \"n != 1\": lambda n: n != 1, \"n != -1\": lambda n: n != -1, \"n < 100\": lambda n: n < 100}\nfor name, c in conds.items():\n    ok = True\n    for n0 in range(1, 30):\n        n = n0\n        k = 0\n        while c(n) and k < 1000:\n            n = n - 2\n            k += 1\n        if k == 1000:\n            ok = False\n    if ok:\n        print(name)"
+  }
+ ],
+ "C04-Q5": [
+  {
+   "type": "stdout",
+   "code": "i = 1\ncount = 0\nwhile i < 100:\n    i = i * 2\n    count += 1\nprint(count)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C05-Q1": [
+  {
+   "type": "stdout",
+   "code": "print(4827 % 10, 4827 // 10, 4827 // 100 % 10)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C05-Q2": [
+  {
+   "type": "stdout",
+   "code": "n = 90817\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C05-Q3": [
+  {
+   "type": "stdout",
+   "code": "n = 0\ncount = 0\nwhile n > 0:\n    count += 1\n    n //= 10\nprint(count)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C05-Q4": [
+  {
+   "type": "fill",
+   "lines": [
+    "n = 1234",
+    "r = 0",
+    "while n > 0:",
+    "___",
+    "    n //= 10"
+   ],
+   "blank": 3,
+   "right": "    r = r * 10 + n % 10",
+   "wrong": [
+    "    r = r + n % 10 * 10",
+    "    r = n % 10",
+    "    r = r * 10 + n // 10"
+   ],
+   "tests": "assert r == 4321",
+   "target": "step"
+  }
+ ],
+ "C05-Q5": [
+  {
+   "type": "stdout",
+   "code": "n = 3917\nbest = 0\nwhile n > 0:\n    d = n % 10\n    if d > best:\n        best = d\n    n //= 10\nprint(best, n)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C06-Q1": [
+  {
+   "type": "stdout",
+   "code": "for i in range(1, 12, 4):\n    print(i, end=\" \")",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C06-Q2": [
+  {
+   "type": "stdout",
+   "code": "for i in range(8, 0, -3):\n    print(i, end=\" \")",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C06-Q3": [
+  {
+   "type": "stdout",
+   "code": "print(len(range(5)), len(range(2, 9, 2)), len(range(4, 1)))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C06-Q4": [
+  {
+   "type": "stdout",
+   "code": "s = \"loops\"\nprint(s[1:3], s[-2:], s[::-1])",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C06-Q5": [
+  {
+   "type": "stdout",
+   "code": "s = \"mississippi\"\ncount = 0\nfor ch in s:\n    if ch == \"s\" or ch == \"p\":\n        count += 1\nprint(count)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C06-Q6": [
+  {
+   "type": "stdout",
+   "code": "s = \"abcd\"\nr = \"\"\nfor i in range(len(s) - 1, -1, -2):\n    r = r + s[i]\nprint(r)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C07-Q1": [
+  {
+   "type": "stdout",
+   "shown": false,
+   "fmt": "raw",
+   "target": "step",
+   "code": "s = \"2718\"\ncands = {\n    \"`total` הוא סכום הספרות של `s[:i]`\": lambda i, t: t == sum(int(c) for c in s[:i]),\n    \"`total` הוא סכום הספרות של `s[:i + 1]`\": lambda i, t: t == sum(int(c) for c in s[:i + 1]),\n    \"`total` הוא סכום כל הספרות של `s`\": lambda i, t: t == sum(int(c) for c in s),\n    \"`total` שווה ל-`int(s[i])`\": lambda i, t: t == int(s[i]),\n}\nfor name, f in cands.items():\n    total = 0\n    ok = True\n    for i in range(len(s)):\n        if not f(i, total):\n            ok = False\n        total += int(s[i])\n    if ok:\n        print(name)"
+  }
+ ],
+ "C07-Q2": [
+  {
+   "type": "stdout",
+   "code": "count = 0\nfor i in range(5):\n    for j in range(i + 1, 5):\n        count += 1\nprint(count)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C07-Q3": [
+  {
+   "type": "fill",
+   "lines": [
+    "s = \"abcab\"",
+    "k = 2",
+    "count = 0",
+    "___",
+    "    if s[i:i + k] == \"ab\":",
+    "        count += 1"
+   ],
+   "blank": 3,
+   "right": "for i in range(len(s) - k + 1):",
+   "wrong": [
+    "for i in range(len(s) - k):",
+    "for i in range(1, len(s) - k + 1):",
+    "for i in range(k, len(s)):"
+   ],
+   "tests": "assert count == 2",
+   "target": "step"
+  }
+ ],
+ "C07-Q4": [
+  {
+   "type": "stdout",
+   "code": "s = \"x\"\ncount = 0\nfor i in range(1, len(s)):\n    if s[i] == s[i - 1]:\n        count += 1\nprint(count, len(s[1:]), s[-1])",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C07-Q5": [
+  {
+   "type": "stdout",
+   "code": "digits = \"5208391\"\nk = 3\ntotal = 0\nfor i in range(k):\n    total += int(digits[i])\nbest = total\nfor i in range(k, len(digits)):\n    total = total + int(digits[i]) - int(digits[i - k])\n    if total > best:\n        best = total\nprint(best)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C07-Q6": [
+  {
+   "type": "findbug",
+   "code": "digits = \"4193\"\nk = 2\nbest = 0\nfor i in range(len(digits) - k):\n    w = int(digits[i]) + int(digits[i + 1])\n    if w > best:\n        best = w\nprint(best)",
+   "line": 4,
+   "fix": "for i in range(len(digits) - k + 1):",
+   "tests": "assert best == 12",
+   "target": "step"
+  }
+ ]
+}

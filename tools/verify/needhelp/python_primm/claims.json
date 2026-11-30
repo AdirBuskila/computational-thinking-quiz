@@ -1,0 +1,351 @@
+{
+ "C01-Q1": [
+  {
+   "type": "stdout",
+   "code": "x = 4\ny = x\nx = x * 2\nprint(x, y)",
+   "target": "answer"
+  }
+ ],
+ "C01-Q2": [
+  {
+   "type": "stdout",
+   "code": "a = 1\nb = 2\nc = 3\na = b\nb = c\nc = a\nprint(a, b, c)",
+   "target": "answer"
+  }
+ ],
+ "C01-Q3": [
+  {
+   "type": "fill",
+   "lines": [
+    "a = 3",
+    "b = 8",
+    "t = a",
+    "a = b",
+    "___",
+    "print(a, b)"
+   ],
+   "blank": 4,
+   "right": "b = t",
+   "wrong": [
+    "b = a",
+    "t = b",
+    "a = t"
+   ],
+   "tests": "assert a == 8 and b == 3",
+   "target": "step"
+  }
+ ],
+ "C01-Q4": [
+  {
+   "type": "stdout",
+   "code": "n = 3\nn = n + 1\nn = n * n\nprint(n)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C01-Q5": [
+  {
+   "type": "findbug",
+   "code": "a = 10\nb = 20\na, b = a, b\nprint(a, b)",
+   "line": 3,
+   "fix": "a, b = b, a",
+   "tests": "assert a == 20 and b == 10",
+   "target": "step"
+  }
+ ],
+ "C01-Q6": [
+  {
+   "type": "stdout",
+   "code": "x = 1\ny = 2\nx, y = x + y, x\nprint(x, y)",
+   "target": "answer"
+  }
+ ],
+ "C02-Q1": [
+  {
+   "type": "stdout",
+   "code": "print(type(3.0))",
+   "target": "answer"
+  }
+ ],
+ "C02-Q2": [
+  {
+   "type": "stdout",
+   "code": "print(type(\"7\"), type(7))",
+   "target": "answer"
+  }
+ ],
+ "C02-Q3": [
+  {
+   "type": "stdout",
+   "code": "print(type(4 / 2), 4 / 2)",
+   "target": "answer"
+  }
+ ],
+ "C02-Q4": [
+  {
+   "type": "stdout",
+   "code": "x = 5 > 3\nprint(x, type(x))",
+   "target": "answer"
+  }
+ ],
+ "C02-Q5": [
+  {
+   "type": "stdout",
+   "code": "x = 7\nx = x / 7\nprint(type(x).__name__)",
+   "fmt": "code",
+   "shown": false,
+   "target": "step"
+  }
+ ],
+ "C02-Q6": [
+  {
+   "type": "stdout",
+   "code": "print(3 + 2.0, 7 // 2.0)",
+   "target": "answer"
+  }
+ ],
+ "C03-Q1": [
+  {
+   "type": "stdout",
+   "code": "print(7 / 2, 7 // 2, 7 % 2)",
+   "target": "answer"
+  }
+ ],
+ "C03-Q2": [
+  {
+   "type": "stdout",
+   "code": "print(-9 // 4, -9 % 4)",
+   "target": "answer"
+  }
+ ],
+ "C03-Q3": [
+  {
+   "type": "stdout",
+   "code": "print(-3 ** 2, (-3) ** 2)",
+   "target": "answer"
+  }
+ ],
+ "C03-Q4": [
+  {
+   "type": "stdout",
+   "code": "n = 4827\nprint(n // 10 % 10)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C03-Q5": [
+  {
+   "type": "stdout",
+   "code": "print(1 + 2 * 3 ** 2 // 4)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C03-Q6": [
+  {
+   "type": "stdout",
+   "code": "print(8 / 4, 8 // 4.0, 2 ** 3)",
+   "target": "answer"
+  }
+ ],
+ "C04-Q1": [
+  {
+   "type": "stdout",
+   "code": "s = \"ab\"\nprint(s + \"c\" * 3)",
+   "target": "answer"
+  }
+ ],
+ "C04-Q2": [
+  {
+   "type": "stdout",
+   "code": "s = \"hello\"\nprint(len(s), s[1], s[-2])",
+   "target": "answer"
+  }
+ ],
+ "C04-Q3": [
+  {
+   "type": "stdout",
+   "code": "s = \"abc\"\nprint(s[3])",
+   "target": "answer"
+  }
+ ],
+ "C04-Q4": [
+  {
+   "type": "stdout",
+   "code": "print(\"3\" + \"4\", \"3\" * 4)",
+   "target": "answer"
+  }
+ ],
+ "C04-Q5": [
+  {
+   "type": "stdout",
+   "code": "print(len(\"a b c\"))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C04-Q6": [
+  {
+   "type": "findbug",
+   "code": "word = \"python\"\nlast = word[len(word)]\nprint(last)",
+   "line": 2,
+   "fix": "last = word[len(word) - 1]",
+   "tests": "assert last == \"n\"",
+   "target": "step"
+  }
+ ],
+ "C05-Q1": [
+  {
+   "type": "stdout",
+   "code": "x = input()\nprint(x * 2)",
+   "target": "answer",
+   "stdin": "4\n"
+  }
+ ],
+ "C05-Q2": [
+  {
+   "type": "stdout",
+   "code": "x = int(input())\nprint(x * 2)",
+   "target": "answer",
+   "stdin": "4\n"
+  }
+ ],
+ "C05-Q3": [
+  {
+   "type": "stdout",
+   "code": "print(float(\"2.5\") + 1, int(2.9))",
+   "target": "answer"
+  }
+ ],
+ "C05-Q4": [
+  {
+   "type": "stdout",
+   "code": "print(int(\"2.5\"))",
+   "target": "answer"
+  }
+ ],
+ "C05-Q5": [
+  {
+   "type": "fill",
+   "lines": [
+    "text = \"12\"",
+    "n = ___",
+    "print(n + 1)"
+   ],
+   "blank": 1,
+   "right": "n = int(text)",
+   "wrong": [
+    "n = text",
+    "n = str(text)",
+    "n = float(text)"
+   ],
+   "tests": "assert n + 1 == 13 and type(n) is int",
+   "target": "step"
+  }
+ ],
+ "C05-Q6": [
+  {
+   "type": "stdout",
+   "code": "a = input()\nb = input()\nprint(a + b, int(a) + int(b))",
+   "target": "answer",
+   "stdin": "3\n4\n"
+  }
+ ],
+ "C06-Q1": [
+  {
+   "type": "stdout",
+   "code": "print(\"a\", \"b\", \"c\", sep=\"\")",
+   "target": "answer"
+  }
+ ],
+ "C06-Q2": [
+  {
+   "type": "stdout",
+   "code": "print(1, 2, 3, sep=\", \")",
+   "target": "answer"
+  }
+ ],
+ "C06-Q3": [
+  {
+   "type": "stdout",
+   "code": "print(\"x\", end=\"-\")\nprint(\"y\")",
+   "target": "answer"
+  }
+ ],
+ "C06-Q4": [
+  {
+   "type": "stdout",
+   "code": "n = 3\nprint(f\"{n} + {n} = {n + n}\")",
+   "target": "answer"
+  }
+ ],
+ "C06-Q5": [
+  {
+   "type": "stdout",
+   "code": "x = input()\nprint(f\"{x}{x}\", f\"{int(x) * 2}\")",
+   "target": "answer",
+   "stdin": "5\n"
+  }
+ ],
+ "C06-Q6": [
+  {
+   "type": "stdout",
+   "code": "print(\"a\", \"b\", sep=\"*\", end=\"!\")\nprint(\"c\", end=\"?\")\nprint()",
+   "target": "answer"
+  }
+ ],
+ "C07-Q1": [
+  {
+   "type": "stdout",
+   "code": "x = 7\ny = x // 2\nx = x - y\ny = y * x\nprint(x, y)",
+   "target": "answer"
+  }
+ ],
+ "C07-Q2": [
+  {
+   "type": "stdout",
+   "code": "a = 5\nb = a * 2\na = b - a\nb = b + a\nprint(b)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C07-Q3": [
+  {
+   "type": "stdout",
+   "code": "s = int(input())\nm = s // 60\ns = s % 60\nprint(f\"{m}:{s}\")",
+   "target": "answer",
+   "stdin": "125\n"
+  }
+ ],
+ "C07-Q4": [
+  {
+   "type": "findbug",
+   "code": "a = int(\"6\")\nb = int(\"9\")\navg = a + b / 2\nprint(avg)",
+   "line": 3,
+   "fix": "avg = (a + b) / 2",
+   "tests": "assert avg == 7.5",
+   "target": "step"
+  }
+ ],
+ "C07-Q5": [
+  {
+   "type": "order",
+   "lines": [
+    "n = 4827",
+    "last = n % 10",
+    "n = n // 10",
+    "second = n % 10",
+    "print(last, second)"
+   ],
+   "tests": "assert last == 7 and second == 2",
+   "target": "step"
+  }
+ ],
+ "C07-Q6": [
+  {
+   "type": "stdout",
+   "code": "a = \"3\"\nb = int(a) * 2\na = a * b\nprint(a, len(a), b)",
+   "target": "answer"
+  }
+ ]
+}

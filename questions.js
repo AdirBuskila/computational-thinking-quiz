@@ -103,7 +103,7 @@ window.OPEN_BANK = {
    "code",
    "mcq"
   ],
-  "built": "2026-11-30T14:16:02Z",
+  "built": "2026-11-30T14:52:58Z",
   "exams": [
    {
     "examCode": "SAMP-01",

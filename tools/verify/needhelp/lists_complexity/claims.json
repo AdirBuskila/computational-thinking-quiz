@@ -1,0 +1,333 @@
+{
+ "C01-Q1": [
+  {
+   "type": "stdout",
+   "code": "a = [4, 8, 15, 16, 23, 42]\nprint(a[2], a[-2], len(a))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C01-Q2": [
+  {
+   "type": "stdout",
+   "code": "a = [5, 10, 15, 20, 25]\nb = a[1:4]\nprint(len(b))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C01-Q3": [
+  {
+   "type": "stdout",
+   "code": "a = [1, 2, 3]\nprint(a[3])",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C01-Q4": [
+  {
+   "type": "stdout",
+   "code": "a = [3, 1, 4]\na.append(1)\nx = a.pop()\na.insert(0, x + 5)\nprint(a)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C01-Q5": [
+  {
+   "type": "stdout",
+   "code": "a = [1, 2]\na.append([3])\nb = [1, 2] + [3]\nprint(len(a), len(b), a[2])",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C01-Q6": [
+  {
+   "type": "stdout",
+   "code": "a = [10, 20, 30, 40, 50]\nb = a[-2:]\nb.append(60)\nprint(a[-1], b)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C02-Q1": [
+  {
+   "type": "stdout",
+   "code": "a = [2, 5, 8]\nfor x in a:\n    x += 1\nprint(a)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C02-Q2": [
+  {
+   "type": "stdout",
+   "code": "u = [2, 0, -1]\nv = [3, 5, 4]\ns = 0\nfor i in range(len(u)):\n    s += u[i] * v[i]\nprint(s)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C02-Q3": [
+  {
+   "type": "fill",
+   "lines": [
+    "def vec_add(u, v):",
+    "    w = []",
+    "    for i in range(len(u)):",
+    "        ___",
+    "    return w"
+   ],
+   "blank": 3,
+   "right": "        w.append(u[i] + v[i])",
+   "wrong": [
+    "        w = u + v",
+    "        w.append(u + v)",
+    "        w[i] = u[i] + v[i]"
+   ],
+   "tests": "assert vec_add([1, 2], [3, 4]) == [4, 6]\nassert vec_add([0, -1, 5], [2, 2, 2]) == [2, 1, 7]",
+   "target": "step"
+  }
+ ],
+ "C02-Q4": [
+  {
+   "type": "stdout",
+   "code": "nums = [1, 3, 3, 5]\nfor x in nums:\n    if x == 3:\n        nums.remove(x)\nprint(nums)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C02-Q5": [
+  {
+   "type": "stdout",
+   "code": "a = [4, 9, 2, 9]\nprint(sum(a), max(a), a.index(9), 7 in a)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C03-Q1": [
+  {
+   "type": "stdout",
+   "code": "a = [1, 2]\nb = [1, 2]\nc = b\nprint(a == b, a is b, c is b)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C03-Q2": [
+  {
+   "type": "stdout",
+   "code": "a = [5, 6]\nb = a\nb[0] = 50\na.append(7)\nprint(b)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C03-Q3": [
+  {
+   "type": "stdout",
+   "code": "a = [1, 2]\nb = a\nb = b + [3]\nprint(a, b)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C03-Q4": [
+  {
+   "type": "stdout",
+   "code": "def f(lst):\n    lst[0] = 100\n    lst = [1, 2, 3]\n    lst.append(4)\n\na = [9, 9]\nf(a)\nprint(a)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C03-Q5": [
+  {
+   "type": "stdout",
+   "code": "rows = [[0, 0], [1, 1]]\ncp = rows.copy()\ncp[1][0] = 5\ncp[0] = [9, 9]\nprint(rows)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C03-Q6": [
+  {
+   "type": "fill",
+   "lines": [
+    "def doubled(lst):",
+    "    ___",
+    "    for i in range(len(new)):",
+    "        new[i] = new[i] * 2",
+    "    return new"
+   ],
+   "blank": 1,
+   "right": "    new = lst[:]",
+   "wrong": [
+    "    new = lst",
+    "    new = []",
+    "    new = lst[0]"
+   ],
+   "tests": "a = [1, 2, 3]\nassert doubled(a) == [2, 4, 6]\nassert a == [1, 2, 3]",
+   "target": "step"
+  }
+ ],
+ "C04-Q1": [
+  {
+   "type": "stdout",
+   "code": "c = 0\nfor i in range(4):\n    for j in range(3):\n        c += 1\nprint(c)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C04-Q2": [
+  {
+   "type": "stdout",
+   "code": "c = 0\nfor i in range(6):\n    for j in range(i):\n        c += 1\nprint(c)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C04-Q3": [
+  {
+   "type": "growth",
+   "count": "def steps(n):\n    c = 0\n    for x in range(n):\n        c += 1\n    for i in range(n):\n        for j in range(10):\n            c += 1\n    return c",
+   "cls": "n",
+   "target": "answer"
+  }
+ ],
+ "C04-Q4": [
+  {
+   "type": "growth",
+   "count": "def steps(n):\n    c = 0\n    i = 1\n    while i < n:\n        i = i * 2\n        c += 1\n    return c",
+   "cls": "log n",
+   "target": "answer"
+  }
+ ],
+ "C04-Q5": [
+  {
+   "type": "growth",
+   "count": "def steps(n):\n    c = 0\n    for x in range(n):\n        for y in range(n):\n            c += 1\n    return c",
+   "cls": "n^2",
+   "target": "answer"
+  }
+ ],
+ "C05-Q1": [
+  {
+   "type": "stdout",
+   "code": "def comparisons(lst, target):\n    count = 0\n    for x in lst:\n        count += 1\n        if x == target:\n            break\n    return count\n\nprint(comparisons([7, 3, 9, 4, 1], 4) + comparisons([7, 3, 9], 5))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C05-Q2": [
+  {
+   "type": "stdout",
+   "code": "def bsearch(lst, target):\n    lo, hi = 0, len(lst) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        print(mid)\n        if lst[mid] == target:\n            return mid\n        if lst[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(bsearch([1, 3, 5, 7, 9, 11, 13, 15, 17], 4))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C05-Q3": [
+  {
+   "type": "stdout",
+   "code": "def rounds(lst, target):\n    lo, hi = 0, len(lst) - 1\n    r = 0\n    while lo <= hi:\n        r += 1\n        mid = (lo + hi) // 2\n        if lst[mid] == target:\n            return r\n        if lst[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return r\n\nlst = list(range(0, 120, 2))\nprint(max(rounds(lst, t) for t in range(-1, 121)))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C05-Q4": [
+  {
+   "type": "stdout",
+   "code": "def bsearch(lst, target):\n    lo, hi = 0, len(lst) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if lst[mid] == target:\n            return mid\n        if lst[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(bsearch([9, 2, 7, 4, 1], 9))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C05-Q5": [
+  {
+   "type": "findbug",
+   "code": "def bsearch(lst, target):\n    lo, hi = 0, len(lst) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if lst[mid] == target:\n            return mid\n        if lst[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+   "line": 3,
+   "fix": "    while lo <= hi:",
+   "tests": "assert bsearch([5], 5) == 0\nassert bsearch([1, 3, 5, 7], 7) == 3\nassert bsearch([1, 3, 5, 7], 4) == -1",
+   "target": "step"
+  }
+ ],
+ "C06-Q1": [
+  {
+   "type": "stdout",
+   "code": "lst = [6, 3, 8, 2, 7]\nfor j in range(len(lst) - 1):\n    if lst[j] > lst[j + 1]:\n        lst[j], lst[j + 1] = lst[j + 1], lst[j]\nprint(lst)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C06-Q2": [
+  {
+   "type": "stdout",
+   "code": "lst = [7, 5, 9, 1, 4]\nfor i in range(2):\n    m = i\n    for j in range(i + 1, len(lst)):\n        if lst[j] < lst[m]:\n            m = j\n    lst[i], lst[m] = lst[m], lst[i]\nprint(lst)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C06-Q3": [
+  {
+   "type": "stdout",
+   "code": "lst = [4, 3, 1, 2]\nswaps = 0\nfor i in range(len(lst) - 1):\n    for j in range(len(lst) - 1 - i):\n        if lst[j] > lst[j + 1]:\n            lst[j], lst[j + 1] = lst[j + 1], lst[j]\n            swaps += 1\nprint(swaps)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C06-Q4": [
+  {
+   "type": "stdout",
+   "code": "a = [3, 1, 2]\nb = sorted(a)\na.append(0)\nc = a.sort()\nprint(a, b, c)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C06-Q5": [
+  {
+   "type": "growth",
+   "count": "def steps(n):\n    c = 0\n    for i in range(n - 1):\n        for j in range(n - 1 - i):\n            c += 1\n    return c",
+   "cls": "n^2",
+   "target": "answer"
+  }
+ ],
+ "C07-Q1": [
+  {
+   "type": "stdout",
+   "code": "n = 1\nwhile n * n <= 20 * n + 100:\n    n += 1\nprint(n)",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C07-Q2": [
+  {
+   "type": "growth",
+   "count": "def steps(n):\n    c = 0\n    for x in range(n):\n        c += 2\n    return c",
+   "cls": "n",
+   "target": "answer"
+  }
+ ],
+ "C07-Q3": [
+  {
+   "type": "concept",
+   "why": "Compares time and extra-memory classes of two shown functions; both are single loops (n and n/2 iterations, O(n) time), rev_new allocates an n-element list (O(n) memory), rev_in_place uses two ints (O(1)).",
+   "target": "answer"
+  }
+ ],
+ "C07-Q4": [
+  {
+   "type": "stdout",
+   "code": "def pair_checks(n):\n    c = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            c += 1\n    return c\n\nprint(pair_checks(50))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C07-Q5": [
+  {
+   "type": "stdout",
+   "code": "nums = [5, 3, 8, 3]\ns = sorted(nums)\ndup = False\nfor i in range(len(s) - 1):\n    if s[i] == s[i + 1]:\n        dup = True\nprint(dup, nums)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C07-Q6": [
+  {
+   "type": "growth",
+   "count": "import math\ndef steps(n):\n    return n * math.log2(n) + (n - 1)",
+   "cls": "n log n",
+   "target": "answer"
+  }
+ ]
+}

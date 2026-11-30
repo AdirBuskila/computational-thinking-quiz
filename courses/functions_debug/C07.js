@@ -1,0 +1,31 @@
+/* functions_debug, level 7 - finding bugs in AI-written code, choosing a test */
+COURSE_LEVEL("functions_debug", {
+  id: "C07", order: 7, icon: "🤖", title: "באגים בקוד של AI", goal: "אחרי השלב הזה אפשר למצוא באג בקוד שכלי AI כתב, לבחור בדיקה שחושפת אותו, ולשאול את ה-AI שאלת המשך טובה.",
+  source: "ai-verified",
+  lesson: { html: String.raw`    <p>כלי AI כותבים קוד שנראה נכון ונכשל במקרים מסוימים. בודקים אותו כמו קוד של אדם אחר: קוראים את החוזה, ומריצים בראש על דוגמה קטנה ועל מקרי קצה. חמשת הבאגים שחוזרים:</p>
+    <table><thead><tr><th>באג</th><th>איך הוא נראה</th></tr></thead>
+    <tbody><tr><td>off-by-one</td><td><code>range(1, len(s))</code> מדלג על הראשון; <code>range(1, n)</code> מדלג על האחרון</td></tr>
+    <tr><td>ערך התחלתי שגוי</td><td>מינימום שמאותחל ל-0</td></tr>
+    <tr><td><code>return</code> בתוך הלולאה</td><td>מחליט אחרי האיבר הראשון</td></tr>
+    <tr><td>תנאי שגוי בגבול</td><td><code>&gt;</code> כשהחוזה אומר "ומעלה"</td></tr>
+    <tr><td>מקרה קצה</td><td>לולאה שלא רצה על 0 או על מחרוזת ריקה</td></tr></tbody></table>
+    <h3>איזו בדיקה חושפת את הבאג?</h3>
+    <p>בוחרים קלט שעליו הקוד השבור והחוזה <b>לא מסכימים</b>. בדיקות "רגילות" עוברות לרוב גם על קוד שבור; את הבאג חושפים מקרי קצה: 0, מחרוזת ריקה, האיבר הראשון או האחרון, ערך הגבול בדיוק.</p>
+    <pre><code>def count_a(s):
+    count = 0
+    for i in range(1, len(s)):
+        if s[i] == "a":
+            count += 1
+    return count</code></pre>
+    <p>על <code>"banana"</code> הקוד מחזיר 3, וזה נכון. רק מחרוזת שמתחילה ב-<code>a</code>, כמו <code>"apple"</code>, חושפת שאינדקס 0 לא נבדק.</p>
+    <div class="lesson-rule">🔑 מתכון: לכל אפשרות בדיקה מחשבים שני ערכים: מה הקוד מחזיר, ומה החוזה דורש. הבדיקה שחושפת את הבאג היא זו שבה הם שונים.</div>
+    <div class="lesson-trap">⚠️ "זה עובד, בדקתי" של AI אינו הוכחה. שאלת המשך טובה מבקשת ממנו הרצה על מקרה קצה מסוים, או דוגמה נגדית.</div>` },
+  questions: [
+    {"id": "C07-Q1", "step": {"type": "choice", "prompt": "החוזה: `count_a(s)` מחזירה כמה פעמים מופיע `a` ב-`s`. כלי AI כתב:\n```python\ndef count_a(s):\n    count = 0\n    for i in range(1, len(s)):\n        if s[i] == \"a\":\n            count += 1\n    return count\n```\nאיזה קלט **חושף** את הבאג?", "options": [{"id": "a", "value": "`\"xyz\"`"}, {"id": "b", "value": "`\"\"`"}, {"id": "c", "value": "`\"banana\"`"}, {"id": "d", "value": "`\"apple\"`"}], "correctId": "d", "explain": "`range(1, len(s))` לא בודק את אינדקס 0. ב-`\"apple\"` ה-`a` היחיד נמצא בהתחלה: הקוד מחזיר 0 והחוזה דורש 1. ב-`\"banana\"` אין `a` בהתחלה ולכן התשובה נכונה (3), ובמחרוזת ריקה וב-`\"xyz\"` שניהם 0."}, "recap": "בדיקה חושפת באג רק אם הקוד והחוזה לא מסכימים עליה."},
+    {"id": "C07-Q2", "step": {"type": "findbug", "prompt": "החוזה: `min_digit(n)` עבור $n > 0$ מחזירה את הספרה הקטנה ביותר של `n`. כלי AI כתב את הקוד, ו-`min_digit(375)` מחזירה 0. באיזו שורה הבאג?", "lines": ["def min_digit(n):", "    best = 0", "    while n > 0:", "        d = n % 10", "        if d < best:", "            best = d", "        n //= 10", "    return best"], "bugIndex": 1, "code": true, "explain": "ערך התחלתי 0 קטן מכל ספרה, ולכן `d < best` אף פעם לא מתקיים והתשובה תמיד 0. מאתחלים לערך הגדול ביותר האפשרי (9), או לספרה הראשונה. על `507` הבאג מוסתר, כי שם התשובה באמת 0."}, "recap": "מינימום מאתחלים לערך גדול, לא ל-0."},
+    {"id": "C07-Q3", "question": "החוזה: `all_even(n)` מחזירה `True` אם **כל** הספרות של `n` זוגיות. כלי AI כתב את הקוד. מה ידפיס הקוד?\n```python\ndef all_even(n):\n    while n > 0:\n        if n % 2 == 0:\n            return True\n        else:\n            return False\n        n //= 10\n\nprint(all_even(182), all_even(2468))\n```", "options": [{"id": "a", "value": "`False True`"}, {"id": "b", "value": "`False False`"}, {"id": "c", "value": "`True False`"}, {"id": "d", "value": "`True True`"}], "correctId": "d", "explanation": "יש `return` בשני הענפים, ולכן הפונקציה מחליטה לפי הספרה **האחרונה** בלבד: 2 ו-8 זוגיות, ושתי הקריאות מחזירות `True`. לפי החוזה (\"כל הספרות זוגיות\") `all_even(182)` צריכה להחזיר `False` בגלל ה-1. השורה `n //= 10` אף פעם לא רצה.", "recap": "return בתוך הלולאה מחליט אחרי האיבר הראשון."},
+    {"id": "C07-Q4", "step": {"type": "choice", "prompt": "החוזה: `is_teen(age)` מחזירה `True` עבור גיל 13 עד 19 **כולל**. כלי AI כתב:\n```python\ndef is_teen(age):\n    return 13 < age < 19\n```\nאיזו מהבדיקות הבאות **חושפת** את הבאג?", "options": [{"id": "a", "value": "`is_teen(19)`"}, {"id": "b", "value": "`is_teen(15)`"}, {"id": "c", "value": "`is_teen(25)`"}, {"id": "d", "value": "`is_teen(8)`"}], "correctId": "a", "explain": "הבאג בגבולות: `<` לא כולל את 13 ואת 19. עבור 19 הקוד מחזיר `False` והחוזה דורש `True`. עבור 15, 25 ו-8 הקוד והחוזה מסכימים (`True`, `False`, `False`), ולכן הבדיקות האלה עוברות על הקוד השבור."}, "recap": "באג גבול נחשף רק בבדיקה על ערך הגבול בדיוק."},
+    {"id": "C07-Q5", "step": {"type": "fillblank", "prompt": "החוזה: `sum_to(n)` עבור $n\\ge 0$ מחזירה $1 + 2 + \\dots + n$. כלי AI כתב `for i in range(1, n):` והתשובה עבור 4 יצאה 6 במקום 10. השלימו את השורה הנכונה.", "lines": ["def sum_to(n):", "    total = 0", "___", "        total += i", "    return total"], "blankIndex": 2, "options": [{"id": "a", "value": "    for i in range(1, n):"}, {"id": "b", "value": "    for i in range(n):"}, {"id": "c", "value": "    for i in range(1, n + 1):"}, {"id": "d", "value": "    for i in range(2, n + 1):"}], "correctId": "c", "code": true, "explain": "`range` עוצר לפני הסוף, ולכן כדי לכלול את `n` כותבים `n + 1`. `range(1, n)` ו-`range(n)` מפספסים את `n`, ו-`range(2, n + 1)` מפספס את 1 (ונכשל כבר על `sum_to(1)`)."}, "recap": "כדי לכלול את n: range(1, n + 1)."},
+    {"id": "C07-Q6", "question": "כלי AI כתב פונקציה `last_index(s, ch)` ואמר: \"בדקתי, היא עובדת.\" איזו שאלת המשך היא **הטובה ביותר**?", "options": [{"id": "a", "value": "תכתוב אותה שוב בצורה אחרת."}, {"id": "b", "value": "תודה, אז אפשר להגיש אותה."}, {"id": "c", "value": "אתה בטוח שהיא עובדת?"}, {"id": "d", "value": "מה הפונקציה מחזירה כש-`ch` מופיע רק באינדקס 0, וכש-`s` ריקה? הראה את ההרצה."}], "correctId": "d", "explanation": "שאלת המשך טובה מבקשת **ראיה** על מקרי קצה מסוימים: התו בהתחלה (שם נכשלות לולאות שעוצרות לפני 0) והמחרוזת הריקה. \"אתה בטוח?\" מזמין עוד \"כן\" בלי בדיקה, כתיבה מחדש לא מוכיחה שום דבר, והגשה בלי בדיקה מעבירה את הבאג הלאה.", "recap": "שאלת המשך טובה מבקשת הרצה על מקרה קצה מסוים."},
+  ],
+});

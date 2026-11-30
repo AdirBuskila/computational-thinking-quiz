@@ -1,0 +1,335 @@
+{
+ "C01-Q1": [
+  {
+   "type": "stdout",
+   "code": "def count(n):\n    if n == 0:\n        return 0\n    return 1 + count(n - 1)\n\nprint(count(5))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C01-Q2": [
+  {
+   "type": "stdout",
+   "code": "def s(n):\n    if n <= 0:\n        return 0\n    return n + s(n - 2)\n\nprint(s(7))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C01-Q3": [
+  {
+   "type": "fill",
+   "lines": [
+    "def mult(a, b):",
+    "    if b == 0:",
+    "        ___",
+    "    return a + mult(a, b - 1)"
+   ],
+   "blank": 2,
+   "right": "        return 0",
+   "wrong": [
+    "        return a",
+    "        return 1",
+    "        return b - 1"
+   ],
+   "tests": "assert mult(3, 4) == 12\nassert mult(5, 0) == 0\nassert mult(7, 1) == 7",
+   "target": "step"
+  }
+ ],
+ "C01-Q4": [
+  {
+   "type": "order",
+   "lines": [
+    "def digits(n):",
+    "    if n < 10:",
+    "        return 1",
+    "    return 1 + digits(n // 10)"
+   ],
+   "tests": "assert digits(7) == 1\nassert digits(0) == 1\nassert digits(12345) == 5",
+   "target": "step"
+  }
+ ],
+ "C01-Q5": [
+  {
+   "type": "stdout",
+   "code": "def f(n):\n    if n == 0:\n        return \"done\"\n    return f(n - 1)\n\nprint(f(3))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C02-Q1": [
+  {
+   "type": "stdout",
+   "code": "def fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(5))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C02-Q2": [
+  {
+   "type": "stdout",
+   "code": "def dp(n):\n    if n < 10:\n        return n\n    return (n % 10) * dp(n // 10)\n\nprint(dp(2341))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C02-Q3": [
+  {
+   "type": "stdout",
+   "code": "def power(b, e):\n    if e == 0:\n        return 1\n    return b * power(b, e - 1)\n\nprint(power(3, 4))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C02-Q4": [
+  {
+   "type": "stdout",
+   "code": "def g(n):\n    if n == 1:\n        return 1\n    return g(n - 1) * 2 + 1\n\nprint(g(4))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C02-Q5": [
+  {
+   "type": "stdout",
+   "code": "def count7(n):\n    if n == 0:\n        return 0\n    if n % 10 == 7:\n        return 1 + count7(n // 10)\n    return count7(n // 10)\n\nprint(count7(77170))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C03-Q1": [
+  {
+   "type": "stdout",
+   "code": "def a(n):\n    if n == 0:\n        return\n    print(n * 10)\n    a(n - 1)\n\na(3)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C03-Q2": [
+  {
+   "type": "stdout",
+   "code": "def b(n):\n    if n == 0:\n        return\n    b(n - 1)\n    print(n * n)\n\nb(3)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C03-Q3": [
+  {
+   "type": "stdout",
+   "code": "def t(n):\n    if n == 0:\n        print(\"*\")\n        return\n    print(n)\n    t(n - 1)\n    print(-n)\n\nt(2)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C03-Q4": [
+  {
+   "type": "stdout",
+   "code": "import io, contextlib\nbuf = io.StringIO()\nwith contextlib.redirect_stdout(buf):\n    def p(n):\n        if n <= 0:\n            return\n        print(n)\n        p(n - 2)\n        print(n)\n\n    p(5)\nprint(len(buf.getvalue().strip().split(chr(10))))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C03-Q5": [
+  {
+   "type": "stdout",
+   "code": "def r(n):\n    if n == 0:\n        return 0\n    print(n)\n    x = r(n - 1) + n\n    print(x)\n    return x\n\nr(3)",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C04-Q1": [
+  {
+   "type": "stdout",
+   "code": "calls = [0]\n\ndef f(n):\n    calls[0] += 1\n    if n == 0:\n        return 1\n    return n * f(n - 1)\n\nf(6)\nprint(calls[0])",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C04-Q2": [
+  {
+   "type": "stdout",
+   "code": "calls = [0]\n\ndef fib(n):\n    calls[0] += 1\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nfib(6)\nprint(calls[0])",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C04-Q3": [
+  {
+   "type": "stdout",
+   "code": "twos = [0]\n\ndef fib(n):\n    if n == 2:\n        twos[0] += 1\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nfib(6)\nprint(twos[0])",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C04-Q4": [
+  {
+   "type": "stdout",
+   "code": "calls = [0]\n\ndef h(n):\n    calls[0] += 1\n    if n <= 1:\n        return 0\n    return 1 + h(n // 2)\n\nh(100)\nprint(calls[0])",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C04-Q5": [
+  {
+   "type": "growth",
+   "count": "def steps(n):\n    c = 1\n    while n > 0:\n        n = n // 2\n        c += 1\n    return c",
+   "cls": "log n",
+   "target": "answer"
+  }
+ ],
+ "C05-Q1": [
+  {
+   "type": "stdout",
+   "code": "def mirror(s):\n    if s == \"\":\n        return \"\"\n    return s[0] + mirror(s[1:]) + s[0]\n\nprint(mirror(\"ab\"))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C05-Q2": [
+  {
+   "type": "stdout",
+   "code": "def total(lst):\n    if lst == []:\n        return 0\n    return lst[0] + total(lst[1:])\n\nprint(total([4, -1, 6, 2]))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C05-Q3": [
+  {
+   "type": "stdout",
+   "code": "def evens(lst):\n    if len(lst) == 0:\n        return []\n    if lst[0] % 2 == 0:\n        return [lst[0]] + evens(lst[1:])\n    return evens(lst[1:])\n\nprint(evens([3, 8, 5, 2, 6]))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C05-Q4": [
+  {
+   "type": "fill",
+   "lines": [
+    "def is_pal(s):",
+    "    if len(s) <= 1:",
+    "        return True",
+    "    if s[0] != s[-1]:",
+    "        return False",
+    "    ___"
+   ],
+   "blank": 5,
+   "right": "    return is_pal(s[1:-1])",
+   "wrong": [
+    "    return is_pal(s[1:])",
+    "    return True",
+    "    is_pal(s[1:-1])"
+   ],
+   "tests": "assert is_pal(\"abba\")\nassert is_pal(\"racecar\")\nassert not is_pal(\"abca\")\nassert not is_pal(\"xyzx\")",
+   "target": "step"
+  }
+ ],
+ "C05-Q5": [
+  {
+   "type": "stdout",
+   "code": "def find(lst, x):\n    if lst == []:\n        return -1\n    if lst[0] == x:\n        return 0\n    r = find(lst[1:], x)\n    if r == -1:\n        return -1\n    return r + 1\n\nprint(find([5, 9, 7, 9], 9) + find([1, 2], 3))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C06-Q1": [
+  {
+   "type": "stdout",
+   "code": "def f(n):\n    if n == 0:\n        return \"done\"\n    f(n - 1)\n\nprint(f(3))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C06-Q2": [
+  {
+   "type": "stdout",
+   "code": "def g(n):\n    if n == 0:\n        return 0\n    return n + g(n - 2)\n\nprint(g(5))",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "C06-Q3": [
+  {
+   "type": "findbug",
+   "code": "def count_digits(n):\n    if n == 0:\n        return 1\n    return 1 + count_digits(n // 10)",
+   "line": 2,
+   "fix": "    if n < 10:",
+   "tests": "assert count_digits(5) == 1\nassert count_digits(123) == 3\nassert count_digits(0) == 1",
+   "target": "step"
+  }
+ ],
+ "C06-Q4": [
+  {
+   "type": "findbug",
+   "code": "def rec_min(lst):\n    if len(lst) == 1:\n        return lst[0]\n    rest = rec_min(lst[1:])\n    if lst[0] > rest:\n        return lst[0]\n    return rest",
+   "line": 5,
+   "fix": "    if lst[0] < rest:",
+   "tests": "assert rec_min([4, 2, 9]) == 2\nassert rec_min([3]) == 3\nassert rec_min([1, 5]) == 1",
+   "target": "step"
+  }
+ ],
+ "C06-Q5": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "shown": false,
+   "code": "def last_index(s, c):\n    if s[-1] == c:\n        return len(s) - 1\n    return last_index(s[:-1], c)\n\nassert last_index(\"banana\", \"n\") == 4\ncalls = ['last_index(\"banana\", \"x\")', 'last_index(\"a\", \"a\")', 'last_index(\"abc\", \"a\")', 'last_index(\"nn\", \"n\")']\nfor call in calls:\n    try:\n        eval(call)\n    except IndexError:\n        print(\"`\" + call + \"`\")",
+   "target": "answer"
+  }
+ ],
+ "C07-Q1": [
+  {
+   "type": "stdout",
+   "code": "def r(n):\n    if n == 0:\n        return 1\n    return 3 * r(n - 1)\n\ndef it(n):\n    x = 1\n    for i in range(n):\n        x = x * 3\n    return x\n\nprint(r(4) + it(2))",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C07-Q2": [
+  {
+   "type": "fill",
+   "lines": [
+    "def ds_iter(n):",
+    "    s = 0",
+    "    while n > 0:",
+    "        ___",
+    "        n = n // 10",
+    "    return s"
+   ],
+   "blank": 3,
+   "right": "        s = s + n % 10",
+   "wrong": [
+    "        s = s + n // 10",
+    "        s = n % 10",
+    "        s = s + n"
+   ],
+   "tests": "assert ds_iter(482) == 14\nassert ds_iter(7) == 7\nassert ds_iter(0) == 0",
+   "target": "step"
+  }
+ ],
+ "C07-Q3": [
+  {
+   "type": "stdout",
+   "code": "calls = [0]\n\ndef bs(lst, t, lo, hi):\n    calls[0] += 1\n    if lo > hi:\n        return -1\n    mid = (lo + hi) // 2\n    if lst[mid] == t:\n        return mid\n    if lst[mid] < t:\n        return bs(lst, t, mid + 1, hi)\n    return bs(lst, t, lo, mid - 1)\n\nnums = [2, 4, 6, 8, 10, 12, 14]\nbs(nums, 5, 0, len(nums) - 1)\nprint(calls[0])",
+   "fmt": "number",
+   "target": "step"
+  }
+ ],
+ "C07-Q4": [
+  {
+   "type": "findbug",
+   "code": "def bs(lst, t, lo, hi):\n    if lo >= hi:\n        return -1\n    mid = (lo + hi) // 2\n    if lst[mid] == t:\n        return mid\n    if lst[mid] < t:\n        return bs(lst, t, mid + 1, hi)\n    return bs(lst, t, lo, mid - 1)",
+   "line": 2,
+   "fix": "    if lo > hi:",
+   "tests": "assert bs([5], 5, 0, 0) == 0\nassert bs([1, 3, 5, 7], 7, 0, 3) == 3\nassert bs([1, 3, 5, 7], 4, 0, 3) == -1",
+   "target": "step"
+  }
+ ],
+ "C07-Q5": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "shown": false,
+   "code": "def is_sorted(lst):\n    if len(lst) <= 1:\n        return True\n    if lst[0] > lst[1]:\n        return False\n    return is_sorted(lst[2:])\n\nfor t in [[1, 3, 2, 4], [], [2, 1], [1, 2, 3, 4]]:\n    if is_sorted(t) != (t == sorted(t)):\n        print(\"`\" + str(t) + \"`\")",
+   "target": "answer"
+  }
+ ]
+}
