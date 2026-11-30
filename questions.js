@@ -4,7 +4,7 @@ window.OPEN_BANK = {
    "slug": "computational-thinking",
    "title": "חשיבה חישובית ותכנותית",
    "description": "תרגול לבוחן ולמבחן - חשיבה חישובית ותכנותית (פייתון)",
-   "accent": "#bef264",
+   "accent": "#14b8a6",
    "accent2": "#3776ab",
    "storePrefix": "computational-thinking",
    "needHelp": [
@@ -103,7 +103,7 @@ window.OPEN_BANK = {
    "code",
    "mcq"
   ],
-  "built": "2026-11-30T20:28:44Z",
+  "built": "2026-11-30T21:18:34Z",
   "exams": [
    {
     "examCode": "SAMP-01",

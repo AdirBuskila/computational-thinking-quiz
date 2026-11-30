@@ -15,6 +15,7 @@ COURSE_LEVEL("python_primm", {
 print(type(4 / 2), 4 / 2)    # &lt;class 'float'&gt; 2.0
 print(type(3 &gt; 2))          # &lt;class 'bool'&gt;</code></pre>
     <div class="lesson-rule">🔑 <code>/</code> נותן תמיד <code>float</code>, גם כשהחלוקה שלמה. פעולה בין <code>int</code> ל-<code>float</code> נותנת <code>float</code>. השוואה נותנת <code>bool</code>.</div>
+    <div class="lesson-rule">🔑 <code>//</code> הוא חילוק שלם (מעגל כלפי מטה): <code>7 // 2</code> הוא <code>3</code>. גם הוא נותן <code>float</code> אם אחד הצדדים <code>float</code>: <code>7 // 2.0</code> הוא <code>3.0</code>. נרחיב עליו ברמה הבאה.</div>
     <div class="lesson-trap">⚠️ <code>"7"</code> עם מרכאות היא מחרוזת, לא מספר. הטיפוס נקבע לפי הערך, לא לפי מה שהוא "נראה".</div>` },
   questions: [
     {"id": "C02-Q1", "question": "מה ידפיס הקוד?\n```python\nprint(type(3.0))\n```", "options": [{"id": "a", "value": "`3.0`"}, {"id": "b", "value": "`float`"}, {"id": "c", "value": "`<class 'float'>`"}, {"id": "d", "value": "`<class 'int'>`"}], "correctId": "c", "explanation": "`3.0` נכתב עם נקודה עשרונית, ולכן הוא `float` גם אם ערכו שלם. `print` מציגה טיפוס בצורה `<class 'float'>`, לא רק את השם.", "recap": "נקודה עשרונית = float."},
