@@ -1,0 +1,1149 @@
+{
+ "examCode": "SAMP-05",
+ "examLabel": "סט מקורי בסגנון מבחן · שבוע 5: תנאים ולולאת while",
+ "year": 2026,
+ "sourceFile": "original (AI-authored, no past exams exist for this course)",
+ "questions": [
+  {
+   "num": 1,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "מה ידפיס הקוד הבא?\n```python\nx = 5\nprint(x > 3 and x < 10, x > 7 or x == 5, not x == 5)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`False True False`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`True True True`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`True True False`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`True False False`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "`x > 3 and x < 10`: שני החלקים אמת, לכן `True`. `x > 7 or x == 5`: החלק הראשון שקר אבל השני אמת, ו-`or` צריך רק אחד, לכן `True`. `not x == 5`: ההשוואה `x == 5` מחושבת קודם (היא חזקה מ-`not`) ונותנת `True`, ו-`not` הופך אותה ל-`False`. מי שבחר `True False False` חשב ש-`or` דורש ששני החלקים יהיו אמת, ומי שבחר `True True True` חשב ש-`not` פועל רק על `x`."
+  },
+  {
+   "num": 2,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "מה ידפיס הקוד הבא?\n```python\nprint(0 or \"abc\", 3 and 0, \"\" or 0)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`True False False`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`abc 0 0`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`abc 3 0`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`True 0 False`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "`or` ו-`and` לא מחזירים בהכרח `True`/`False`: הם מחזירים **את אחד האופרנדים**. `0 or \"abc\"`: `0` הוא שקר, לכן מוחזר האופרנד השני, `abc`. `3 and 0`: `3` אמת, לכן `and` מחזיר את השני, `0`. `\"\" or 0`: המחרוזת הריקה שקר, לכן מוחזר `0`. מי שבחר `True False False` הניח שהתוצאה תמיד בוליאנית, ומי שבחר `abc 3 0` חשב ש-`and` מחזיר את האופרנד הראשון כשהוא אמת."
+  },
+  {
+   "num": 3,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "מה ידפיס הקוד הבא?\n```python\nd = 0\nif d != 0 and 10 // d > 1:\n    print(\"big\")\nelse:\n    print(\"safe\")\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`safe`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`big`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "שגיאה: `ZeroDivisionError`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "(אין פלט)"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "`and` מחשב משמאל לימין ועוצר ברגע שהתשובה ידועה (short-circuit). `d != 0` הוא `False`, ולכן כל הביטוי `False` והחלק `10 // d` **לא מחושב כלל**: אין חילוק באפס. מתבצע ה-`else` ומודפס `safe`. מי שבחר שגיאה `ZeroDivisionError` חישב את שני הצדדים; היא הייתה מתקבלת אילו סדר התנאים היה הפוך: `10 // d > 1 and d != 0`."
+  },
+  {
+   "num": 4,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "מה ידפיס הקוד הבא?\n```python\nx = 7\nprint(1 < x < 5, 5 < x <= 7, 3 > x < 10)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`True True False`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`True True True`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`False True False`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`False True True`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "בפייתון שרשרת השוואות `a < b < c` פירושה `a < b and b < c`. לכן `1 < x < 5` הוא `1 < 7 and 7 < 5` שהוא `False`; `5 < x <= 7` הוא `True`; `3 > x < 10` הוא `3 > 7 and 7 < 10`, כלומר `False`. מי שבחר `True True True` קרא את הביטוי משמאל לימין כמו בשפת C: `(1 < x) < 5` הופך ל-`True < 5`, ו-`True` שווה 1, ולכן הכול נראה אמת."
+  },
+  {
+   "num": 5,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "מה ידפיס הקוד הבא?\n```python\na = 0\nb = \"\"\nc = \"0\"\nd = -1\nif a:\n    print(\"a\")\nif b:\n    print(\"b\")\nif c:\n    print(\"c\")\nif d:\n    print(\"d\")\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`a`\n`c`\n`d`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`c`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`d`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`c`\n`d`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "בתנאי, ערכים \"ריקים\" נחשבים שקר: המספר `0` והמחרוזת הריקה `\"\"`. כל מספר אחר (גם שלילי, `-1`) וכל מחרוזת לא ריקה הם אמת. `\"0\"` היא מחרוזת באורך 1, ולכן אמת, אף שהתו שבה הוא אפס. מכאן מודפסים `c` ו-`d`. מי שבחר רק `d` בלבל בין המחרוזת `\"0\"` למספר `0`, ומי שבחר רק `c` חשב שמספר שלילי הוא שקר."
+  },
+  {
+   "num": 6,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "מה ידפיס הקוד הבא?\n```python\nscore = 95\nif score >= 60:\n    print(\"pass\")\nelif score >= 90:\n    print(\"excellent\")\nelse:\n    print(\"fail\")\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`pass`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`excellent`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`pass`\n`excellent`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`fail`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "בשרשרת `if`/`elif`/`else` רץ **רק הענף הראשון** שהתנאי שלו אמת, וכל השאר מדולגים. `95 >= 60` אמת, לכן מודפס `pass` והבדיקה `score >= 90` לא מתבצעת בכלל. הענף `excellent` לעולם לא ירוץ בקוד הזה: כל ציון שגדול או שווה 90 גדול גם מ-60. התיקון הוא לבדוק את התנאי הצר קודם (`>= 90` ואחריו `>= 60`). מי שבחר שתי שורות חשב ש-`elif` נבדק גם אחרי שענף קודם רץ."
+  },
+  {
+   "num": 7,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "לקוד הבא אין ענף `else`:\n```python\nif x > 0:\n    print(\"pos\")\nelif x < 0:\n    print(\"neg\")\n```\nעבור איזה ערך של `x` הקוד **לא ידפיס דבר**?",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`0.5`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`0`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`1`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`-1`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "שני התנאים מכסים את החיוביים ואת השליליים, אבל לא את המקרה $x=0$: `0 > 0` שקר וגם `0 < 0` שקר, ובלי `else` לא רץ אף ענף. `0.5` חיובי ולכן מודפס `pos`, ו-`-1` שלילי ולכן `neg`. זה בדיוק מה שנקרא \"כיסוי כל המקרים\": כשכותבים שרשרת תנאים, בודקים גם את ערכי הגבול."
+  },
+  {
+   "num": 8,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "מה ידפיס הקוד הבא?\n```python\nx = 4\ny = 9\nif x > 3:\n    if y < 5:\n        print(\"A\")\n    else:\n        print(\"B\")\nelif y > 5:\n    print(\"C\")\nelse:\n    print(\"D\")\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`B`\n`C`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`A`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`B`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`C`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "`x > 3` אמת, לכן נכנסים ל-`if` החיצוני. בפנים `y < 5` שקר, לכן רץ ה-`else` הפנימי ומודפס `B`. ה-`elif y > 5` שייך ל-`if` **החיצוני** (לפי ההזחה), ומכיוון שהענף החיצוני הראשון כבר רץ, הוא מדולג. מי שבחר `C` או `B` ואחריו `C` חיבר את ה-`elif` ל-`if` הפנימי או חשב שהוא נבדק בנפרד."
+  },
+  {
+   "num": 9,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "מה ידפיס הקוד הבא?\n```python\nn = 1\ncount = 0\nwhile n < 100:\n    n = n * 3\n    count += 1\nprint(n, count)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`81 5`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`81 4`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`243 4`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`243 5`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "עוקבים אחרי המשתנים: `n` עובר `1 → 3 → 9 → 27 → 81 → 243`, ו-`count` גדל ב-1 בכל סיבוב, כלומר 5 סיבובים. כש-`n` הוא 81 התנאי `81 < 100` עדיין אמת, ולכן מתבצע סיבוב נוסף שמביא את `n` ל-243, ורק אז התנאי נכשל. מי שבחר `81 4` עצר לפני הסיבוב האחרון: התנאי נבדק **לפני** כל סיבוב, לא אחרי העדכון."
+  },
+  {
+   "num": 10,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "מה ידפיס הקוד הבא?\n```python\ni = 10\ntotal = 0\nwhile i > 0:\n    total += i\n    i -= 3\nprint(total, i)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`22 1`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`22 -2`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`21 1`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`18 -2`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "הסיבובים: `i` הוא 10, 7, 4, 1, וכל ערך נוסף ל-`total`: $10+7+4+1=22$. אחרי הסיבוב עם `i == 1` מחסירים 3 ומקבלים `-2`, ורק אז `i > 0` נכשל. לכן מודפס `22 -2`. מי שבחר `21 1` שכח את הסיבוב של `i == 1` (הרי `1 > 0`), ומי שבחר `22 1` שכח שהעדכון `i -= 3` מתבצע גם בסיבוב האחרון."
+  },
+  {
+   "num": 11,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "הלולאה הבאה לעולם לא נעצרת:\n```python\nn = 10\nwhile n != 0:\n    n -= 3\nprint(\"done\")\n```\nאיזה שינוי **יחיד** יגרום לה להיעצר ולהדפיס `done`?",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "להחליף את `n -= 3` ב-`n -= 4`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "להחליף את `n != 0` ב-`n > 0`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "להחליף את `n = 10` ב-`n = 11`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "להחליף את `n -= 3` ב-`n += 3`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "`n` עובר `10, 7, 4, 1, -2, ...` ומדלג מעל 0, ולכן התנאי `n != 0` נשאר אמת לנצח. תנאי עצירה בעזרת `>` עמיד לדילוגים: עם `n > 0` הלולאה נעצרת ברגע ש-`n` נהיה `-2`. הורדה של 4 נותנת `10, 6, 2, -2` ושוב מדלגת על 0; התחלה מ-11 נותנת `11, 8, 5, 2, -1` ומדלגת גם היא; והוספה של 3 מרחיקה את `n` מ-0 לגמרי. הלקח: כשהצעד אינו 1, תנאי `!=` מסוכן."
+  },
+  {
+   "num": 12,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "מה ידפיס הקוד הבא?\n```python\nn = 5207\nr = 0\nwhile n > 0:\n    r = r * 10 + n % 10\n    n //= 10\nprint(r)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`14`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`5207`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`7025`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`725`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "`n % 10` היא ספרת האחדות ו-`n //= 10` מקצץ אותה. בכל סיבוב `r` \"מזיז\" את מה שצבר ספרה אחת שמאלה ומוסיף את הספרה החדשה: `r` עובר `7 → 70 → 702 → 7025`. האפס האמצעי נשמר כי `70 * 10 + 2` הוא 702. מי שבחר `725` דילג על האפס, ו-`14` הוא סכום הספרות, חישוב אחר לגמרי."
+  },
+  {
+   "num": 13,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "מה ידפיס הקוד הבא?\n```python\nn = 40213\ncount = 0\nwhile n > 0:\n    if n % 2 == 0:\n        count += 1\n    n //= 10\nprint(count)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`2`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`4`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`3`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`5`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "הלולאה עוברת על הספרות מהסוף להתחלה: 3, 1, 2, 0, 4. הספרות הזוגיות הן 2, 0, 4, כלומר `3`. שימו לב: `n % 2` כאן בודק את זוגיות **המספר כולו**, אבל זוגיות של מספר נקבעת בדיוק לפי ספרת האחדות שלו, ולכן זה עובד. מי שבחר `2` שכח ש-0 זוגי, ומי שבחר `5` ספר את כל הספרות."
+  },
+  {
+   "num": 14,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "מה ידפיס הקוד הבא?\n```python\nn = 1\nwhile True:\n    n = n * 2\n    if n > 20:\n        break\n    print(n)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`2`\n`4`\n`8`\n`16`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`32`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`2`\n`4`\n`8`\n`16`\n`32`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`1`\n`2`\n`4`\n`8`\n`16`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "`while True` רץ עד ש-`break` יוצא ממנו. `n` מוכפל **לפני** ההדפסה, לכן מודפסים 2, 4, 8, 16. כש-`n` נהיה 32 התנאי `n > 20` אמת, `break` יוצא מהלולאה מיד וה-`print` של אותו סיבוב לא מתבצע. מי שבחר רשימה שמסתיימת ב-32 הדפיס לפני הבדיקה, ומי שבחר רשימה שמתחילה ב-1 הדפיס לפני ההכפלה."
+  },
+  {
+   "num": 15,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "כלי AI כתב את הקוד הבא כדי לחשב את סכום הספרות של `n` (עבור 4096 התשובה צריכה להיות 19). בקוד יש באג אחד. באיזו שורה הוא נמצא?\n```python\n 1  n = 4096\n 2  s = 0\n 3  while n > 9:\n 4      s = s + n % 10\n 5      n = n // 10\n 6  print(s)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "שורה 5"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שורה 3"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "שורה 2"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שורה 4"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "התנאי `n > 9` עוצר את הלולאה כשנשארת ספרה אחת, ולכן הספרה השמאלית ביותר (4) לא נספרת: הקוד מדפיס $6+9+0=15$ במקום 19. התנאי הנכון הוא `n > 0`: ממשיכים עד שלא נשארו ספרות. שורות 4 ו-5 הן התבנית הנכונה (צבירה של `n % 10` וקיצוץ ב-`// 10`), ושורה 2 מאתחלת נכון את הסכום ל-0."
+  },
+  {
+   "num": 16,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "איזה ביטוי שקול ל-`not (x > 0 and y > 0)` עבור **כל** ערך שלם של `x` ושל `y`?",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`x <= 0 and y <= 0`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`x <= 0 or y <= 0`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`not x > 0 and y > 0`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`x < 0 or y < 0`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "הביטוי אמת כשלא נכון ששניהם חיוביים, כלומר כשלפחות אחד מהם **אינו** חיובי. לפי כלל דה-מורגן, `not (A and B)` שווה ל-`not A or not B`, וההיפך של `x > 0` הוא `x <= 0` (לא `x < 0`: גם 0 אינו חיובי). `x <= 0 and y <= 0` דורש ששניהם לא חיוביים, וזו טעות נפוצה (שכחו להפוך את `and` ל-`or`). `not x > 0 and y > 0` מחיל את `not` רק על החלק הראשון, ו-`x < 0 or y < 0` מפספס את המקרה `x == 0`."
+  },
+  {
+   "num": 17,
+   "kind": "mcq",
+   "topic": "conditions_while",
+   "question": "מה ידפיס הקוד הבא?\nהקלט מהמשתמש (שורה אחרי שורה): `4`, `-2`, `5`, `0`, `8`\n```python\ntotal = 0\nx = int(input())\nwhile x != 0:\n    total += x\n    x = int(input())\nprint(total)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`7`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`9`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`4`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`15`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "זו לולאת זקיף (sentinel): קוראים ערך ראשון לפני הלולאה, ובכל סיבוב מעבדים את הערך וקוראים את הבא. הערך `0` מסמן סוף, ולכן נצברים רק `4`, `-2`, `5`: $4-2+5=7$. הקלט `8` שאחרי האפס לא נקרא כלל. מי שבחר `15` המשיך לקרוא אחרי האפס, ומי שבחר `9` התעלם מהמספר השלילי."
+  },
+  {
+   "num": 18,
+   "kind": "code",
+   "topic": "conditions_while",
+   "question": "כתבו פונקציה `count_digits(n)` שמקבלת מספר שלם $n\\ge 0$ ומחזירה את מספר הספרות שלו, בעזרת לולאת `while` (בלי להמיר למחרוזת). למשל `count_digits(70500)` מחזירה `5` ו-`count_digits(0)` מחזירה `1`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef count_digits(n):\n    if n == 0:\n        return 1\n    count = 0\n    while n > 0:\n        count += 1\n        n //= 10\n    return count\n```\nכל סיבוב מוריד את ספרת האחדות (`n //= 10`) וסופר אותה. הלולאה נעצרת כשלא נשארו ספרות ($n=0$). המקרה $n=0$ מטופל לפני הלולאה, כי עבורו הלולאה לא רצה כלל, אבל יש לו ספרה אחת.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "לולאה עם תנאי עצירה נכון `n > 0`",
+     "points": 3
+    },
+    {
+     "text": "קידום בחילוק שלם `n //= 10`",
+     "points": 3
+    },
+    {
+     "text": "מונה שמאותחל ל-0 וגדל בכל סיבוב",
+     "points": 2
+    },
+    {
+     "text": "טיפול במקרה הקצה $n=0$",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "שכחת המקרה $n=0$: הלולאה לא רצה ומוחזר 0 במקום 1.",
+    "`n / 10` במקום `n // 10` מייצר מספר ממשי שלא מגיע ל-0 אחרי מספר הספרות.",
+    "תנאי `n > 9` מפספס את הספרה האחרונה."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "גרסה ראשונה של הפתרון, בלי טיפול מיוחד ב-0. מה ידפיס הקוד?\n```python\nn = 0\ncount = 0\nwhile n > 0:\n    count += 1\n    n //= 10\nprint(count)\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "שגיאה: `ZeroDivisionError`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "(אין פלט)"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`0`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`1`"
+      }
+     ],
+     "correctId": "c",
+     "explain": "עבור $n=0$ התנאי `n > 0` שקר כבר בבדיקה הראשונה, הלולאה לא רצה אף פעם ומודפס `0`. אבל למספר 0 יש ספרה אחת, ולכן צריך לטפל במקרה הזה בנפרד."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה סיבובים תבצע הלולאה עבור `count_digits(70500)`?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "כל סיבוב מוריד ספרה אחת: `70500 → 7050 → 705 → 70 → 7 → 0`, כלומר 5 סיבובים. האפסים נספרים כמו כל ספרה."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את השורה החסרה בפתרון.",
+     "lines": [
+      "def count_digits(n):",
+      "    if n == 0:",
+      "        return 1",
+      "    count = 0",
+      "___",
+      "        count += 1",
+      "        n //= 10",
+      "    return count"
+     ],
+     "blankIndex": 4,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "    while n > 0:"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "    while n >= 0:"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "    while n > 9:"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "    while n > 1:"
+      }
+     ],
+     "correctId": "a",
+     "code": true,
+     "explain": "ממשיכים כל עוד נשארו ספרות, כלומר `n > 0`. `n > 9` עוצר ספרה אחת מוקדם מדי, `n > 1` מפספס את המספר 10 (אחרי סיבוב אחד `n` הוא 1), ו-`n >= 0` לעולם לא נעצר, כי `0 // 10` הוא שוב 0."
+    },
+    {
+     "type": "findbug",
+     "prompt": "כלי AI הציע את הגרסה הבאה. באיזו שורה הבאג?",
+     "lines": [
+      "def count_digits(n):",
+      "    if n == 0:",
+      "        return 1",
+      "    count = 0",
+      "    while n > 0:",
+      "        count += 1",
+      "        n = n / 10",
+      "    return count"
+     ],
+     "bugIndex": 6,
+     "code": true,
+     "explain": "`/` מחזיר `float`: `7 / 10` הוא `0.7`, וזה עדיין גדול מ-0. `n` ממשיך להתחלק עשרות פעמים עד שהוא מתאפס בייצוג הממשי, ולכן הספירה שגויה לגמרי. צריך חילוק שלם `//`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 19,
+   "kind": "code",
+   "topic": "conditions_while",
+   "question": "כתבו פונקציה `reverse_number(n)` שמקבלת מספר שלם $n\\ge 0$ ומחזירה את המספר שספרותיו בסדר הפוך, בעזרת `%` ו-`//` בלבד (בלי מחרוזות). למשל `reverse_number(4731)` מחזירה `1374` ו-`reverse_number(1200)` מחזירה `21`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef reverse_number(n):\n    r = 0\n    while n > 0:\n        r = r * 10 + n % 10\n        n //= 10\n    return r\n```\nבכל סיבוב לוקחים את ספרת האחדות של `n` ומצרפים אותה מימין ל-`r` (הכפלה ב-10 ואז חיבור). כש-`n` מגיע ל-0 כל הספרות הועברו. עבור $n=0$ הלולאה לא רצה ומוחזר 0, כנדרש.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "לולאה שרצה כל עוד `n > 0`",
+     "points": 3
+    },
+    {
+     "text": "עדכון `r = r * 10 + n % 10`",
+     "points": 4
+    },
+    {
+     "text": "קיצוץ `n //= 10`",
+     "points": 2
+    },
+    {
+     "text": "החזרת `r` אחרי הלולאה",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "שכחת ההכפלה ב-10 נותנת את סכום הספרות.",
+    "עדכון `n` לפני השימוש ב-`n % 10` מאבד את ספרת האחדות.",
+    "ציפייה ש-`reverse_number(1200)` יחזיר `0021`: מספר לא שומר אפסים מובילים."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הקוד הבא, שמשתמש בפונקציה מהפתרון?\n```python\ndef reverse_number(n):\n    r = 0\n    while n > 0:\n        r = r * 10 + n % 10\n        n //= 10\n    return r\n\nprint(reverse_number(1200), reverse_number(907))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`12 709`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`21 79`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`0021 709`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`21 709`"
+      }
+     ],
+     "correctId": "d",
+     "explain": "`1200` מתהפך ל-`0021`, אבל זה מספר ולא מחרוזת, ולכן האפסים המובילים נעלמים: `21`. ב-`907` האפס האמצעי נשמר: `709`."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה ערכם של `r` ושל `n` אחרי **שני** סיבובים בקריאה `reverse_number(4731)`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`r = 13`, `n = 47`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`r = 13`, `n = 473`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`r = 137`, `n = 4`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`r = 31`, `n = 47`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "סיבוב 1: `r = 0 * 10 + 1 = 1`, `n = 473`. סיבוב 2: `r = 1 * 10 + 3 = 13`, `n = 47`. `r` בונה את המספר ההפוך משמאל לימין, ולכן הספרה הראשונה שנלקחה (1) היא השמאלית."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את שורות הפתרון.",
+     "lines": [
+      "def reverse_number(n):",
+      "    r = 0",
+      "    while n > 0:",
+      "        r = r * 10 + n % 10",
+      "        n //= 10",
+      "    return r"
+     ],
+     "code": true,
+     "explain": "אתחול הצובר, לולאה עם תנאי עצירה, הוספת הספרה הנוכחית ל-`r` **לפני** שמקצצים אותה מ-`n`, והחזרה אחרי הלולאה."
+    },
+    {
+     "type": "findbug",
+     "prompt": "באיזו שורה הבאג בגרסה הזו?",
+     "lines": [
+      "def reverse_number(n):",
+      "    r = 0",
+      "    while n > 0:",
+      "        r = r + n % 10",
+      "        n //= 10",
+      "    return r"
+     ],
+     "bugIndex": 3,
+     "code": true,
+     "explain": "בלי הכפלה ב-10, `r` רק מחבר את הספרות (מתקבל סכום הספרות 15 במקום 1374). ההכפלה ב-10 \"מפנה מקום\" לספרה החדשה בצד ימין."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 20,
+   "kind": "code",
+   "topic": "conditions_while",
+   "question": "סדרת קולץ: מתחילים ממספר שלם $n\\ge 1$. אם $n$ זוגי מחלקים אותו ב-2, ואחרת מחליפים אותו ב-$3n+1$. חוזרים על זה עד שמגיעים ל-1.\nכתבו פונקציה `collatz_steps(n)` שמחזירה כמה צעדים נדרשים כדי להגיע ל-1. למשל `collatz_steps(6)` מחזירה `8` ו-`collatz_steps(1)` מחזירה `0`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef collatz_steps(n):\n    steps = 0\n    while n != 1:\n        if n % 2 == 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n        steps += 1\n    return steps\n```\nאין דרך לדעת מראש כמה סיבובים יידרשו, ולכן זו לולאת `while` עם תנאי עצירה `n != 1`. בכל סיבוב בוחרים ענף לפי הזוגיות וסופרים צעד. עבור $n=1$ הלולאה לא רצה ומוחזר 0. משתמשים ב-`//` ולא ב-`/` כדי ש-`n` יישאר שלם.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "תנאי עצירה `n != 1`",
+     "points": 3
+    },
+    {
+     "text": "ענף זוגי `n // 2` וענף אי-זוגי `3 * n + 1` עם `if`/`else`",
+     "points": 4
+    },
+    {
+     "text": "מונה צעדים בתוך הלולאה",
+     "points": 2
+    },
+    {
+     "text": "החזרת המונה",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "מונה שמוזח מחוץ ללולאה נספר פעם אחת בלבד.",
+    "שני `if` נפרדים במקום `if`/`else`: אחרי החילוק ב-2 המספר נבדק שוב באותו סיבוב.",
+    "`n / 2` הופך את `n` ל-`float`."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה תחזיר `collatz_steps(6)`?",
+     "answer": 8,
+     "tol": 0,
+     "explain": "הסדרה: `6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1`. יש בה 8 מעברים, ולכן 8 צעדים."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מהו הערך **הגדול ביותר** ש-`n` מקבל במהלך `collatz_steps(7)`?",
+     "answer": 52,
+     "tol": 0,
+     "explain": "`7 → 22 → 11 → 34 → 17 → 52 → 26 → 13 → 40 → 20 → 10 → 5 → 16 → 8 → 4 → 2 → 1`. הערך הגדול ביותר הוא 52. הסדרה עולה ויורדת, ולכן אי אפשר לנחש את מספר הסיבובים מראש: זו בדיוק דוגמה ללולאת `while`."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את תנאי הלולאה.",
+     "lines": [
+      "def collatz_steps(n):",
+      "    steps = 0",
+      "___",
+      "        if n % 2 == 0:",
+      "            n = n // 2",
+      "        else:",
+      "            n = 3 * n + 1",
+      "        steps += 1",
+      "    return steps"
+     ],
+     "blankIndex": 2,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "    while n % 2 == 0:"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "    while n != 1:"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "    while n != 2:"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "    while n > 2:"
+      }
+     ],
+     "correctId": "b",
+     "code": true,
+     "explain": "עוצרים בדיוק כשמגיעים ל-1. `n > 2` עוצר כבר ב-2 (צעד אחד מוקדם), `n % 2 == 0` עוצר במספר האי-זוגי הראשון, ו-`n != 2` עוצר צעד לפני הסוף."
+    },
+    {
+     "type": "findbug",
+     "prompt": "בגרסה הבאה הפונקציה מחזירה 1 כמעט תמיד. באיזו שורה הבאג?",
+     "lines": [
+      "def collatz_steps(n):",
+      "    steps = 0",
+      "    while n != 1:",
+      "        if n % 2 == 0:",
+      "            n = n // 2",
+      "        else:",
+      "            n = 3 * n + 1",
+      "    steps += 1",
+      "    return steps"
+     ],
+     "bugIndex": 7,
+     "code": true,
+     "explain": "`steps += 1` מוזח ברמה של גוף הפונקציה, ולכן הוא מחוץ ללולאה ומתבצע פעם אחת בלבד אחריה. בפייתון ההזחה היא שקובעת מה בתוך הלולאה: צריך להזיח את השורה פנימה, לאותה רמה של ה-`if`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 21,
+   "kind": "code",
+   "topic": "conditions_while",
+   "question": "כתבו פונקציה `guess_game(secret)` שקוראת ניחושים מהמשתמש (מספר שלם בכל שורה, עם `input()`) עד שהמשתמש מנחש את `secret`. אחרי כל ניחוש שגוי היא מדפיסה `higher` אם הסוד גדול מהניחוש, או `lower` אם הוא קטן ממנו. כשהניחוש נכון היא מדפיסה `correct` ומחזירה את מספר הניחושים (כולל הנכון).",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef guess_game(secret):\n    tries = 0\n    guess = -1\n    while guess != secret:\n        guess = int(input())\n        tries += 1\n        if guess < secret:\n            print(\"higher\")\n        elif guess > secret:\n            print(\"lower\")\n    print(\"correct\")\n    return tries\n```\nמספר הסיבובים תלוי במשתמש, ולכן זו לולאת `while` שתנאי העצירה שלה הוא \"הניחוש שווה לסוד\". `guess` מאותחל ל-`-1` כדי שהתנאי יהיה אמת בבדיקה הראשונה (בהנחה שהסוד אינו שלילי). בכל סיבוב קוראים, סופרים ומדפיסים רמז; כשהניחוש נכון שני התנאים שקר ולא מודפס רמז.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "לולאה שנעצרת בדיוק כשהניחוש שווה לסוד",
+     "points": 4
+    },
+    {
+     "text": "קריאה והמרה `int(input())` בתוך הלולאה",
+     "points": 2
+    },
+    {
+     "text": "רמז נכון עם `if`/`elif`",
+     "points": 3
+    },
+    {
+     "text": "ספירת ניסיונות והחזרה, הדפסת `correct`",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "אתחול `guess` לערך שעלול להיות שווה לסוד: הלולאה לא רצה.",
+    "שכחת `int(...)`: השוואה בין מחרוזת למספר (`\"5\" != 5` תמיד אמת, והלולאה לא נעצרת).",
+    "הדפסת `lower`/`higher` הפוכים: הרמז מתאר את הסוד ביחס לניחוש."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הקוד הבא?\n```python\ndef guess_game(secret):\n    tries = 0\n    guess = -1\n    while guess != secret:\n        guess = int(input())\n        tries += 1\n        if guess < secret:\n            print(\"higher\")\n        elif guess > secret:\n            print(\"lower\")\n    print(\"correct\")\n    return tries\n\nprint(guess_game(37))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`lower`\n`higher`\n`correct`\n`3`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`lower`\n`higher`\n`correct`\n`2`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`lower`\n`higher`\n`3`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`higher`\n`lower`\n`correct`\n`3`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "50 גדול מ-37 ולכן `lower`; 25 קטן ולכן `higher`; 37 שווה, אף ענף לא מדפיס, והלולאה נעצרת. אחרי הלולאה מודפס `correct`, ואז הערך המוחזר 3 (שלושה ניחושים, כולל הנכון)."
+    },
+    {
+     "type": "numeric",
+     "prompt": "משתמש מקליד `10`, `90`, `55`, `60` כש-`secret` הוא 60. כמה פעמים תיקרא `input()`?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "קריאה אחת בכל סיבוב, והלולאה נעצרת מיד אחרי הניחוש 60: ארבע קריאות."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה יקרה אם נאתחל `guess = secret` במקום `guess = -1`? מה ידפיס הקוד?\n```python\ndef guess_game(secret):\n    tries = 0\n    guess = secret\n    while guess != secret:\n        guess = int(input())\n        tries += 1\n        if guess < secret:\n            print(\"higher\")\n        elif guess > secret:\n            print(\"lower\")\n    print(\"correct\")\n    return tries\n\nprint(guess_game(5))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`correct`\n`0`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "(אין פלט)"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "שגיאה: `NameError`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`correct`\n`1`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "התנאי `guess != secret` נבדק **לפני** הסיבוב הראשון ומיד שקר, לכן הלולאה לא רצה אף פעם, לא נקרא שום קלט, ומוחזר 0. בשביל זה מאתחלים את `guess` לערך שבטוח שונה מהסוד."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את השורה החסרה.",
+     "lines": [
+      "def guess_game(secret):",
+      "    tries = 0",
+      "    guess = -1",
+      "___",
+      "        guess = int(input())",
+      "        tries += 1",
+      "        if guess < secret:",
+      "            print(\"higher\")",
+      "        elif guess > secret:",
+      "            print(\"lower\")",
+      "    print(\"correct\")",
+      "    return tries"
+     ],
+     "blankIndex": 3,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "    while guess == secret:"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "    while tries < 3:"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "    while guess != secret:"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "    while guess < secret:"
+      }
+     ],
+     "correctId": "c",
+     "code": true,
+     "explain": "ממשיכים לבקש ניחוש כל עוד הניחוש **שונה** מהסוד. `guess == secret` לא נכנס ללולאה בכלל, `guess < secret` נעצר אחרי ניחוש גבוה מדי, ו-`tries < 3` סופר ניסיונות במקום לבדוק את הניחוש."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 12
+  },
+  {
+   "num": 22,
+   "kind": "code",
+   "topic": "conditions_while",
+   "question": "כתבו פונקציה `first_sum_over(limit)` שמקבלת מספר שלם $limit\\ge 0$ ומחזירה את המספר הקטן ביותר $k$ שעבורו $1+2+\\dots+k > limit$. השתמשו בלולאת `while` ובצובר. למשל `first_sum_over(10)` מחזירה `5` (כי $1+2+3+4=10$ אינו גדול מ-10, אבל $1+\\dots+5=15$ כן).",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef first_sum_over(limit):\n    k = 0\n    total = 0\n    while total <= limit:\n        k += 1\n        total += k\n    return k\n```\nהלולאה ממשיכה כל עוד הסכום **עדיין לא** עבר את הגבול (`total <= limit`). בכל סיבוב מוסיפים את המספר הבא. כשהלולאה נעצרת, `total` גדול מהגבול בפעם הראשונה ו-`k` הוא המספר האחרון שנוסף.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "תנאי `total <= limit` (כולל המקרה של שוויון)",
+     "points": 4
+    },
+    {
+     "text": "קידום `k` לפני הוספתו לצובר",
+     "points": 3
+    },
+    {
+     "text": "אתחול נכון של `k` ושל `total`",
+     "points": 2
+    },
+    {
+     "text": "החזרת `k`",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "`<` במקום `<=`: שגיאה כשהסכום שווה בדיוק לגבול.",
+    "הוספת `k` לצובר לפני הקידום מוסיפה 0 בסיבוב הראשון ומזיזה את כל התשובה באחד."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "בקריאה `first_sum_over(20)`, מה ערכו של `total` כשהלולאה נעצרת?",
+     "answer": 21,
+     "tol": 0,
+     "explain": "`total` עובר `1, 3, 6, 10, 15, 21`. רק כש-`total` הוא 21 התנאי `21 <= 20` נכשל. הפונקציה מחזירה `k = 6`."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הקוד הבא?\n```python\nlimit = 0\nk = 0\ntotal = 0\nwhile total <= limit:\n    k += 1\n    total += k\nprint(k, total)\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`1 1`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`1 0`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`2 3`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`0 0`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "בבדיקה הראשונה `0 <= 0` אמת, ולכן מתבצע סיבוב אחד: `k = 1`, `total = 1`. עכשיו `1 <= 0` שקר. התנאי `<=` (ולא `<`) הוא שגורם לסיבוב הזה, כי מחפשים סכום **גדול ממש** מהגבול."
+    },
+    {
+     "type": "findbug",
+     "prompt": "באיזו שורה הבאג? (הפונקציה צריכה להחזיר את ה-$k$ הקטן ביותר שעבורו הסכום **גדול ממש** מהגבול.)",
+     "lines": [
+      "def first_sum_over(limit):",
+      "    k = 0",
+      "    total = 0",
+      "    while total < limit:",
+      "        k += 1",
+      "        total += k",
+      "    return k"
+     ],
+     "bugIndex": 3,
+     "code": true,
+     "explain": "עם `<` הלולאה נעצרת כשהסכום **שווה** לגבול. עבור `limit = 10` היא נעצרת ב-`total = 10` ומחזירה 4, אבל $1+2+3+4=10$ אינו גדול מ-10. בעיית גבול קלאסית: תמיד לבדוק את המקרה שבו הסכום שווה בדיוק לגבול."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  }
+ ]
+}

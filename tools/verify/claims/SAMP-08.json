@@ -1,0 +1,397 @@
+{
+ "SAMP-08-Q1": [
+  {
+   "type": "stdout",
+   "code": "def double(x):\n    print(x * 2)\n\ny = double(4)\nprint(y)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q2": [
+  {
+   "type": "stdout",
+   "code": "count = 10\n\ndef reset():\n    count = 0\n    return count\n\nprint(reset())\nprint(count)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q3": [
+  {
+   "type": "stdout",
+   "code": "total = 5\n\ndef add_one():\n    total = total + 1\n    return total\n\nprint(add_one())",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q4": [
+  {
+   "type": "stdout",
+   "code": "def power(base, exp=2):\n    return base ** exp\n\nprint(power(3))\nprint(power(2, 5))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q5": [
+  {
+   "type": "stdout",
+   "code": "def sq(x):\n    return x * x\n\ndef f(x):\n    return sq(x) + sq(x + 1)\n\ndef g(x):\n    return f(x - 1) * 2\n\nprint(g(3))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q6": [
+  {
+   "type": "stdout",
+   "code": "def minus(a, b):\n    return a - b\n\na = 10\nb = 3\nprint(minus(b, a))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q7": [
+  {
+   "type": "stdout",
+   "code": "def mystery(s):\n    out = \"\"\n    for ch in s:\n        if ch not in out:\n            out = out + ch\n    return out\n\nprint(mystery(\"banana\"))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q8": [
+  {
+   "type": "stdout",
+   "code": "def total_price(prices):\n    total = 0\n    for p in prices:\n        total = p\n        print(\"debug:\", p, total)\n    return total\n\nprint(total_price(\"534\"))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q9": [
+  {
+   "type": "concept",
+   "why": "pre/post-condition semantics (week 8 syllabus: input/output contract); the ZeroDivisionError for n=0 follows from k staying 0",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q10": [
+  {
+   "type": "concept",
+   "why": "modular decomposition principle from the week 8 syllabus: separate pure computation from I/O",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q11": [
+  {
+   "type": "concept",
+   "why": "systematic debugging cycle (reproduce, isolate, hypothesize, test) from the week 8 syllabus",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q12": [
+  {
+   "type": "findbug",
+   "code": "def count_vowels(s):\n    count = 0\n    for i in range(1, len(s)):\n        if s[i] in \"aeiou\":\n            count += 1\n    return count",
+   "line": 3,
+   "fix": "    for i in range(len(s)):",
+   "tests": "assert count_vowels(\"apple\") == 2\nassert count_vowels(\"tree\") == 2\nassert count_vowels(\"\") == 0",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q13": [
+  {
+   "type": "findbug",
+   "code": "def smallest_digit(n):\n    smallest = 0\n    while n > 0:\n        d = n % 10\n        if d < smallest:\n            smallest = d\n        n = n // 10\n    return smallest",
+   "line": 2,
+   "fix": "    smallest = 9",
+   "tests": "assert smallest_digit(523) == 2\nassert smallest_digit(7) == 7\nassert smallest_digit(908) == 0",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q14": [
+  {
+   "type": "findbug",
+   "code": "def is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n        return True",
+   "line": 5,
+   "fix": "    return True",
+   "tests": "assert is_palindrome(\"abca\") is False\nassert is_palindrome(\"racecar\") is True\nassert is_palindrome(\"\") is True\nassert is_palindrome(\"ab\") is False",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q15": [
+  {
+   "type": "findbug",
+   "code": "def grade(score):\n    if score > 90:\n        return \"excellent\"\n    elif score >= 60:\n        return \"pass\"\n    else:\n        return \"fail\"",
+   "line": 2,
+   "fix": "    if score >= 90:",
+   "tests": "assert grade(90) == \"excellent\"\nassert grade(95) == \"excellent\"\nassert grade(89) == \"pass\"\nassert grade(60) == \"pass\"\nassert grade(59) == \"fail\"",
+   "target": "answer"
+  }
+ ],
+ "SAMP-08-Q16": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "def count_digits(n):\n    count = 0\n    while n > 0:\n        count += 1\n        n = n // 10\n    return count\n\ntests = [(7, 1), (100, 3), (98765, 5), (0, 1)]\nfor n, want in tests:\n    if count_digits(n) != want:\n        print(\"`count_digits(\" + str(n) + \")` אמורה להחזיר `\" + str(want) + \"`\")",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-08-Q17": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "def last_index(s, ch):\n    for i in range(len(s) - 1, 0, -1):\n        if s[i] == ch:\n            return i\n    return -1\n\ntests = [(\"banana\", \"a\", 5), (\"banana\", \"z\", -1), (\"abc\", \"c\", 2), (\"banana\", \"b\", 0)]\nfor s, c, want in tests:\n    if last_index(s, c) != want:\n        print('`last_index(\"' + s + '\", \"' + c + '\")` אמורה להחזיר `' + str(want) + '`')",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-08-Q18": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert password_ok(\"Abcdefg1\") is True\nassert password_ok(\"12345678A\") is True\nassert password_ok(\"Abc1\") is False\nassert password_ok(\"abcdefg1\") is False\nassert password_ok(\"ABCDEFGH\") is False\nassert password_ok(\"\") is False",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "def password_ok(pw):\n    if len(pw) < 8:\n        return False\n    has_digit = False\n    has_upper = False\n    for ch in pw:\n        if ch.isdigit():\n            has_digit = True\n        if ch.isupper():\n            has_upper = True\n    return has_digit and has_upper\n\nprint(password_ok(\"Abcdefg1\"), password_ok(\"Abcdef1\"))",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:0"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def password_ok(pw):",
+    "    if len(pw) < 8:",
+    "        return False",
+    "    has_digit = False",
+    "    has_upper = False",
+    "    for ch in pw:",
+    "        if ch.isdigit():",
+    "            has_digit = True",
+    "        if ch.isupper():",
+    "            has_upper = True",
+    "___"
+   ],
+   "blank": 10,
+   "right": "    return has_digit and has_upper",
+   "wrong": [
+    "    return has_digit or has_upper",
+    "    return True",
+    "    return has_upper"
+   ],
+   "tests": "assert password_ok(\"Abcdefg1\") is True\nassert password_ok(\"12345678A\") is True\nassert password_ok(\"Abc1\") is False\nassert password_ok(\"abcdefg1\") is False\nassert password_ok(\"ABCDEFGH\") is False\nassert password_ok(\"\") is False",
+   "target": "step:1"
+  },
+  {
+   "type": "findbug",
+   "code": "def password_ok(pw):\n    if len(pw) <= 8:\n        return False\n    has_digit = False\n    has_upper = False\n    for ch in pw:\n        if ch.isdigit():\n            has_digit = True\n        if ch.isupper():\n            has_upper = True\n    return has_digit and has_upper",
+   "line": 2,
+   "fix": "    if len(pw) < 8:",
+   "tests": "assert password_ok(\"Abcdefg1\") is True\nassert password_ok(\"12345678A\") is True\nassert password_ok(\"Abc1\") is False\nassert password_ok(\"abcdefg1\") is False\nassert password_ok(\"ABCDEFGH\") is False\nassert password_ok(\"\") is False",
+   "target": "step:2"
+  }
+ ],
+ "SAMP-08-Q19": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert [k for k in range(20) if is_prime(k)] == [2, 3, 5, 7, 11, 13, 17, 19]\nassert is_prime(97) is True\nassert is_prime(91) is False\nassert is_prime(1) is False",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "def is_prime(n):\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n        else:\n            return True\n\nprint(is_prime(9))",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "def is_prime(n):\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n        else:\n            return True\n\nprint(is_prime(2), is_prime(1))",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:1"
+  },
+  {
+   "type": "findbug",
+   "code": "def is_prime(n):\n    if n < 2:\n        return False\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n        return True",
+   "line": 7,
+   "fix": "    return True",
+   "tests": "assert [k for k in range(20) if is_prime(k)] == [2, 3, 5, 7, 11, 13, 17, 19]\nassert is_prime(97) is True\nassert is_prime(91) is False\nassert is_prime(1) is False",
+   "target": "step:2"
+  },
+  {
+   "type": "order",
+   "lines": [
+    "def is_prime(n):",
+    "    if n < 2:",
+    "        return False",
+    "    for d in range(2, n):",
+    "        if n % d == 0:",
+    "            return False",
+    "    return True"
+   ],
+   "tests": "assert [k for k in range(20) if is_prime(k)] == [2, 3, 5, 7, 11, 13, 17, 19]\nassert is_prime(97) is True\nassert is_prime(91) is False\nassert is_prime(1) is False",
+   "target": "step:3"
+  }
+ ],
+ "SAMP-08-Q20": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert sum_digits(9875) == 29\nassert sum_digits(0) == 0\nassert digital_root(9875) == 2\nassert digital_root(0) == 0\nassert digital_root(7) == 7\nassert digital_root(10) == 1",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "calls = 0\ndef sum_digits(n):\n    global calls\n    calls += 1\n    s = 0\n    while n > 0:\n        s += n % 10\n        n //= 10\n    return s\n\ndef digital_root(n):\n    while n >= 10:\n        n = sum_digits(n)\n    return n\n\ndigital_root(9875)\nprint(calls)",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "def sum_digits(n):\n    s = 0\n    while n > 0:\n        s += n % 10\n        n //= 10\n    print(s)\n\nx = sum_digits(29)\nprint(x)",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:1"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def sum_digits(n):",
+    "    s = 0",
+    "    while n > 0:",
+    "        s += n % 10",
+    "        n //= 10",
+    "    return s",
+    "def digital_root(n):",
+    "___",
+    "        n = sum_digits(n)",
+    "    return n"
+   ],
+   "blank": 7,
+   "right": "    while n >= 10:",
+   "wrong": [
+    "    while n > 10:",
+    "    if n >= 10:",
+    "    while n >= 100:"
+   ],
+   "tests": "assert sum_digits(9875) == 29\nassert sum_digits(0) == 0\nassert digital_root(9875) == 2\nassert digital_root(0) == 0\nassert digital_root(7) == 7\nassert digital_root(10) == 1",
+   "target": "step:2"
+  }
+ ],
+ "SAMP-08-Q21": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert compress(\"aaabcc\") == \"a3b1c2\"\nassert compress(\"\") == \"\"\nassert compress(\"z\") == \"z1\"\nassert compress(\"abab\") == \"a1b1a1b1\"\nassert compress(\"xxxx\") == \"x4\"",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "def compress(s):\n    if s == \"\":\n        return \"\"\n    out = \"\"\n    count = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            count += 1\n        else:\n            out += s[i - 1] + str(count)\n            count = 1\n    return out\n\nprint(compress(\"aaabcc\"))",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "s = \"aaabcc\"\nk = 0\nfor i in range(1, len(s)):\n    if s[i] != s[i - 1]:\n        k += 1\nprint(k)",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:1"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def compress(s):",
+    "    if s == \"\":",
+    "        return \"\"",
+    "    out = \"\"",
+    "    count = 1",
+    "    for i in range(1, len(s)):",
+    "        if s[i] == s[i - 1]:",
+    "            count += 1",
+    "        else:",
+    "___",
+    "            count = 1",
+    "    out += s[-1] + str(count)",
+    "    return out"
+   ],
+   "blank": 9,
+   "right": "            out += s[i - 1] + str(count)",
+   "wrong": [
+    "            out += s[i] + str(count)",
+    "            out += s[i - 1] + count",
+    "            out += str(count) + s[i - 1]"
+   ],
+   "tests": "assert compress(\"aaabcc\") == \"a3b1c2\"\nassert compress(\"\") == \"\"\nassert compress(\"z\") == \"z1\"\nassert compress(\"abab\") == \"a1b1a1b1\"\nassert compress(\"xxxx\") == \"x4\"",
+   "target": "step:2"
+  },
+  {
+   "type": "findbug",
+   "code": "def compress(s):\n    if s == \"\":\n        return \"\"\n    out = \"\"\n    count = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            count += 1\n        else:\n            out += s[i - 1] + str(count)\n            count = 0\n    out += s[-1] + str(count)\n    return out",
+   "line": 11,
+   "fix": "            count = 1",
+   "tests": "assert compress(\"aaabcc\") == \"a3b1c2\"\nassert compress(\"\") == \"\"\nassert compress(\"z\") == \"z1\"\nassert compress(\"abab\") == \"a1b1a1b1\"\nassert compress(\"xxxx\") == \"x4\"",
+   "target": "step:3"
+  }
+ ],
+ "SAMP-08-Q22": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert reverse_num(123) == 321\nassert reverse_num(120) == 21\nassert reverse_num(0) == 0\nassert reverse_num(7) == 7\nassert reverse_num(1000) == 1",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "n = 4567\nrev = 0\nfor _ in range(2):\n    rev = rev * 10 + n % 10\n    n = n // 10\nprint(rev)",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "def reverse_num(n):\n    rev = 0\n    while n > 0:\n        rev = rev * 10 + n % 10\n        n = n // 10\n    return rev\n\nprint(reverse_num(reverse_num(120)))",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:1"
+  },
+  {
+   "type": "order",
+   "lines": [
+    "def reverse_num(n):",
+    "    rev = 0",
+    "    while n > 0:",
+    "        rev = rev * 10 + n % 10",
+    "        n = n // 10",
+    "    return rev"
+   ],
+   "tests": "assert reverse_num(123) == 321\nassert reverse_num(120) == 21\nassert reverse_num(0) == 0\nassert reverse_num(7) == 7\nassert reverse_num(1000) == 1",
+   "target": "step:2"
+  },
+  {
+   "type": "findbug",
+   "code": "def reverse_num(n):\n    rev = 1\n    while n > 0:\n        rev = rev * 10 + n % 10\n        n = n // 10\n    return rev",
+   "line": 2,
+   "fix": "    rev = 0",
+   "tests": "assert reverse_num(123) == 321\nassert reverse_num(120) == 21\nassert reverse_num(0) == 0\nassert reverse_num(7) == 7\nassert reverse_num(1000) == 1",
+   "target": "step:3"
+  }
+ ]
+}

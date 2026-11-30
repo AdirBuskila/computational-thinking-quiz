@@ -1,0 +1,1163 @@
+{
+ "examCode": "SAMP-08",
+ "examLabel": "סט מקורי בסגנון מבחן · שבוע 8: פונקציות וניפוי שגיאות",
+ "year": 2026,
+ "sourceFile": "original (AI-authored, no past exams exist for this course)",
+ "questions": [
+  {
+   "num": 1,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndef double(x):\n    print(x * 2)\n\ny = double(4)\nprint(y)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`8`\n`None`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`8`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`8`\n`8`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`None`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "הקריאה `double(4)` מדפיסה `8` בתוך הפונקציה, אבל הפונקציה לא מחזירה דבר (אין `return`), ולכן היא מחזירה `None` ו-`y` מקבל `None`. השורה השנייה מדפיסה `None`. מי שבחר `8` פעמיים בלבל בין הדפסה להחזרה: `print` מציג ערך על המסך, `return` מוסר אותו לקורא. מי שבחר רק `8` שכח שגם `print(y)` מדפיס משהו, והוא `None`."
+  },
+  {
+   "num": 2,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "מה ידפיס הקוד הבא?\n```python\ncount = 10\n\ndef reset():\n    count = 0\n    return count\n\nprint(reset())\nprint(count)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`0`\n`10`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`0`\n`0`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`10`\n`10`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שגיאה: `UnboundLocalError`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "ההשמה `count = 0` בתוך הפונקציה יוצרת משתנה **מקומי** חדש בשם `count`. הפונקציה מחזירה אותו (`0`), אבל ה-`count` הגלובלי לא השתנה ונשאר `10`. מי שבחר `0` פעמיים חשב שההשמה בפונקציה משנה את המשתנה הגלובלי. אין כאן `UnboundLocalError` כי בתוך הפונקציה קודם משימים ל-`count` ורק אחר כך קוראים אותו."
+  },
+  {
+   "num": 3,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "מה ידפיס הקוד הבא?\n```python\ntotal = 5\n\ndef add_one():\n    total = total + 1\n    return total\n\nprint(add_one())\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "שגיאה: `UnboundLocalError`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`6`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`5`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`1`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "בגלל שיש השמה ל-`total` בתוך הפונקציה, פייתון מחליט שכל `total` בפונקציה הוא משתנה מקומי. בצד ימין של `total = total + 1` קוראים את המשתנה המקומי לפני שקיבל ערך, וזו שגיאת `UnboundLocalError`. מי שבחר `6` הניח שהפונקציה קוראת את הגלובלי ואז כותבת אותו. הדרך הנכונה: להעביר את הערך כפרמטר ולהחזיר את התוצאה, למשל `def add_one(t): return t + 1`."
+  },
+  {
+   "num": 4,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndef power(base, exp=2):\n    return base ** exp\n\nprint(power(3))\nprint(power(2, 5))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`9`\n`25`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שגיאה: `TypeError`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`6`\n`10`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`9`\n`32`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "ל-`exp` יש ערך ברירת מחדל `2`. בקריאה `power(3)` לא הועבר ארגומנט שני, ולכן `exp=2` והתוצאה $3^2=9$. בקריאה `power(2, 5)` הארגומנט השני מחליף את ברירת המחדל: $2^5=32$. מי שבחר `6` ו-`10` בלבל בין `**` (חזקה) לבין כפל. מי שבחר `25` החליף בין הבסיס למעריך. אין `TypeError`: מותר להשמיט פרמטר שיש לו ברירת מחדל."
+  },
+  {
+   "num": 5,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndef sq(x):\n    return x * x\n\ndef f(x):\n    return sq(x) + sq(x + 1)\n\ndef g(x):\n    return f(x - 1) * 2\n\nprint(g(3))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`20`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`26`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`50`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`13`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "עוקבים מבחוץ פנימה: `g(3)` קוראת ל-`f(2)`. `f(2)` מחשבת `sq(2) + sq(3)`, כלומר $4+9=13$. `g` מכפילה ב-2 ומחזירה `26`. מי שבחר `50` חישב `f(3)` במקום `f(2)` (שכח את ה-`x - 1`). מי שבחר `13` עצר אחרי `f` ושכח את הכפל ב-2 שב-`g`."
+  },
+  {
+   "num": 6,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndef minus(a, b):\n    return a - b\n\na = 10\nb = 3\nprint(minus(b, a))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`7`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שגיאה: `NameError`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`13`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`-7`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "`a` ו-`b` בשורת ה-`def` הם **פרמטרים**: שמות מקומיים. מה שמועבר בקריאה הם **ארגומנטים**, והם מוצמדים לפרמטרים לפי **הסדר**, לא לפי השם. בקריאה `minus(b, a)` הפרמטר `a` מקבל `3` והפרמטר `b` מקבל `10`, ולכן התוצאה $3-10=-7$. מי שבחר `7` הניח שהשמות זהים ולכן הערכים מוצמדים לפי שם."
+  },
+  {
+   "num": 7,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "קיבלתם מחבר לצוות פונקציה בלי תיעוד. מה ידפיס הקוד הבא (ומה בעצם הפונקציה עושה)?\n```python\ndef mystery(s):\n    out = \"\"\n    for ch in s:\n        if ch not in out:\n            out = out + ch\n    return out\n\nprint(mystery(\"banana\"))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`ban`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`bnn`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`banana`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`nab`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "`out` מתחיל ריק, וכל תו נוסף אליו רק אם הוא **עוד לא** מופיע בו. עבור `banana`: `b` נוסף, `a` נוסף, `n` נוסף, ומכאן כל התווים כבר קיימים. התוצאה `ban`: הפונקציה מסירה תווים כפולים ושומרת את סדר ההופעה הראשונה. מי שבחר `banana` התעלם מהתנאי, ומי שבחר `nab` הניח שהסדר מתהפך. כשקוראים קוד של מישהו אחר כדאי להריץ אותו בראש על דוגמה קטנה ולתת לו שם שמתאר מה הוא עושה, למשל `unique_chars`."
+  },
+  {
+   "num": 8,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "מתכנת חשד שהפונקציה הבאה לא מסכמת נכון, והוסיף הדפסת דיבאג בתוך הלולאה. מה ידפיס הקוד?\n```python\ndef total_price(prices):\n    total = 0\n    for p in prices:\n        total = p\n        print(\"debug:\", p, total)\n    return total\n\nprint(total_price(\"534\"))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`debug: 5 5`\n`debug: 3 8`\n`debug: 4 12`\n`12`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`debug: 5 5`\n`debug: 3 3`\n`debug: 4 4`\n`4`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`debug: 5 5`\n`debug: 3 3`\n`debug: 4 4`\n`12`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`534`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "המחרוזת `\"534\"` נסרקת תו אחר תו, וכל תו מודפס כמו שהוא. בכל סיבוב `total = p` **דורס** את הערך הקודם במקום לצבור, ולכן ההדפסה מראה ש-`total` תמיד שווה לתו הנוכחי, והערך המוחזר הוא התו האחרון `4`. זה בדיוק מה שהדפסת דיבאג אמורה לחשוף: הערך של `total` לא גדל. האפשרות עם `8` ו-`12` היא מה שהמתכנת **ציפה** לראות. (גם אחרי התיקון ל-`total = total + p` צריך להמיר את התו ל-`int`, אחרת יתקבל `TypeError`.)"
+  },
+  {
+   "num": 9,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "לפונקציה הבאה כתוב חוזה:\n```python\ndef average_digit(n):\n    # pre:  n is an int, n > 0\n    # post: returns the average of the digits of n\n    s = 0\n    k = 0\n    while n > 0:\n        s += n % 10\n        k += 1\n        n //= 10\n    return s / k\n```\nהקריאה `average_digit(0)` מסתיימת בשגיאה `ZeroDivisionError`. מה המסקנה הנכונה?",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "יש באג בפונקציה: תנאי האחר מחייב אותה להחזיר `0` על כל קלט"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "תנאי הקדם מתאר מה הפונקציה מחזירה, ולכן צריך לשנות את ה-`post`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "הקריאה מפרה את תנאי הקדם (`n > 0`), ולכן האחריות היא של הקורא; הפונקציה מקיימת את החוזה שלה"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "החוזה לא תקף כי הוא כתוב כהערה, ופייתון לא בודק הערות"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "חוזה של פונקציה מורכב מ**תנאי קדם** (מה הקורא מתחייב לספק) ו**תנאי אחר** (מה הפונקציה מתחייבת להחזיר, **בהנחה** שתנאי הקדם התקיים). `0` אינו מקיים `n > 0`, ולכן הפונקציה לא מחויבת לשום דבר על קלט כזה. תנאי האחר לא מבטיח דבר על קלט שמפר את תנאי הקדם, ותנאי הקדם מתאר את הקלט ולא את הפלט. העובדה שהחוזה כתוב כהערה לא מבטלת אותו: הוא הסכם בין כותב הפונקציה לבין מי שקורא לה. אם רוצים להתמודד גם עם `0`, מרחיבים את החוזה ומטפלים במקרה במפורש."
+  },
+  {
+   "num": 10,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "צריך לכתוב תוכנית שקוראת מהמשתמש מספר זהות בן 9 ספרות, בודקת את ספרת הביקורת ומדפיסה \"תקין\" או \"לא תקין\". איזו חלוקה לפונקציות היא הטובה ביותר?",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "פונקציה נפרדת לכל שורת קוד: `add_digit`, `double_digit`, `print_result` וכו'"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`is_valid_id(id_str)` שמדפיסה \"תקין\" או \"לא תקין\" במקום להחזיר ערך"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "פונקציה אחת `check()` שקוראת קלט, מחשבת ומדפיסה, כדי שהכול יהיה במקום אחד"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`is_valid_id(id_str)` שמקבלת מחרוזת ומחזירה `True`/`False` בלי להדפיס, והקוד הראשי קורא קלט, קורא לה ומדפיס"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "פונקציה טובה עושה דבר אחד ומחזירה תוצאה, בלי קלט ופלט מעורבבים בתוכה. כך אפשר **לבדוק** אותה (`assert is_valid_id(\"123456782\")`) ו**לעשות בה שימוש חוזר**, למשל בטופס או בקובץ. פונקציה אחת שעושה הכול אי אפשר לבדוק בלי להקליד קלט ידנית. פונקציה שמדפיסה במקום להחזיר אי אפשר לשלב בחישוב אחר (היא מחזירה `None`). פירוק לפונקציה לכל שורה מוסיף רעש ולא מוסיף הפשטה."
+  },
+  {
+   "num": 11,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "סטודנטית גילתה שהפונקציה שלה מחזירה תוצאה שגויה על חלק מהקלטים. מהו סדר העבודה השיטתי לניפוי השגיאה?",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "לשחזר את הבאג על קלט קטן וקבוע ← לבודד את המקום בעזרת הדפסות ביניים ← לנסח השערה מה שגוי ← לתקן ולהריץ שוב את כל הבדיקות"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "לבקש מכלי AI לכתוב את הפונקציה מחדש ← להגיש בלי להריץ"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "לשנות שורות באקראי עד שהדוגמה שנכשלה עוברת ← להגיש"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "לנסח השערה ← לתקן ← לשחזר את הבאג כדי לוודא שהוא היה קיים"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "ניפוי שיטתי מתחיל ב**שחזור**: בלי קלט שמראה את הבאג בכל פעם, אי אפשר לדעת אם תיקון עבד. אחר כך **מבודדים** (הדפסות ביניים מראות איפה הערכים מתחילים להיות שגויים), **משערים** סיבה, ו**בודקים** את התיקון על כל הבדיקות, לא רק על הדוגמה שנכשלה. שינויים אקראיים עלולים \"לתקן\" דוגמה אחת ולשבור אחרות. שחזור אחרי התיקון הוא מאוחר מדי. קוד שכלי AI כתב מחדש צריך את אותה בדיקה בדיוק: הוא עלול להכיל באג חדש."
+  },
+  {
+   "num": 12,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "ביקשו מכלי AI פונקציה שסופרת כמה אותיות מתוך `aeiou` יש במחרוזת. הוא כתב את הקוד הבא, ועל `\"apple\"` היא מחזירה `1` במקום `2`. באיזו שורה הבאג?\n```python\n 1  def count_vowels(s):\n 2      count = 0\n 3      for i in range(1, len(s)):\n 4          if s[i] in \"aeiou\":\n 5              count += 1\n 6      return count\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "שורה 2"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שורה 3"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "שורה 4"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שורה 6"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "`range(1, len(s))` מתחיל באינדקס 1 ולכן מדלג על התו הראשון. ב-`\"apple\"` התו שמדולג הוא בדיוק `a`. התיקון: `range(len(s))`. זו שגיאת off-by-one קלאסית. האתחול `count = 0` נכון, התנאי `s[i] in \"aeiou\"` נכון, וה-`return` נמצא מחוץ ללולאה כנדרש."
+  },
+  {
+   "num": 13,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "כלי AI כתב פונקציה שמחזירה את הספרה הקטנה ביותר של מספר שלם חיובי. הפונקציה מחזירה `0` כמעט תמיד. באיזו שורה הבאג?\n```python\n 1  def smallest_digit(n):\n 2      smallest = 0\n 3      while n > 0:\n 4          d = n % 10\n 5          if d < smallest:\n 6              smallest = d\n 7          n = n // 10\n 8      return smallest\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "שורה 2"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שורה 5"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "שורה 3"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שורה 7"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "ההתחלה `smallest = 0` היא ערך התחלתי שגוי: אף ספרה אינה קטנה מ-0, ולכן התנאי `d < smallest` אף פעם לא מתקיים והפונקציה מחזירה `0`. כשמחפשים מינימום מאתחלים לערך שכל מועמד יכול לנצח, למשל `9` (הספרה הגדולה ביותר), או לספרה הראשונה עצמה. התנאי `while n > 0`, ההשוואה `d < smallest` וחילוק השלם `n // 10` תקינים."
+  },
+  {
+   "num": 14,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "כלי AI כתב פונקציה שבודקת אם מחרוזת היא פלינדרום. היא מחזירה `True` עבור `\"abca\"`. באיזו שורה הבאג?\n```python\n 1  def is_palindrome(s):\n 2      for i in range(len(s) // 2):\n 3          if s[i] != s[len(s) - 1 - i]:\n 4              return False\n 5          return True\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "שורה 5"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שורה 3"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "שורה 4"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שורה 2"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "ה-`return True` מוזח **בתוך** הלולאה, ולכן הפונקציה מחזירה `True` כבר אחרי השוואת הזוג הראשון (`a` מול `a`) בלי לבדוק את השאר. צריך להחזיר `True` רק **אחרי** שכל הזוגות נבדקו: להוציא את השורה מהלולאה (`    return True`). באג נוסף שמתוקן באותו שינוי: על מחרוזת ריקה הלולאה לא רצה, והגרסה השבורה מחזירה `None`. שורת ה-`range` וההשוואה `s[len(s) - 1 - i]` נכונות."
+  },
+  {
+   "num": 15,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "החוזה: ציון 90 ומעלה הוא `\"excellent\"`, ציון 60 עד 89 הוא `\"pass\"`, ומתחת ל-60 `\"fail\"`. כלי AI כתב את הקוד הבא. באיזו שורה הבאג?\n```python\n 1  def grade(score):\n 2      if score > 90:\n 3          return \"excellent\"\n 4      elif score >= 60:\n 5          return \"pass\"\n 6      else:\n 7          return \"fail\"\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "שורה 2"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שורה 7"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "שורה 4"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שורה 6"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "לפי החוזה 90 בדיוק הוא `\"excellent\"`, אבל `score > 90` לא מתקיים עבור 90 והציון נופל ל-`\"pass\"`. התיקון: `score >= 90`. זה באג של מקרה קצה: בדיקות על 95 ועל 70 עוברות, ורק בדיקה **בגבול** חושפת אותו. התנאי `score >= 60` נכון (60 הוא עובר), וה-`else` מכסה את כל השאר כנדרש."
+  },
+  {
+   "num": 16,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "החוזה: `count_digits(n)` מקבלת שלם $n\\ge 0$ ומחזירה כמה ספרות יש בו בכתיב עשרוני. כלי AI כתב את הגרסה הבאה. איזו מהבדיקות הבאות **תיכשל** (כלומר תחשוף את הבאג)?\n```python\ndef count_digits(n):\n    count = 0\n    while n > 0:\n        count += 1\n        n = n // 10\n    return count\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`count_digits(7)` אמורה להחזיר `1`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`count_digits(100)` אמורה להחזיר `3`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`count_digits(98765)` אמורה להחזיר `5`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`count_digits(0)` אמורה להחזיר `1`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "ל-`0` יש ספרה אחת, אבל עבור `n = 0` התנאי `n > 0` שקרי מההתחלה, הלולאה לא רצה, והפונקציה מחזירה `0`. שאר הבדיקות עוברות: `7` עובר סיבוב אחד, `100` שלושה סיבובים (האפסים נספרים כי `n` עדיין חיובי), ו-`98765` חמישה. המסקנה: בדיקות טובות כוללות מקרי קצה (אפס, ריק, גבול), לא רק \"מספר רגיל\"."
+  },
+  {
+   "num": 17,
+   "kind": "mcq",
+   "topic": "functions_debugging",
+   "question": "החוזה: `last_index(s, ch)` מחזירה את האינדקס של ההופעה **האחרונה** של התו `ch` במחרוזת `s`, או `-1` אם הוא לא מופיע. כלי AI כתב את הקוד הבא. איזו בדיקה חושפת את הבאג?\n```python\ndef last_index(s, ch):\n    for i in range(len(s) - 1, 0, -1):\n        if s[i] == ch:\n            return i\n    return -1\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`last_index(\"banana\", \"b\")` אמורה להחזיר `0`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`last_index(\"banana\", \"a\")` אמורה להחזיר `5`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`last_index(\"abc\", \"c\")` אמורה להחזיר `2`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`last_index(\"banana\", \"z\")` אמורה להחזיר `-1`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "`range(len(s) - 1, 0, -1)` רץ מהאינדקס האחרון **עד 1 כולל**, כי ערך העצירה `0` לא נכלל. לכן התו באינדקס 0 לעולם לא נבדק. ב-`\"banana\"` האות `b` מופיעה רק באינדקס 0, והפונקציה מחזירה `-1`. התיקון: `range(len(s) - 1, -1, -1)`. שאר הבדיקות עוברות: `a` נמצא כבר באינדקס 5, `c` באינדקס 2, ו-`z` לא קיים בכלל ולכן `-1` נכון גם בגרסה השבורה."
+  },
+  {
+   "num": 18,
+   "kind": "code",
+   "topic": "functions_debugging",
+   "question": "כתבו פונקציה `password_ok(pw)` לפי החוזה הבא:\n- **תנאי קדם:** `pw` היא מחרוזת (ייתכן ריקה).\n- **תנאי אחר:** הפונקציה מחזירה `True` אם ורק אם `pw` באורך **8 תווים לפחות**, מכילה **לפחות ספרה אחת** ומכילה **לפחות אות גדולה אחת** באנגלית. אחרת היא מחזירה `False`.\n\nהפונקציה לא מדפיסה דבר. מותר להשתמש ב-`ch.isdigit()` וב-`ch.isupper()`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef password_ok(pw):\n    if len(pw) < 8:\n        return False\n    has_digit = False\n    has_upper = False\n    for ch in pw:\n        if ch.isdigit():\n            has_digit = True\n        if ch.isupper():\n            has_upper = True\n    return has_digit and has_upper\n```\nקודם בודקים את האורך ויוצאים מוקדם אם הוא קצר מדי. אחר כך עוברים על כל התווים ומדליקים שני דגלים בוליאניים, ורק **אחרי** הלולאה מחזירים את שניהם יחד עם `and`. מחרוזת ריקה נדחית כבר בבדיקת האורך.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "בדיקת אורך נכונה (`< 8` נדחה, 8 בדיוק מתקבל)",
+     "points": 3
+    },
+    {
+     "text": "מעבר על כל התווים וזיהוי ספרה",
+     "points": 3
+    },
+    {
+     "text": "זיהוי אות גדולה",
+     "points": 2
+    },
+    {
+     "text": "החזרה של `and` אחרי הלולאה (לא בתוכה), בלי הדפסה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "`<= 8` במקום `< 8` דוחה סיסמה באורך 8 בדיוק.",
+    "`return` בתוך הלולאה מחליט לפי התו הראשון בלבד.",
+    "הדפסה של `\"OK\"` במקום החזרה: הקורא מקבל `None`."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הקוד הבא, שמשתמש בפונקציה מהפתרון?\n```python\ndef password_ok(pw):\n    if len(pw) < 8:\n        return False\n    has_digit = False\n    has_upper = False\n    for ch in pw:\n        if ch.isdigit():\n            has_digit = True\n        if ch.isupper():\n            has_upper = True\n    return has_digit and has_upper\n\nprint(password_ok(\"Abcdefg1\"), password_ok(\"Abcdef1\"))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`False False`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`False True`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`True False`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`True True`"
+      }
+     ],
+     "correctId": "c",
+     "explain": "`\"Abcdefg1\"` באורך 8 (מותר), יש בה ספרה ואות גדולה: `True`. `\"Abcdef1\"` באורך 7 בלבד ולכן נכשלת כבר בבדיקת האורך: `False`."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את שורת ההחזרה.",
+     "lines": [
+      "def password_ok(pw):",
+      "    if len(pw) < 8:",
+      "        return False",
+      "    has_digit = False",
+      "    has_upper = False",
+      "    for ch in pw:",
+      "        if ch.isdigit():",
+      "            has_digit = True",
+      "        if ch.isupper():",
+      "            has_upper = True",
+      "___"
+     ],
+     "blankIndex": 10,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "    return has_digit and has_upper"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "    return has_upper"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "    return has_digit or has_upper"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "    return True"
+      }
+     ],
+     "correctId": "a",
+     "code": true,
+     "explain": "החוזה דורש **גם** ספרה **וגם** אות גדולה, ולכן `and`. עם `or` הסיסמה `\"abcdefg1\"` הייתה מתקבלת. `return True` מתעלם מהבדיקות, ו-`has_upper` לבדו מקבל את `\"ABCDEFGH\"`."
+    },
+    {
+     "type": "findbug",
+     "prompt": "כלי AI הציע את הגרסה הבאה. בדיקה אחת נכשלת: `password_ok(\"Abcdefg1\")` מחזירה `False`. איזו שורה שגויה?",
+     "lines": [
+      "def password_ok(pw):",
+      "    if len(pw) <= 8:",
+      "        return False",
+      "    has_digit = False",
+      "    has_upper = False",
+      "    for ch in pw:",
+      "        if ch.isdigit():",
+      "            has_digit = True",
+      "        if ch.isupper():",
+      "            has_upper = True",
+      "    return has_digit and has_upper"
+     ],
+     "bugIndex": 1,
+     "code": true,
+     "explain": "החוזה אומר \"לפחות 8 תווים\", ולכן צריך לדחות רק אורך **קטן** מ-8. `len(pw) <= 8` דוחה גם סיסמה באורך 8 בדיוק. זה באג גבול, ובדיקה על אורך 8 בדיוק היא מה שחושף אותו."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 19,
+   "kind": "code",
+   "topic": "functions_debugging",
+   "question": "ביקשו מכלי AI פונקציה `is_prime(n)` (תנאי קדם: `n` שלם, $n\\ge 0$; תנאי אחר: מחזירה `True` אם ורק אם `n` ראשוני). הוא החזיר:\n```python\ndef is_prime(n):\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n        else:\n            return True\n```\nמצאו את כל הבאגים (תנו לכל אחד קלט שחושף אותו) וכתבו גרסה מתוקנת.",
+   "official": false,
+   "confidence": "high",
+   "solution": "שני באגים:\n1. `return True` בתוך הלולאה (ב-`else`): הפונקציה מחליטה אחרי המחלק הראשון. `is_prime(9)` מחזירה `True`.\n2. אין טיפול במקרים שבהם הלולאה לא רצה: `is_prime(0)`, `is_prime(1)` ו-`is_prime(2)` מחזירות `None`.\n```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n    return True\n```\nמחזירים `False` מיד כשנמצא מחלק, ו-`True` רק אחרי שכל המחלקים נבדקו. המקרים 0 ו-1 נדחים מראש, ו-2 עובר את הלולאה הריקה ומגיע ל-`return True`.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "זיהוי ה-`return` בתוך הלולאה עם קלט שחושף אותו (למשל 9)",
+     "points": 4
+    },
+    {
+     "text": "זיהוי מקרה הקצה שמחזיר `None` (0, 1 או 2)",
+     "points": 3
+    },
+    {
+     "text": "גרסה מתוקנת שעוברת את כל הבדיקות",
+     "points": 5
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לתקן רק את הדוגמה `9` ולהשאיר את `None` עבור 2.",
+    "להוסיף `if n == 9: return False`: זה מסתיר את הבאג ולא מתקן אותו.",
+    "לשכוח ש-1 אינו ראשוני."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הקוד הבא, שמריץ את הגרסה **השבורה** על `9`?\n```python\ndef is_prime(n):\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n        else:\n            return True\n\nprint(is_prime(9))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`True`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`False`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "שגיאה: `ZeroDivisionError`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`None`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "בסיבוב הראשון `d = 2`, ו-`9 % 2` הוא `1`. ה-`else` מחזיר מיד `True`, בלי לבדוק את `d = 3`. זה באג \"return בתוך הלולאה\"."
+    },
+    {
+     "type": "choice",
+     "prompt": "ומה ידפיס הקוד הבא?\n```python\ndef is_prime(n):\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n        else:\n            return True\n\nprint(is_prime(2), is_prime(1))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`True None`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`True False`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`False False`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`None None`"
+      }
+     ],
+     "correctId": "d",
+     "explain": "עבור `2` ועבור `1` הטווח `range(2, n)` ריק, הלולאה לא רצה, ואין `return` אחרי הלולאה. לכן הפונקציה מחזירה `None` בשני המקרים. זה מקרה הקצה השני שהגרסה השבורה פספסה."
+    },
+    {
+     "type": "findbug",
+     "prompt": "ניסיון תיקון ראשון נראה כך, ועדיין `is_prime(9)` מחזירה `True`. איזו שורה עדיין שגויה?",
+     "lines": [
+      "def is_prime(n):",
+      "    if n < 2:",
+      "        return False",
+      "    for d in range(2, n):",
+      "        if n % d == 0:",
+      "            return False",
+      "        return True"
+     ],
+     "bugIndex": 6,
+     "code": true,
+     "explain": "ה-`return True` עדיין מוזח בתוך הלולאה, ולכן הוא מתבצע אחרי בדיקת המחלק הראשון בלבד. הוא צריך להיות ברמת הפונקציה, אחרי שכל המחלקים נבדקו."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את שורות הפונקציה המתוקנת.",
+     "lines": [
+      "def is_prime(n):",
+      "    if n < 2:",
+      "        return False",
+      "    for d in range(2, n):",
+      "        if n % d == 0:",
+      "            return False",
+      "    return True"
+     ],
+     "code": true,
+     "explain": "קודם מקרה הקצה (`n < 2`), אחר כך לולאה שמחזירה `False` ברגע שנמצא מחלק, ורק אחרי הלולאה `return True`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 12
+  },
+  {
+   "num": 20,
+   "kind": "code",
+   "topic": "functions_debugging",
+   "question": "**השורש הספרתי** של מספר מתקבל כך: מחליפים את המספר בסכום ספרותיו, וחוזרים על כך עד שנשאר מספר בן ספרה אחת. למשל $9875 \\to 29 \\to 11 \\to 2$.\n\nכתבו שתי פונקציות:\n1. `sum_digits(n)`: מקבלת שלם $n\\ge 0$ ומחזירה את סכום ספרותיו.\n2. `digital_root(n)`: מקבלת שלם $n\\ge 0$ ומחזירה את השורש הספרתי שלו, **תוך שימוש** ב-`sum_digits`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef sum_digits(n):\n    s = 0\n    while n > 0:\n        s += n % 10\n        n //= 10\n    return s\n\ndef digital_root(n):\n    while n >= 10:\n        n = sum_digits(n)\n    return n\n```\n`sum_digits` עושה דבר אחד ומחזירה ערך, ולכן אפשר לבדוק אותה לבד ולהשתמש בה שוב. `digital_root` רק חוזרת על הקריאה כל עוד יש יותר מספרה אחת. עבור `0` עד `9` הלולאה לא רצה והמספר מוחזר כמו שהוא.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "`sum_digits` נכונה: צבירת `n % 10` וקידום `n //= 10`",
+     "points": 4
+    },
+    {
+     "text": "`sum_digits` מחזירה ולא מדפיסה",
+     "points": 2
+    },
+    {
+     "text": "`digital_root` משתמשת ב-`sum_digits` בלולאה עם תנאי עצירה `n >= 10`",
+     "points": 3
+    },
+    {
+     "text": "מקרי קצה: ספרה בודדת ו-0",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "`print` במקום `return` ב-`sum_digits` שובר את `digital_root`.",
+    "צמצום אחד בלבד (`if` במקום `while`).",
+    "שכפול קוד סכום הספרות בתוך `digital_root` במקום לקרוא לפונקציה."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה פעמים תיקרא `sum_digits` במהלך `digital_root(9875)`?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "$9875 \\to 29 \\to 11 \\to 2$: שלוש קריאות. אחרי הקריאה השלישית `n` הוא 2, והתנאי `n >= 10` נכשל."
+    },
+    {
+     "type": "choice",
+     "prompt": "סטודנט כתב את `sum_digits` עם `print` במקום `return`. מה ידפיס הקוד הבא?\n```python\ndef sum_digits(n):\n    s = 0\n    while n > 0:\n        s += n % 10\n        n //= 10\n    print(s)\n\nx = sum_digits(29)\nprint(x)\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`11`\n`11`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`11`\n`None`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`29`\n`None`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`11`"
+      }
+     ],
+     "correctId": "b",
+     "explain": "הפונקציה מדפיסה `11` אבל מחזירה `None`. לכן `digital_root` שמשתמשת בה הייתה מקבלת `None` ונופלת. פונקציה שאחרים קוראים לה חייבת **להחזיר** את התוצאה."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את תנאי הלולאה ב-`digital_root`.",
+     "lines": [
+      "def sum_digits(n):",
+      "    s = 0",
+      "    while n > 0:",
+      "        s += n % 10",
+      "        n //= 10",
+      "    return s",
+      "def digital_root(n):",
+      "___",
+      "        n = sum_digits(n)",
+      "    return n"
+     ],
+     "blankIndex": 7,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "    while n > 10:"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "    while n >= 10:"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "    while n >= 100:"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "    if n >= 10:"
+      }
+     ],
+     "correctId": "b",
+     "code": true,
+     "explain": "ממשיכים כל עוד יש יותר מספרה אחת, כלומר $n\\ge 10$. עם `> 10` המספר 10 עצמו לא מצטמצם ל-1. `if` מבצע צמצום אחד בלבד (9875 נותן 29). `>= 100` עוצר על מספר דו-ספרתי."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 21,
+   "kind": "code",
+   "topic": "functions_debugging",
+   "question": "כתבו פונקציה `compress(s)` שמקבלת מחרוזת ומחזירה את **דחיסת הרצפים** שלה: כל רצף של תו זהה מוחלף בתו ואחריו אורך הרצף.\n\n- `compress(\"aaabcc\")` מחזירה `\"a3b1c2\"`\n- `compress(\"abab\")` מחזירה `\"a1b1a1b1\"`\n- `compress(\"\")` מחזירה `\"\"`",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef compress(s):\n    if s == \"\":\n        return \"\"\n    out = \"\"\n    count = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            count += 1\n        else:\n            out += s[i - 1] + str(count)\n            count = 1\n    out += s[-1] + str(count)\n    return out\n```\nסופרים את אורך הרצף הנוכחי. כשהתו משתנה, כותבים את הרצף שנגמר (התו הקודם ומונה) ומתחילים מונה חדש מ-1. אחרי הלולאה כותבים את הרצף האחרון, שלא נסגר בתוכה. המחרוזת הריקה מטופלת בנפרד, כי `s[-1]` עליה היה נכשל.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "ספירת רצף והשוואה לתו הקודם",
+     "points": 4
+    },
+    {
+     "text": "כתיבת רצף שנגמר עם `str(count)` ואיפוס ל-1",
+     "points": 4
+    },
+    {
+     "text": "כתיבת הרצף האחרון אחרי הלולאה",
+     "points": 3
+    },
+    {
+     "text": "טיפול במחרוזת ריקה",
+     "points": 2
+    },
+    {
+     "text": "הפונקציה מחזירה ולא מדפיסה",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "שכחת הרצף האחרון אחרי הלולאה.",
+    "איפוס המונה ל-0 במקום ל-1.",
+    "`s[-1]` על מחרוזת ריקה זורק `IndexError`."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "כלי AI כתב גרסה ששוכחת את השורה שאחרי הלולאה. מה ידפיס הקוד הבא?\n```python\ndef compress(s):\n    if s == \"\":\n        return \"\"\n    out = \"\"\n    count = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            count += 1\n        else:\n            out += s[i - 1] + str(count)\n            count = 1\n    return out\n\nprint(compress(\"aaabcc\"))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`a2b1c1`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`a3b1c`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`a3b1c2`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`a3b1`"
+      }
+     ],
+     "correctId": "d",
+     "explain": "רצף נכתב ל-`out` רק כשהוא **נגמר**, כלומר כשמגיעים לתו שונה. הרצף האחרון (`cc`) לא נגמר בתוך הלולאה, ולכן בלי השורה שאחרי הלולאה הוא הולך לאיבוד."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה פעמים יתבצע ענף ה-`else` בקריאה `compress(\"aaabcc\")`?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "ה-`else` רץ בכל מעבר בין רצפים: `a`←`b` ו-`b`←`c`, כלומר פעמיים. הרצף השלישי נכתב אחרי הלולאה."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את השורה שכותבת רצף שנגמר.",
+     "lines": [
+      "def compress(s):",
+      "    if s == \"\":",
+      "        return \"\"",
+      "    out = \"\"",
+      "    count = 1",
+      "    for i in range(1, len(s)):",
+      "        if s[i] == s[i - 1]:",
+      "            count += 1",
+      "        else:",
+      "___",
+      "            count = 1",
+      "    out += s[-1] + str(count)",
+      "    return out"
+     ],
+     "blankIndex": 9,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "            out += s[i] + str(count)"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "            out += str(count) + s[i - 1]"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "            out += s[i - 1] + str(count)"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "            out += s[i - 1] + count"
+      }
+     ],
+     "correctId": "c",
+     "code": true,
+     "explain": "הרצף שנגמר הוא של התו **הקודם** (`s[i - 1]`); `s[i]` כבר שייך לרצף החדש. צריך `str(count)` כי חיבור מחרוזת למספר הוא `TypeError`, והפורמט הוא תו ואחריו המספר."
+    },
+    {
+     "type": "findbug",
+     "prompt": "בגרסה הבאה `compress(\"aaabcc\")` מחזירה `a3b0c1`. איזו שורה שגויה?",
+     "lines": [
+      "def compress(s):",
+      "    if s == \"\":",
+      "        return \"\"",
+      "    out = \"\"",
+      "    count = 1",
+      "    for i in range(1, len(s)):",
+      "        if s[i] == s[i - 1]:",
+      "            count += 1",
+      "        else:",
+      "            out += s[i - 1] + str(count)",
+      "            count = 0",
+      "    out += s[-1] + str(count)",
+      "    return out"
+     ],
+     "bugIndex": 10,
+     "code": true,
+     "explain": "כשמתחיל רצף חדש, התו `s[i]` הוא כבר המופע הראשון שלו, ולכן המונה צריך להתחיל ב-1. אתחול ל-0 מחסיר אחד מכל רצף חוץ מהראשון."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 14
+  },
+  {
+   "num": 22,
+   "kind": "code",
+   "topic": "functions_debugging",
+   "question": "כתבו פונקציה `reverse_num(n)` לפי החוזה:\n- **תנאי קדם:** `n` שלם, $n\\ge 0$.\n- **תנאי אחר:** מחזירה את המספר שספרותיו בסדר הפוך (כמספר, בלי אפסים מובילים). למשל `reverse_num(123)` מחזירה `321`, ו-`reverse_num(120)` מחזירה `21`.\n\nאין להמיר את המספר למחרוזת.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef reverse_num(n):\n    rev = 0\n    while n > 0:\n        rev = rev * 10 + n % 10\n        n = n // 10\n    return rev\n```\nבכל סיבוב לוקחים את ספרת האחדות (`n % 10`), מזיזים את `rev` מקום אחד שמאלה (כפל ב-10) ומוסיפים אותה. עבור `0` הלולאה לא רצה ומוחזר `0`, כנדרש. אפסים בסוף המספר המקורי הופכים לאפסים מובילים ונעלמים מעצמם.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "אתחול `rev = 0`",
+     "points": 2
+    },
+    {
+     "text": "`rev = rev * 10 + n % 10`",
+     "points": 4
+    },
+    {
+     "text": "קידום `n = n // 10` ותנאי עצירה",
+     "points": 3
+    },
+    {
+     "text": "החזרה (לא הדפסה) ומקרה 0",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "`n / 10` במקום `n // 10` יוצר `float` ולולאה ארוכה מאוד.",
+    "אתחול `rev = 1`.",
+    "הדפסה של הספרות במקום בניית מספר."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה ערכו של `rev` אחרי **שני** סיבובים של הלולאה בקריאה `reverse_num(4567)`?",
+     "answer": 76,
+     "tol": 0,
+     "explain": "סיבוב 1: `rev = 7`, `n = 456`. סיבוב 2: `rev = 70 + 6 = 76`, `n = 45`."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הקוד הבא?\n```python\ndef reverse_num(n):\n    rev = 0\n    while n > 0:\n        rev = rev * 10 + n % 10\n        n = n // 10\n    return rev\n\nprint(reverse_num(reverse_num(120)))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`210`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`21`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`12`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`120`"
+      }
+     ],
+     "correctId": "c",
+     "explain": "`reverse_num(120)` מחזירה `21` (האפס המוביל `021` נעלם, כי זה מספר). היפוך של `21` הוא `12`. לכן היפוך פעמיים לא תמיד מחזיר את המספר המקורי."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את שורות הפונקציה.",
+     "lines": [
+      "def reverse_num(n):",
+      "    rev = 0",
+      "    while n > 0:",
+      "        rev = rev * 10 + n % 10",
+      "        n = n // 10",
+      "    return rev"
+     ],
+     "code": true,
+     "explain": "אתחול `rev`, לולאה עם תנאי עצירה, הזזת `rev` שמאלה והוספת ספרת האחדות, קיצוץ `n`, ואז החזרה."
+    },
+    {
+     "type": "findbug",
+     "prompt": "בגרסה הבאה `reverse_num(123)` מחזירה `1321`. איזו שורה שגויה?",
+     "lines": [
+      "def reverse_num(n):",
+      "    rev = 1",
+      "    while n > 0:",
+      "        rev = rev * 10 + n % 10",
+      "        n = n // 10",
+      "    return rev"
+     ],
+     "bugIndex": 1,
+     "code": true,
+     "explain": "ערך התחלתי שגוי: `rev` צריך להתחיל מ-0 (סכום ריק). עם 1 הספרה \"1\" נשארת בהתחלה ומוזזת שמאלה עם כל סיבוב."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  }
+ ]
+}

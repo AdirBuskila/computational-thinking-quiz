@@ -1,0 +1,389 @@
+{
+ "SAMP-06-Q1": [
+  {
+   "type": "stdout",
+   "code": "for i in range(2, 11, 3):\n    print(i, end=\" \")",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q2": [
+  {
+   "type": "stdout",
+   "code": "for i in range(5, -1, -2):\n    print(i, end=\" \")",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q3": [
+  {
+   "type": "stdout",
+   "code": "print(len(range(10, 0, -2)), len(range(3, 3)), len(range(0, 10, 4)))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q4": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "for r in ['range(5, 1)', 'range(5, 1, -1)', 'range(1, 5)', 'range(-3, 0)']:\n    if len(eval(r)) == 0:\n        print('`for i in ' + r + ':`')",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-06-Q5": [
+  {
+   "type": "stdout",
+   "code": "s = \"banana\"\ncount = 0\nfor ch in s:\n    if ch == \"a\":\n        count += 1\nprint(count, s.count(\"an\"), s.count(\"ana\"))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q6": [
+  {
+   "type": "stdout",
+   "code": "s = \"abc\"\nr = \"\"\nt = \"\"\nfor ch in s:\n    r = ch + r\n    t = t + ch * 2\nprint(r, t)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q7": [
+  {
+   "type": "stdout",
+   "code": "s = \"computer\"\nprint(s[1:4], s[-3:], s[::2])",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q8": [
+  {
+   "type": "stdout",
+   "code": "s = \"python\"\nprint(s[::-1], s[4:1:-1], s[-1])",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q9": [
+  {
+   "type": "stdout",
+   "code": "s = \"Hello World\"\nprint(s.find(\"o\"), s.find(\"z\"))\nprint(s.replace(\"l\", \"L\"))\nprint(s.count(\"l\"), \"W\" in s, \"w\" in s)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q10": [
+  {
+   "type": "stdout",
+   "code": "s = \"cat\"\ns[0] = \"b\"\nprint(s)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q11": [
+  {
+   "type": "stdout",
+   "code": "s = \"Mix\"\nt = s.upper()\ns.lower()\nprint(s, t)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q12": [
+  {
+   "type": "stdout",
+   "code": "for i in range(1, 4):\n    line = \"\"\n    for j in range(i):\n        line += \"*\"\n    print(line)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q13": [
+  {
+   "type": "stdout",
+   "code": "count = 0\nfor i in range(4):\n    for j in range(i, 4):\n        count += 1\nprint(count)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q14": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "CANDS = [('`total` שווה לסכום הספרות של `s[:i]`', 'total == sum(int(d) for d in s[:i])'), ('`total` שווה לסכום הספרות של `s[:i + 1]`', 'total == sum(int(d) for d in s[:i + 1])'), ('`total` שווה לסכום כל הספרות של `s`', 'total == sum(int(d) for d in s)'), ('`total` שווה ל-`i`', 'total == i')]\nfor text, e in CANDS:\n    ok = True\n    for s in ['31415', '', '7', '909']:\n        total = 0\n        for i in range(len(s)):\n            if not eval(e):\n                ok = False\n            total += int(s[i])\n    if ok:\n        print(text)",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-06-Q15": [
+  {
+   "type": "stdout",
+   "code": "s = \"a\"\nprint(s[-1] + s[1:] + s[::-1])\nprint(len(s[1:]), len(s[5:]))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q16": [
+  {
+   "type": "stdout",
+   "code": "digits = \"3172946\"\nk = 3\nbest = 0\nfor i in range(len(digits) - k + 1):\n    w = digits[i:i + k]\n    total = int(w[0]) + int(w[1]) + int(w[2])\n    if total > best:\n        best = total\nprint(best)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q17": [
+  {
+   "type": "findbug",
+   "code": "digits = \"3172946\"\nk = 3\nbest = 0\nfor i in range(len(digits) - k):\n    total = 0\n    for j in range(i, i + k):\n        total += int(digits[j])\n    if total > best:\n        best = total\nprint(best)",
+   "line": 4,
+   "fix": "for i in range(len(digits) - k + 1):",
+   "tests": "assert best == 19",
+   "target": "answer"
+  }
+ ],
+ "SAMP-06-Q18": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert is_palindrome(\"abba\")\nassert is_palindrome(\"racecar\")\nassert not is_palindrome(\"abca\")\nassert is_palindrome(\"\")\nassert is_palindrome(\"x\")\nassert not is_palindrome(\"ab\")",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "s = \"racecar\"\nc = 0\nfor i in range(len(s) // 2):\n    c += 1\nprint(c)",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def is_palindrome(s):",
+    "    for i in range(len(s) // 2):",
+    "___",
+    "            return False",
+    "    return True"
+   ],
+   "blank": 2,
+   "right": "        if s[i] != s[len(s) - 1 - i]:",
+   "wrong": [
+    "        if s[i] != s[len(s) - i]:",
+    "        if s[i] == s[len(s) - 1 - i]:",
+    "        if s[i] != s[i + 1]:"
+   ],
+   "tests": "assert is_palindrome(\"abba\")\nassert is_palindrome(\"racecar\")\nassert not is_palindrome(\"abca\")\nassert is_palindrome(\"\")\nassert is_palindrome(\"x\")\nassert not is_palindrome(\"ab\")",
+   "target": "step:1"
+  },
+  {
+   "type": "stdout",
+   "code": "def is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n    return True\n\nprint(is_palindrome(\"Abba\"), is_palindrome(\"abba\"), is_palindrome(\"\"))",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:2"
+  },
+  {
+   "type": "findbug",
+   "code": "def is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n        return True",
+   "line": 5,
+   "fix": "    return True",
+   "tests": "assert is_palindrome(\"abba\")\nassert is_palindrome(\"racecar\")\nassert not is_palindrome(\"abca\")\nassert is_palindrome(\"\")\nassert is_palindrome(\"x\")\nassert not is_palindrome(\"ab\")",
+   "target": "step:3"
+  }
+ ],
+ "SAMP-06-Q19": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert count_vowels(\"Apple\") == 2\nassert count_vowels(\"\") == 0\nassert count_vowels(\"rhythm\") == 0\nassert count_vowels(\"EDUCATION\") == 5",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "s = \"Banana Split\"\ncount = 0\nfor ch in s:\n    if ch in \"aeiou\":\n        count += 1\nprint(count)",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:0"
+  },
+  {
+   "type": "findbug",
+   "code": "def count_vowels(s):\n    count = 0\n    for ch in s:\n        if ch in \"aeiou\":\n            count += 1\n    return count",
+   "line": 4,
+   "fix": "        if ch.lower() in \"aeiou\":",
+   "tests": "assert count_vowels(\"Apple\") == 2\nassert count_vowels(\"\") == 0\nassert count_vowels(\"rhythm\") == 0\nassert count_vowels(\"EDUCATION\") == 5",
+   "target": "step:1"
+  },
+  {
+   "type": "stdout",
+   "code": "s = \"EDUCATION\"\ncount = 0\nfor ch in s:\n    if ch.lower() in \"aeiou\":\n        count += 1\nprint(count)",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:2"
+  }
+ ],
+ "SAMP-06-Q20": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert longest_run(\"\") == 0\nassert longest_run(\"a\") == 1\nassert longest_run(\"aabbb\") == 3\nassert longest_run(\"abb\") == 2\nassert longest_run(\"abab\") == 1\nassert longest_run(\"aaab\") == 3\nassert longest_run(\"abbb\") == 3",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "def longest_run(s):\n    if s == \"\":\n        return 0\n    best = 1\n    cur = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            cur += 1\n        else:\n            cur = 1\n        if cur > best:\n            best = cur\n    return best\n\nprint(longest_run(\"xxyyyyxx\"), longest_run(\"abcd\"))",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:0"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def longest_run(s):",
+    "    if s == \"\":",
+    "        return 0",
+    "    best = 1",
+    "    cur = 1",
+    "    for i in range(1, len(s)):",
+    "        if s[i] == s[i - 1]:",
+    "            cur += 1",
+    "        else:",
+    "___",
+    "        if cur > best:",
+    "            best = cur",
+    "    return best"
+   ],
+   "blank": 9,
+   "right": "            cur = 1",
+   "wrong": [
+    "            cur = 0",
+    "            best = 1",
+    "            cur += 1"
+   ],
+   "tests": "assert longest_run(\"\") == 0\nassert longest_run(\"a\") == 1\nassert longest_run(\"aabbb\") == 3\nassert longest_run(\"abb\") == 2\nassert longest_run(\"abab\") == 1\nassert longest_run(\"aaab\") == 3",
+   "target": "step:1"
+  },
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "def longest(t):\n    m = 0\n    for a in range(len(t)):\n        for b in range(a, len(t)):\n            if t[a:b + 1] == t[a] * (b - a + 1) and b - a + 1 > m:\n                m = b - a + 1\n    return m\nCANDS = [\n    (\"`cur` הוא אורך הרצף שמסתיים ב-`s[i - 1]`, ו-`best` הוא הרצף הארוך ביותר ב-`s[:i]`\",\n     \"cur == run_end(s, i - 1) and best == longest(s[:i])\"),\n    (\"`cur` הוא אורך הרצף שמסתיים ב-`s[i]`, ו-`best` הוא הרצף הארוך ביותר ב-`s[:i + 1]`\",\n     \"cur == run_end(s, i) and best == longest(s[:i + 1])\"),\n    (\"`cur` ו-`best` תמיד שווים\", \"cur == best\"),\n    (\"`best` הוא הרצף הארוך ביותר בכל המחרוזת `s`\", \"best == longest(s)\"),\n]\ndef run_end(t, j):\n    n = 1\n    while j - n >= 0 and t[j - n] == t[j]:\n        n += 1\n    return n\nfor text, e in CANDS:\n    ok = True\n    for s in [\"aabbb\", \"abab\", \"aaab\", \"xxyyyyxx\", \"baa\"]:\n        best = 1\n        cur = 1\n        for i in range(1, len(s)):\n            if not eval(e):\n                ok = False\n            if s[i] == s[i - 1]:\n                cur += 1\n            else:\n                cur = 1\n            if cur > best:\n                best = cur\n    if ok:\n        print(text)",
+   "target": "step:2"
+  }
+ ],
+ "SAMP-06-Q21": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert max_window_sum(\"3172946\", 3) == 19\nassert max_window_sum(\"90001\", 2) == 9\nassert max_window_sum(\"5\", 1) == 5\nassert max_window_sum(\"12345\", 5) == 15\nassert max_window_sum(\"1119\", 2) == 10",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "def max_window_sum(digits, k):\n    total = 0\n    for i in range(k):\n        total += int(digits[i])\n    best = total\n    for i in range(k, len(digits)):\n        total = total + int(digits[i]) - int(digits[i - k])\n        if total > best:\n            best = total\n    return best\n\nprint(max_window_sum(\"40817263\", 3))",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "digits, k = \"40817263\", 3\ntotal = 0\nfor i in range(k):\n    total += int(digits[i])\ni = k\ntotal = total + int(digits[i]) - int(digits[i - k])\nprint(\"`\" + str(total) + \"`\")",
+   "target": "step:1"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def max_window_sum(digits, k):",
+    "    total = 0",
+    "    for i in range(k):",
+    "        total += int(digits[i])",
+    "    best = total",
+    "    for i in range(k, len(digits)):",
+    "___",
+    "        if total > best:",
+    "            best = total",
+    "    return best"
+   ],
+   "blank": 6,
+   "right": "        total = total + int(digits[i]) - int(digits[i - k])",
+   "wrong": [
+    "        total = total + int(digits[i]) - int(digits[i - k + 1])",
+    "        total = total + int(digits[i]) - int(digits[i - 1])",
+    "        total = total + int(digits[i])"
+   ],
+   "tests": "assert max_window_sum(\"3172946\", 3) == 19\nassert max_window_sum(\"90001\", 2) == 9\nassert max_window_sum(\"5\", 1) == 5\nassert max_window_sum(\"12345\", 5) == 15\nassert max_window_sum(\"1119\", 2) == 10",
+   "target": "step:2"
+  },
+  {
+   "type": "stdout",
+   "code": "n, k = 1000, 50\nprint(k + 2 * (n - k))",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:3"
+  }
+ ],
+ "SAMP-06-Q22": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert count_overlapping(\"aaaa\", \"aa\") == 3\nassert count_overlapping(\"banana\", \"ana\") == 2\nassert count_overlapping(\"abc\", \"abcd\") == 0\nassert count_overlapping(\"abab\", \"ab\") == 2\nassert count_overlapping(\"xyz\", \"z\") == 1",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "def count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i + len(sub)] == sub:\n            count += 1\n    return count\n\nprint(\"aaaa\".count(\"aa\"), count_overlapping(\"aaaa\", \"aa\"))",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "s, sub = \"mississippi\", \"issi\"\nprint(len(range(len(s) - len(sub) + 1)))",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:1"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def count_overlapping(s, sub):",
+    "    count = 0",
+    "___",
+    "        if s[i:i + len(sub)] == sub:",
+    "            count += 1",
+    "    return count"
+   ],
+   "blank": 2,
+   "right": "    for i in range(len(s) - len(sub) + 1):",
+   "wrong": [
+    "    for i in range(len(s) - len(sub)):",
+    "    for i in range(len(sub)):",
+    "    for i in range(1, len(s) - len(sub) + 1):"
+   ],
+   "tests": "assert count_overlapping(\"aaaa\", \"aa\") == 3\nassert count_overlapping(\"banana\", \"ana\") == 2\nassert count_overlapping(\"abc\", \"abcd\") == 0\nassert count_overlapping(\"abab\", \"ab\") == 2\nassert count_overlapping(\"xyz\", \"z\") == 1",
+   "target": "step:2"
+  },
+  {
+   "type": "findbug",
+   "code": "def count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i + len(sub) - 1] == sub:\n            count += 1\n    return count",
+   "line": 4,
+   "fix": "        if s[i:i + len(sub)] == sub:",
+   "tests": "assert count_overlapping(\"aaaa\", \"aa\") == 3\nassert count_overlapping(\"banana\", \"ana\") == 2\nassert count_overlapping(\"abc\", \"abcd\") == 0\nassert count_overlapping(\"abab\", \"ab\") == 2\nassert count_overlapping(\"xyz\", \"z\") == 1",
+   "target": "step:3"
+  }
+ ]
+}

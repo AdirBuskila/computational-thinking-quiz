@@ -1,0 +1,1143 @@
+{
+ "examCode": "SAMP-06",
+ "examLabel": "סט מקורי בסגנון מבחן · שבוע 6: לולאת for, range ומחרוזות",
+ "year": 2026,
+ "sourceFile": "original (AI-authored, no past exams exist for this course)",
+ "questions": [
+  {
+   "num": 1,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\nfor i in range(2, 11, 3):\n    print(i, end=\" \")\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`2 5 8 10`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`3 6 9`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`2 5 8 11`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`2 5 8`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "`range(a, b, step)` מתחיל ב-`a`, מתקדם ב-`step`, ועוצר **לפני** `b`. לכן 2, 5, 8; הערך הבא, 11, כבר אינו קטן מ-11. מי שבחר רשימה שמסתיימת ב-11 כלל את הגבול העליון, ו-`3 6 9` מתחיל מ-`step` במקום מ-`a`."
+  },
+  {
+   "num": 2,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\nfor i in range(5, -1, -2):\n    print(i, end=\" \")\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`5 3 1`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`5 3 1 -1`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`4 2 0`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`5 3`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "צעד שלילי סופר אחורה, ושוב הגבול `-1` **לא נכלל**: מתחילים ב-5, יורדים ב-2, ועוצרים לפני שמגיעים ל-`-1` או עוברים אותו. מתקבל `5 3 1`. מי שבחר רשימה שמסתיימת ב-`-1` כלל את הגבול, ו-`4 2 0` התחיל מ-4 כאילו ההתחלה לא נכללת."
+  },
+  {
+   "num": 3,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\nprint(len(range(10, 0, -2)), len(range(3, 3)), len(range(0, 10, 4)))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`5 0 3`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`5 1 3`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`5 0 2`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`6 1 3`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "`range(10, 0, -2)` הוא `10, 8, 6, 4, 2` (בלי 0): 5 איברים. `range(3, 3)` ריק, כי ההתחלה כבר אינה קטנה מהסוף: 0. `range(0, 10, 4)` הוא `0, 4, 8`: 3 איברים. מי שבחר `6 1 3` כלל את הגבולות, ומי שבחר `5 0 2` שכח שההתחלה 0 נספרת."
+  },
+  {
+   "num": 4,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "איזו מהלולאות הבאות **לא תבצע אף סיבוב**? (בכל אחת הגוף הוא `print(i)`)",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`for i in range(5, 1, -1):`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`for i in range(-3, 0):`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`for i in range(1, 5):`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`for i in range(5, 1):`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "בלי צעד, `range` סופר קדימה בצעד 1, ומ-5 אי אפשר להגיע קדימה ל-1: הטווח ריק והלולאה לא רצה. `range(5, 1, -1)` סופר אחורה ונותן `5, 4, 3, 2`. `range(1, 5)` נותן `1, 2, 3, 4`. `range(-3, 0)` נותן `-3, -2, -1`: התחלה שלילית אינה בעיה כל עוד היא קטנה מהסוף."
+  },
+  {
+   "num": 5,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\ns = \"banana\"\ncount = 0\nfor ch in s:\n    if ch == \"a\":\n        count += 1\nprint(count, s.count(\"an\"), s.count(\"ana\"))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`2 2 1`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`3 2 1`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`3 2 2`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`3 3 1`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "הלולאה סופרת את האותיות `a`: יש שלוש. `s.count(\"an\")` סופר מופעים של תת-המחרוזת: `b` `an` `an` `a`, כלומר 2. `s.count(\"ana\")` סופר מופעים **שאינם חופפים**: אחרי שנמצא `ana` במקומות 1 עד 3, החיפוש ממשיך ממקום 4, ושם נשאר רק `na`. לכן 1, אף ש-`ana` מופיע פעמיים אם מרשים חפיפה. מי שבחר `3 2 2` ספר מופעים חופפים."
+  },
+  {
+   "num": 6,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\ns = \"abc\"\nr = \"\"\nt = \"\"\nfor ch in s:\n    r = ch + r\n    t = t + ch * 2\nprint(r, t)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`abc aabbcc`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`cba ccbbaa`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`cba aabbcc`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`cba abcabc`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "`r = ch + r` מצמיד כל תו **משמאל** למה שנבנה עד כה, ולכן המחרוזת מתהפכת: `a`, `ba`, `cba`. `t = t + ch * 2` מצמיד מימין את התו פעמיים (`*` על מחרוזת היא חזרה): `aa`, `aabb`, `aabbcc`. מי שבחר `abc` עבור `r` בלבל בין `ch + r` ל-`r + ch`, ומי שבחר `abcabc` חשב ש-`ch * 2` חוזר על כל המחרוזת."
+  },
+  {
+   "num": 7,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\ns = \"computer\"\nprint(s[1:4], s[-3:], s[::2])\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`omp ute cmue`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`ompu ter cmue`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`omp ter cmue`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`omp ter optr`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "האינדקסים: `c=0 o=1 m=2 p=3 u=4 t=5 e=6 r=7`. `s[1:4]` לוקח את 1, 2, 3 (בלי 4): `omp`. `s[-3:]` לוקח את שלושת התווים האחרונים: `ter`. `s[::2]` לוקח כל תו שני מההתחלה: אינדקסים 0, 2, 4, 6, כלומר `cmue`. מי שבחר `ompu` כלל את הגבול העליון, ו-`optr` התחיל מאינדקס 1 במקום 0."
+  },
+  {
+   "num": 8,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\ns = \"python\"\nprint(s[::-1], s[4:1:-1], s[-1])\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`nohtyp oht n`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`nohtyp oht p`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`nohtyp ohty n`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`nohtyp hty n`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "`s[::-1]` הופך את כל המחרוזת: `nohtyp`. `s[4:1:-1]` מתחיל באינדקס 4 (`o`) והולך אחורה עד לפני אינדקס 1: אינדקסים 4, 3, 2, כלומר `oht`. `s[-1]` הוא התו האחרון, `n`. מי שבחר `hty` הניח שהחיתוך לוקח את 1 עד 4 ואז הופך, ומי שבחר `p` עבור `s[-1]` חשב שאינדקס שלילי סופר מההתחלה."
+  },
+  {
+   "num": 9,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\ns = \"Hello World\"\nprint(s.find(\"o\"), s.find(\"z\"))\nprint(s.replace(\"l\", \"L\"))\nprint(s.count(\"l\"), \"W\" in s, \"w\" in s)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`5 -1`\n`HeLLo WorLd`\n`3 True False`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`4 -1`\n`HeLlo World`\n`3 True False`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`4 -1`\n`HeLLo WorLd`\n`3 True True`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`4 -1`\n`HeLLo WorLd`\n`3 True False`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "`find` מחזירה את האינדקס של המופע **הראשון** (האינדקסים מתחילים ב-0, ולכן `o` הראשון הוא באינדקס 4), ו-`-1` כשאין מופע. `replace` בלי מספר שלישי מחליפה **את כל** המופעים: `HeLLo WorLd`. `count(\"l\")` הוא 3, ו-`in` רגיש לאותיות גדולות וקטנות: `\"W\" in s` אמת אבל `\"w\" in s` שקר. מי שבחר 5 ספר מ-1, ומי שבחר `HeLlo World` חשב ש-`replace` מחליפה רק מופע אחד."
+  },
+  {
+   "num": 10,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\ns = \"cat\"\ns[0] = \"b\"\nprint(s)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`cat`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שגיאה: `IndexError`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "שגיאה: `TypeError`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`bat`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "מחרוזות בפייתון הן **בלתי ניתנות לשינוי** (immutable): אי אפשר להציב לתו בודד, והשורה `s[0] = \"b\"` מעלה `TypeError` לפני שמשהו מודפס. כדי לקבל `bat` בונים מחרוזת חדשה: `s = \"b\" + s[1:]`. `IndexError` היה מתקבל רק באינדקס שמחוץ לטווח, ו-0 הוא אינדקס חוקי."
+  },
+  {
+   "num": 11,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\ns = \"Mix\"\nt = s.upper()\ns.lower()\nprint(s, t)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`mix MIX`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`MIX MIX`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`Mix Mix`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`Mix MIX`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "מתודות של מחרוזת **לא משנות** את המחרוזת: הן מחזירות מחרוזת חדשה. `t` מקבל את `MIX`. בשורה `s.lower()` התוצאה החדשה לא נשמרת בשום משתנה, ולכן היא אובדת ו-`s` נשאר `Mix`. מי שבחר `mix` עבור `s` חשב ש-`lower()` משנה את `s` במקום; כדי לשנות צריך `s = s.lower()`."
+  },
+  {
+   "num": 12,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\nfor i in range(1, 4):\n    line = \"\"\n    for j in range(i):\n        line += \"*\"\n    print(line)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`**`\n`***`\n`****`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`***`\n`***`\n`***`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`*`\n`**`\n`***`\n`****`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`*`\n`**`\n`***`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "הלולאה החיצונית רצה עבור `i = 1, 2, 3`. הפנימית רצה `i` פעמים, ולכן בכל שורה יש `i` כוכביות: 1, 2, 3. `line` מאופס בתחילת כל שורה, כי הוא מוגדר **בתוך** הלולאה החיצונית. מי שבחר ארבע שורות חשב ש-`range(1, 4)` כולל את 4, ומי שבחר שלוש שורות של `***` הניח שהפנימית רצה תמיד 3 פעמים."
+  },
+  {
+   "num": 13,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\ncount = 0\nfor i in range(4):\n    for j in range(i, 4):\n        count += 1\nprint(count)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`10`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`4`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`6`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`16`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "הלולאה הפנימית מתחילה ב-`i`, ולכן מספר הסיבובים שלה הוא `4 - i`: עבור `i = 0, 1, 2, 3` זה $4+3+2+1=10$. מי שבחר 16 הניח שהפנימית רצה תמיד 4 פעמים ($4\\cdot 4$), ו-6 הוא מספר הזוגות עם `i < j` בלבד (בלי `j == i`)."
+  },
+  {
+   "num": 14,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה נכון לגבי הערך של `total` בנקודה המסומנת, **בתחילת כל סיבוב**?\n```python\ns = \"31415\"\ntotal = 0\nfor i in range(len(s)):\n    # <-- here\n    total += int(s[i])\nprint(total)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`total` שווה ל-`i`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`total` שווה לסכום הספרות של `s[:i + 1]`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`total` שווה לסכום כל הספרות של `s`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`total` שווה לסכום הספרות של `s[:i]`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "זו **שמורת לולאה** (invariant): טענה שנכונה בכל פעם שמגיעים לתחילת הסיבוב. בסיבוב עם אינדקס `i` כבר נוספו הספרות באינדקסים `0` עד `i - 1`, כלומר בדיוק `s[:i]` (בפעם הראשונה `s[:0]` ריק והסכום 0, ואכן `total = 0`). `s[:i + 1]` כולל גם את הספרה שעוד לא נוספה, וזה נכון רק **אחרי** השורה `total += ...`. סכום כל הספרות נכון רק בסוף, ו-`total == i` נכון רק במקרה בסיבוב הראשון. מהשמורה נובע מיד שבסוף (`i == len(s)`) `total` הוא סכום כל הספרות."
+  },
+  {
+   "num": 15,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\ns = \"a\"\nprint(s[-1] + s[1:] + s[::-1])\nprint(len(s[1:]), len(s[5:]))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`a`\n`0 0`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`aa`\n`0 1`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`aa`\n`0 0`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שגיאה: `IndexError`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "במחרוזת בת תו אחד, `s[-1]` הוא `a`, `s[1:]` היא המחרוזת **הריקה** ו-`s[::-1]` הוא שוב `a`: יחד `aa`. חיתוך (slice) לעולם לא מעלה שגיאה, גם כשהגבולות מחוץ לטווח: `s[5:]` פשוט ריק, באורך 0. מי שבחר `IndexError` בלבל בין חיתוך לגישה לתו בודד: `s[5]` כן היה מעלה `IndexError`."
+  },
+  {
+   "num": 16,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndigits = \"3172946\"\nk = 3\nbest = 0\nfor i in range(len(digits) - k + 1):\n    w = digits[i:i + k]\n    total = int(w[0]) + int(w[1]) + int(w[2])\n    if total > best:\n        best = total\nprint(best)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`18`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`946`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`19`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`15`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "**חלון מחליק** בגודל 3 עובר על כל רצף של 3 ספרות סמוכות: `317`=11, `172`=10, `729`=18, `294`=15, `946`=19. יש `len(digits) - k + 1 = 5` חלונות, והמקסימום 19. מי שבחר 18 השתמש ב-`range(len(digits) - k)` ופספס את החלון האחרון, ו-`946` הוא החלון עצמו ולא הסכום שלו."
+  },
+  {
+   "num": 17,
+   "kind": "mcq",
+   "topic": "for_strings",
+   "question": "כלי AI כתב את הקוד הבא כדי למצוא את הסכום הגדול ביותר של 3 ספרות סמוכות (התשובה צריכה להיות 19). בקוד יש באג אחד. באיזו שורה הוא נמצא?\n```python\n 1  digits = \"3172946\"\n 2  k = 3\n 3  best = 0\n 4  for i in range(len(digits) - k):\n 5      total = 0\n 6      for j in range(i, i + k):\n 7          total += int(digits[j])\n 8      if total > best:\n 9          best = total\n10  print(best)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "שורה 3"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שורה 8"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "שורה 4"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שורה 6"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "החלון האחרון מתחיל באינדקס `len(digits) - k` (כאן 4, החלון `946`), ו-`range(len(digits) - k)` עוצר **לפני** 4. לכן הקוד מדפיס 18 במקום 19. התיקון: `range(len(digits) - k + 1)`. שורה 6 נכונה: `range(i, i + k)` עובר בדיוק על `k` הספרות של החלון. שורה 3 מאתחלת ל-0, וזה בסדר כי סכום ספרות אינו שלילי, ושורה 8 היא עדכון מקסימום רגיל. off-by-one בגבול של `range` הוא הבאג הנפוץ ביותר בקוד של חלון."
+  },
+  {
+   "num": 18,
+   "kind": "code",
+   "topic": "for_strings",
+   "question": "כתבו פונקציה `is_palindrome(s)` שמחזירה `True` אם המחרוזת `s` נקראת אותו דבר משני הכיוונים, ו-`False` אחרת. השתמשו בלולאת `for` שמשווה תווים נגדיים (בלי `s[::-1]`). מחרוזת ריקה ומחרוזת בת תו אחד הן פלינדרום.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n    return True\n```\nמשווים את התו ה-`i` מההתחלה לתו ה-`i` מהסוף. מספיק לעבור על החצי הראשון. ברגע שנמצא זוג שונה אפשר להחזיר `False`; רק אחרי שכל הזוגות שווים מחזירים `True`. במחרוזת ריקה או בת תו אחד הלולאה לא רצה ומוחזר `True`.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "לולאה על החצי הראשון `range(len(s) // 2)`",
+     "points": 3
+    },
+    {
+     "text": "השוואה לאינדקס הנגדי `len(s) - 1 - i`",
+     "points": 4
+    },
+    {
+     "text": "`return False` בתוך הלולאה ו-`return True` אחריה",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "`return True` בתוך הלולאה מחליט אחרי זוג אחד.",
+    "`s[len(s) - i]` במקום `s[len(s) - 1 - i]` חורג מהטווח.",
+    "שכחת מקרי הקצה: מחרוזת ריקה או בת תו אחד."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה סיבובים תבצע הלולאה בקריאה `is_palindrome(\"racecar\")`?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "`len(s) // 2` הוא `7 // 2 = 3`: משווים את הזוגות `(0, 6)`, `(1, 5)`, `(2, 4)`. התו האמצעי (אינדקס 3) אינו צריך השוואה."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את התנאי.",
+     "lines": [
+      "def is_palindrome(s):",
+      "    for i in range(len(s) // 2):",
+      "___",
+      "            return False",
+      "    return True"
+     ],
+     "blankIndex": 2,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "        if s[i] == s[len(s) - 1 - i]:"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "        if s[i] != s[i + 1]:"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "        if s[i] != s[len(s) - i]:"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "        if s[i] != s[len(s) - 1 - i]:"
+      }
+     ],
+     "correctId": "d",
+     "code": true,
+     "explain": "התו שמול `s[i]` הוא `s[len(s) - 1 - i]` (עבור `i = 0` זה האחרון, `s[-1]`). `s[len(s) - i]` חורג מהטווח ב-`i = 0` ומעלה `IndexError`; `==` הופך את הלוגיקה; ו-`s[i + 1]` משווה לשכן ולא לתו הנגדי."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הקוד הבא?\n```python\ndef is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[len(s) - 1 - i]:\n            return False\n    return True\n\nprint(is_palindrome(\"Abba\"), is_palindrome(\"abba\"), is_palindrome(\"\"))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`False True False`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`False True True`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`True True True`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`True True False`"
+      }
+     ],
+     "correctId": "b",
+     "explain": "`A` ו-`a` הם תווים שונים, ולכן `\"Abba\"` אינו פלינדרום לפי הפונקציה. במחרוזת הריקה הלולאה לא רצה (`range(0)` ריק) ומוחזר `True`: מקרה קצה שכדאי לבדוק תמיד."
+    },
+    {
+     "type": "findbug",
+     "prompt": "בגרסה הבאה הפונקציה מחזירה `True` עבור `\"abca\"`. באיזו שורה הבאג?",
+     "lines": [
+      "def is_palindrome(s):",
+      "    for i in range(len(s) // 2):",
+      "        if s[i] != s[len(s) - 1 - i]:",
+      "            return False",
+      "        return True"
+     ],
+     "bugIndex": 4,
+     "code": true,
+     "explain": "`return True` מוזח בתוך הלולאה, ולכן הפונקציה חוזרת כבר אחרי הזוג הראשון (`a` מול `a`). \"פלינדרום\" אפשר לקבוע רק אחרי שכל הזוגות נבדקו, כלומר **אחרי** הלולאה. זה באג נפוץ גם בקוד שכלי AI מייצר."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 19,
+   "kind": "code",
+   "topic": "for_strings",
+   "question": "כתבו פונקציה `count_vowels(s)` שמחזירה כמה תנועות באנגלית (`a`, `e`, `i`, `o`, `u`) יש במחרוזת `s`, בלי הבחנה בין אותיות גדולות לקטנות. למשל `count_vowels(\"Apple\")` מחזירה `2`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef count_vowels(s):\n    count = 0\n    for ch in s:\n        if ch.lower() in \"aeiou\":\n            count += 1\n    return count\n```\nעוברים על התווים אחד אחד. `ch.lower()` מחזיר את התו כאות קטנה (בלי לשנות את `s`), ו-`in` בודק אם הוא אחת התנועות. במחרוזת ריקה הלולאה לא רצה ומוחזר 0.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "לולאת `for` על תווי המחרוזת",
+     "points": 3
+    },
+    {
+     "text": "בדיקת שייכות עם `in` למחרוזת התנועות",
+     "points": 3
+    },
+    {
+     "text": "טיפול באותיות גדולות (`lower`)",
+     "points": 2
+    },
+    {
+     "text": "מונה והחזרה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "שכחת האותיות הגדולות: `\"A\"` לא נספר.",
+    "`s.lower()` בלי השמה לא משנה את `s`.",
+    "`ch == \"aeiou\"` משווה תו אחד למחרוזת שלמה ותמיד שקר."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הקוד הבא?\n```python\ns = \"Banana Split\"\ncount = 0\nfor ch in s:\n    if ch in \"aeiou\":\n        count += 1\nprint(count)\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`3`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`4`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`5`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`12`"
+      }
+     ],
+     "correctId": "b",
+     "explain": "`ch in \"aeiou\"` בודק אם התו מופיע במחרוזת התנועות. `Banana` תורמת שלוש פעמים `a`, ו-`Split` תורמת `i` אחת: סך הכול 4. הרווח והאותיות הגדולות `B`, `S` אינם תנועות. 12 הוא אורך המחרוזת כולה."
+    },
+    {
+     "type": "findbug",
+     "prompt": "עבור `\"Apple\"` הפונקציה הבאה מחזירה 1 במקום 2. באיזו שורה הבאג?",
+     "lines": [
+      "def count_vowels(s):",
+      "    count = 0",
+      "    for ch in s:",
+      "        if ch in \"aeiou\":",
+      "            count += 1",
+      "    return count"
+     ],
+     "bugIndex": 3,
+     "code": true,
+     "explain": "`\"A\" in \"aeiou\"` שקר, כי ההשוואה רגישה לגודל האות. צריך להמיר כל תו לאות קטנה לפני הבדיקה: `ch.lower() in \"aeiou\"` (או להשתמש ב-`s.lower()` לפני הלולאה)."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה פעמים יתבצע `count += 1` בקריאה `count_vowels(\"EDUCATION\")` בפתרון הנכון?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "התנועות הן `E`, `U`, `A`, `I`, `O`: חמש."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 20,
+   "kind": "code",
+   "topic": "for_strings",
+   "question": "כתבו פונקציה `longest_run(s)` שמחזירה את אורך הרצף הארוך ביותר של תווים **זהים וסמוכים** במחרוזת `s`. למשל `longest_run(\"aabbb\")` מחזירה `3`, `longest_run(\"abab\")` מחזירה `1` ו-`longest_run(\"\")` מחזירה `0`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef longest_run(s):\n    if s == \"\":\n        return 0\n    best = 1\n    cur = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            cur += 1\n        else:\n            cur = 1\n        if cur > best:\n            best = cur\n    return best\n```\n`cur` סופר את אורך הרצף הנוכחי ו-`best` את הארוך ביותר עד כה. כל תו משווים לקודמו: אם הוא זהה הרצף מתארך, ואחרת מתחיל רצף חדש באורך 1. את `best` מעדכנים בכל סיבוב, כך שגם רצף שמסתיים בסוף המחרוזת נספר. המחרוזת הריקה מטופלת לפני הלולאה.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "מעבר על התווים מאינדקס 1 והשוואה ל-`s[i - 1]`",
+     "points": 3
+    },
+    {
+     "text": "עדכון `cur`: הגדלה או איפוס ל-1",
+     "points": 3
+    },
+    {
+     "text": "עדכון `best` כך שגם הרצף האחרון נספר",
+     "points": 2
+    },
+    {
+     "text": "מקרי קצה: מחרוזת ריקה ותו אחד",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "עדכון `best` רק בענף ה-`else` מפספס רצף שמסתיים בסוף המחרוזת (`\"abbb\"`).",
+    "איפוס `cur` ל-0 במקום 1.",
+    "לולאה מאינדקס 0 עם `s[i - 1]`: עבור `i = 0` זה התו האחרון (`s[-1]`), לא שגיאה אלא באג שקט."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הקוד הבא?\n```python\ndef longest_run(s):\n    if s == \"\":\n        return 0\n    best = 1\n    cur = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            cur += 1\n        else:\n            cur = 1\n        if cur > best:\n            best = cur\n    return best\n\nprint(longest_run(\"xxyyyyxx\"), longest_run(\"abcd\"))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`8 0`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`3 1`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`4 4`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`4 1`"
+      }
+     ],
+     "correctId": "d",
+     "explain": "ב-`xxyyyyxx` הרצף הארוך ביותר הוא `yyyy`, באורך 4. ב-`abcd` כל תו שונה מקודמו, `cur` מתאפס כל פעם ל-1, והתשובה 1."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את השורה בענף ה-`else`.",
+     "lines": [
+      "def longest_run(s):",
+      "    if s == \"\":",
+      "        return 0",
+      "    best = 1",
+      "    cur = 1",
+      "    for i in range(1, len(s)):",
+      "        if s[i] == s[i - 1]:",
+      "            cur += 1",
+      "        else:",
+      "___",
+      "        if cur > best:",
+      "            best = cur",
+      "    return best"
+     ],
+     "blankIndex": 9,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "            cur += 1"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "            cur = 1"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "            cur = 0"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "            best = 1"
+      }
+     ],
+     "correctId": "b",
+     "code": true,
+     "explain": "תו שונה מקודמו פותח רצף חדש, והרצף הזה כבר מכיל תו אחד, לכן `cur = 1`. עם `cur = 0` כל רצף נספר קצר באחד; `best = 1` מוחק את המקסימום ולא מאפס את הרצף; ו-`cur += 1` סופר את כל המחרוזת."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה נכון בתחילת כל סיבוב של הלולאה (לפני הבדיקה של `s[i]`)?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`cur` הוא אורך הרצף שמסתיים ב-`s[i - 1]`, ו-`best` הוא הרצף הארוך ביותר ב-`s[:i]`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`best` הוא הרצף הארוך ביותר בכל המחרוזת `s`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`cur` ו-`best` תמיד שווים"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`cur` הוא אורך הרצף שמסתיים ב-`s[i]`, ו-`best` הוא הרצף הארוך ביותר ב-`s[:i + 1]`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "בתחילת הסיבוב התו `s[i]` עוד לא נבדק, ולכן כל מה שידוע מתייחס ל-`s[:i]`. השמורה נכונה גם בהתחלה (`i = 1`: רצף באורך 1 של התו הראשון) ונשמרת בכל סיבוב, ולכן בסוף הלולאה `best` הוא התשובה. `cur` ו-`best` אינם תמיד שווים: ב-`aaab`, אחרי ה-`b`, הרצף הנוכחי באורך 1 והמקסימום 3."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 21,
+   "kind": "code",
+   "topic": "for_strings",
+   "question": "כתבו פונקציה `max_window_sum(digits, k)` שמקבלת מחרוזת של ספרות ומספר $1\\le k\\le$ `len(digits)`, ומחזירה את הסכום הגדול ביותר של $k$ ספרות **סמוכות**. השתמשו בחלון מחליק: אל תחשבו כל חלון מחדש, אלא עדכנו את הסכום כשהחלון זז. למשל `max_window_sum(\"3172946\", 3)` מחזירה `19`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef max_window_sum(digits, k):\n    total = 0\n    for i in range(k):\n        total += int(digits[i])\n    best = total\n    for i in range(k, len(digits)):\n        total = total + int(digits[i]) - int(digits[i - k])\n        if total > best:\n            best = total\n    return best\n```\nקודם מחשבים את סכום החלון הראשון (`k` הספרות הראשונות). כל הזזה של החלון ימינה מכניסה את `digits[i]` ומוציאה את `digits[i - k]`, ולכן העדכון עולה שתי פעולות בלבד. אחרי כל עדכון משווים למקסימום. סך הכול עוברים על המחרוזת פעם אחת.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "סכום החלון הראשון",
+     "points": 3
+    },
+    {
+     "text": "עדכון `+ digits[i] - digits[i - k]` עם אינדקסים נכונים",
+     "points": 4
+    },
+    {
+     "text": "עדכון מקסימום, כולל החלון הראשון",
+     "points": 2
+    },
+    {
+     "text": "המרה `int(...)` של כל ספרה",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "אתחול `best = 0` ולא לסכום החלון הראשון עובד כאן (ספרות אינן שליליות), אבל לא היה עובד למספרים שליליים.",
+    "off-by-one באינדקס התו שיוצא (`i - k + 1` במקום `i - k`).",
+    "חיבור תווים בלי `int`: `\"3\" + \"1\"` הוא `\"31\"`."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה תחזיר `max_window_sum(\"40817263\", 3)`?",
+     "answer": 16,
+     "tol": 0,
+     "explain": "החלונות: `408`=12, `081`=9, `817`=16, `172`=10, `726`=15, `263`=11. המקסימום 16."
+    },
+    {
+     "type": "choice",
+     "prompt": "בקריאה `max_window_sum(\"40817263\", 3)`, מה ערכו של `total` אחרי הסיבוב הראשון של הלולאה **השנייה** (`i = 3`)?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`9`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`16`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`12`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`13`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "לפני הלולאה השנייה `total` הוא סכום החלון הראשון `408`, כלומר 12. ב-`i = 3` מוסיפים את `digits[3]` (1) ומחסירים את `digits[0]` (4): $12+1-4=9$, סכום החלון `081`. מי שבחר 13 הוסיף בלי להחסיר."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את עדכון החלון.",
+     "lines": [
+      "def max_window_sum(digits, k):",
+      "    total = 0",
+      "    for i in range(k):",
+      "        total += int(digits[i])",
+      "    best = total",
+      "    for i in range(k, len(digits)):",
+      "___",
+      "        if total > best:",
+      "            best = total",
+      "    return best"
+     ],
+     "blankIndex": 6,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "        total = total + int(digits[i])"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "        total = total + int(digits[i]) - int(digits[i - k])"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "        total = total + int(digits[i]) - int(digits[i - 1])"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "        total = total + int(digits[i]) - int(digits[i - k + 1])"
+      }
+     ],
+     "correctId": "b",
+     "code": true,
+     "explain": "החלון החדש מסתיים ב-`i` ומתחיל ב-`i - k + 1`, ולכן התו שיוצא ממנו הוא `digits[i - k]`. `i - k + 1` מוציא תו שעדיין בתוך החלון, `i - 1` מוציא את השכן, ובלי חיסור `total` הוא סכום כל הקידומת."
+    },
+    {
+     "type": "numeric",
+     "prompt": "לכמה תווים ניגשת הפונקציה (כמה פעמים מתבצע `int(...)`) בקריאה על מחרוזת באורך 1000 עם `k = 50`? (לשם השוואה: חישוב כל חלון מחדש היה עולה $951\\cdot 50=47550$.)",
+     "answer": 1950,
+     "tol": 0,
+     "explain": "בלולאה הראשונה `k = 50` קריאות, ובכל אחד מ-`n - k = 950` הסיבובים של השנייה שתי קריאות: $50+1900=1950$. זה היתרון של חלון מחליק: עדכון בעלות קבועה במקום לחשב כל חלון מחדש."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 22,
+   "kind": "code",
+   "topic": "for_strings",
+   "question": "המתודה `s.count(sub)` לא סופרת מופעים חופפים: `\"aaaa\".count(\"aa\")` היא 2. כתבו פונקציה `count_overlapping(s, sub)` שסופרת **גם** מופעים חופפים, בעזרת לולאת `for` וחיתוך. למשל `count_overlapping(\"aaaa\", \"aa\")` מחזירה `3`. אם `sub` ארוכה מ-`s` התשובה 0.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i + len(sub)] == sub:\n            count += 1\n    return count\n```\nבודקים כל נקודת התחלה `i` שבה `sub` עוד נכנסת בתוך `s`, וחותכים חלון באורך `len(sub)`. מכיוון שמתקדמים בצעד 1 ולא קופצים אחרי מופע שנמצא, גם מופעים חופפים נספרים. אם `sub` ארוכה מ-`s`, הטווח ריק ומוחזר 0.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "טווח נקודות ההתחלה `range(len(s) - len(sub) + 1)`",
+     "points": 4
+    },
+    {
+     "text": "חיתוך באורך `len(sub)` והשוואה",
+     "points": 4
+    },
+    {
+     "text": "מונה והחזרה",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "שימוש ב-`s.count(sub)`: לא סופר חפיפות.",
+    "off-by-one בגבול הלולאה מפספס מופע בסוף המחרוזת.",
+    "חיתוך באורך שגוי (`- 1`): אף השוואה לא מצליחה."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הקוד הבא?\n```python\ndef count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i + len(sub)] == sub:\n            count += 1\n    return count\n\nprint(\"aaaa\".count(\"aa\"), count_overlapping(\"aaaa\", \"aa\"))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`4 3`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`2 3`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`2 2`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`3 3`"
+      }
+     ],
+     "correctId": "b",
+     "explain": "`str.count` סופרת מופעים **שאינם חופפים**: אחרי `aa` במקומות 0 עד 1 היא ממשיכה ממקום 2, ולכן 2. הפונקציה בודקת כל נקודת התחלה 0, 1, 2, ומוצאת 3 מופעים."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה פעמים מתבצעת ההשוואה `s[i:i + len(sub)] == sub` בקריאה `count_overlapping(\"mississippi\", \"issi\")`?",
+     "answer": 8,
+     "tol": 0,
+     "explain": "נקודות ההתחלה האפשריות הן `0` עד `len(s) - len(sub)`, כלומר $11-4+1=8$ השוואות."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את שורת הלולאה.",
+     "lines": [
+      "def count_overlapping(s, sub):",
+      "    count = 0",
+      "___",
+      "        if s[i:i + len(sub)] == sub:",
+      "            count += 1",
+      "    return count"
+     ],
+     "blankIndex": 2,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "    for i in range(1, len(s) - len(sub) + 1):"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "    for i in range(len(s) - len(sub) + 1):"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "    for i in range(len(s) - len(sub)):"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "    for i in range(len(sub)):"
+      }
+     ],
+     "correctId": "b",
+     "code": true,
+     "explain": "נקודת ההתחלה האחרונה שבה `sub` עוד נכנסת היא `len(s) - len(sub)`, ו-`range` לא כולל את הגבול, לכן `+ 1`. בלי `+ 1` מפספסים מופע בסוף (`\"xyz\"`, `\"z\"`), `range(len(sub))` בודק רק את ההתחלה, ו-`range(1, ...)` מפספס מופע בתחילת המחרוזת."
+    },
+    {
+     "type": "findbug",
+     "prompt": "כלי AI הציע את הגרסה הבאה. באיזו שורה הבאג?",
+     "lines": [
+      "def count_overlapping(s, sub):",
+      "    count = 0",
+      "    for i in range(len(s) - len(sub) + 1):",
+      "        if s[i:i + len(sub) - 1] == sub:",
+      "            count += 1",
+      "    return count"
+     ],
+     "bugIndex": 3,
+     "code": true,
+     "explain": "החיתוך `s[i:i + len(sub) - 1]` קצר בתו אחד מ-`sub` (הגבול העליון של slice לא נכלל), ולכן הוא לעולם לא שווה ל-`sub` והפונקציה מחזירה 0. החיתוך הנכון באורך `len(sub)` הוא `s[i:i + len(sub)]`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  }
+ ]
+}

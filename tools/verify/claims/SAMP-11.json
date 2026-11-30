@@ -1,0 +1,349 @@
+{
+ "SAMP-11-Q1": [
+  {
+   "type": "stdout",
+   "code": "def f(n):\n    if n == 0:\n        return\n    print(n)\n    f(n - 1)\n\nf(3)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-11-Q2": [
+  {
+   "type": "stdout",
+   "code": "def g(n):\n    if n == 0:\n        return\n    g(n - 1)\n    print(n)\n\ng(3)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-11-Q3": [
+  {
+   "type": "stdout",
+   "code": "def h(n):\n    if n == 0:\n        print(\"*\")\n        return\n    print(n)\n    h(n - 1)\n    print(n)\n\nh(2)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-11-Q4": [
+  {
+   "type": "stdout",
+   "code": "def ds(n):\n    if n < 10:\n        return n\n    return n % 10 + ds(n // 10)\n\nprint(ds(4072))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-11-Q5": [
+  {
+   "type": "stdout",
+   "code": "def power(b, e):\n    if e == 0:\n        return 1\n    return b * power(b, e - 1)\n\nprint(power(3, 4), power(5, 0))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-11-Q6": [
+  {
+   "type": "stdout",
+   "code": "def m(n):\n    if n <= 1:\n        return n\n    return m(n - 1) + m(n - 2)\n\nprint(m(7))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-11-Q7": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "calls = [0]\ndef fib(n):\n    calls[0] += 1\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\nfib(5)\nprint(f\"`{calls[0]}`\")",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-11-Q8": [
+  {
+   "type": "stdout",
+   "code": "def total(n):\n    return n + total(n - 1)\n\nprint(total(3))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-11-Q9": [
+  {
+   "type": "tests",
+   "code": "def half_sum(n):\n    if n <= 0:\n        return 0\n    return n + half_sum(n - 2)\ndef bad(cond):\n    def hs(n):\n        if cond(n):\n            return 0\n        return n + hs(n - 2)\n    def works():\n        try:\n            return all(hs(n) == sum(range(n, 0, -2)) for n in range(12))\n        except RecursionError:\n            return False\n    return works()",
+   "tests": "for n in range(20):\n    assert half_sum(n) == sum(range(n, 0, -2))\nassert not bad(lambda n: n == 1)\nassert not bad(lambda n: n == 0 or n == 2)\nassert not bad(lambda n: n == -1)",
+   "target": "answer"
+  }
+ ],
+ "SAMP-11-Q10": [
+  {
+   "type": "stdout",
+   "code": "def rev(s):\n    if s == \"\":\n        return \"\"\n    return rev(s[1:]) + s[0]\n\nprint(rev(\"abcd\"))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-11-Q11": [
+  {
+   "type": "stdout",
+   "code": "def count(lst, x):\n    if len(lst) == 0:\n        return 0\n    if lst[0] == x:\n        return 1 + count(lst[1:], x)\n    return count(lst[1:], x)\n\nprint(count([3, 1, 3, 3, 2], 3), count([], 3))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-11-Q12": [
+  {
+   "type": "tests",
+   "code": "def r(n):\n    if n == 0:\n        return 0\n    return 2 * n - 1 + r(n - 1)\ndef it(n, start, stop_extra, mult, sub):\n    s = 0\n    for i in range(start, n + stop_extra):\n        s += mult * i - sub\n    return s",
+   "tests": "for n in range(30):\n    assert it(n, 1, 1, 2, 1) == r(n)\nassert any(it(n, 0, 0, 2, 1) != r(n) for n in range(5))\nassert any(it(n, 1, 0, 2, 1) != r(n) for n in range(5))\nassert any(it(n, 1, 1, 2, 0) != r(n) for n in range(5))",
+   "target": "answer"
+  }
+ ],
+ "SAMP-11-Q13": [
+  {
+   "type": "stdout",
+   "code": "def bs(lst, t, lo, hi):\n    if lo > hi:\n        return -1\n    mid = (lo + hi) // 2\n    print(mid)\n    if lst[mid] == t:\n        return mid\n    if lst[mid] < t:\n        return bs(lst, t, mid + 1, hi)\n    return bs(lst, t, lo, mid - 1)\n\nlst = [1, 4, 6, 9, 13, 20, 25]\nprint(bs(lst, 20, 0, len(lst) - 1))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-11-Q14": [
+  {
+   "type": "findbug",
+   "code": "def factorial(n):\n    if n == 0:\n        return 0\n    return n * factorial(n - 1)",
+   "line": 3,
+   "fix": "        return 1",
+   "tests": "assert factorial(0) == 1\nassert factorial(1) == 1\nassert factorial(5) == 120",
+   "target": "answer"
+  }
+ ],
+ "SAMP-11-Q15": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "def list_sum(lst):\n    if len(lst) == 1:\n        return lst[0]\n    return lst[0] + list_sum(lst[1:])\nfor arg in ([], [7], [-3, -8, -1], [0, 0, 0]):\n    try:\n        list_sum(arg)\n    except Exception:\n        print(f\"`list_sum({arg})`\")",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-11-Q16": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert count_char(\"banana\", \"a\") == 3\nassert count_char(\"banana\", \"n\") == 2\nassert count_char(\"\", \"a\") == 0\nassert count_char(\"a\", \"a\") == 1\nassert count_char(\"xyz\", \"a\") == 0\nassert count_char(\"aaaa\", \"a\") == 4",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "calls = [0]\ndef count_char(s, c):\n    calls[0] += 1\n    if s == \"\":\n        return 0\n    if s[0] == c:\n        return 1 + count_char(s[1:], c)\n    return count_char(s[1:], c)\ncount_char(\"banana\", \"a\")\nprint(calls[0])",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def count_char(s, c):",
+    "    if s == \"\":",
+    "___",
+    "    if s[0] == c:",
+    "        return 1 + count_char(s[1:], c)",
+    "    return count_char(s[1:], c)"
+   ],
+   "blank": 2,
+   "right": "        return 0",
+   "wrong": [
+    "        return 1",
+    "        return s",
+    "        return None"
+   ],
+   "tests": "assert count_char(\"banana\", \"a\") == 3\nassert count_char(\"banana\", \"n\") == 2\nassert count_char(\"\", \"a\") == 0\nassert count_char(\"a\", \"a\") == 1\nassert count_char(\"xyz\", \"a\") == 0\nassert count_char(\"aaaa\", \"a\") == 4",
+   "target": "step:1"
+  },
+  {
+   "type": "findbug",
+   "code": "def count_char(s, c):\n    if s == \"\":\n        return 0\n    if s[1] == c:\n        return 1 + count_char(s[1:], c)\n    return count_char(s[1:], c)",
+   "line": 4,
+   "fix": "    if s[0] == c:",
+   "tests": "assert count_char(\"banana\", \"a\") == 3\nassert count_char(\"banana\", \"n\") == 2\nassert count_char(\"\", \"a\") == 0\nassert count_char(\"a\", \"a\") == 1\nassert count_char(\"xyz\", \"a\") == 0\nassert count_char(\"aaaa\", \"a\") == 4",
+   "target": "step:2"
+  },
+  {
+   "type": "order",
+   "lines": [
+    "def count_char(s, c):",
+    "    if s == \"\":",
+    "        return 0",
+    "    if s[0] == c:",
+    "        return 1 + count_char(s[1:], c)",
+    "    return count_char(s[1:], c)"
+   ],
+   "tests": "assert count_char(\"banana\", \"a\") == 3\nassert count_char(\"banana\", \"n\") == 2\nassert count_char(\"\", \"a\") == 0\nassert count_char(\"a\", \"a\") == 1\nassert count_char(\"xyz\", \"a\") == 0\nassert count_char(\"aaaa\", \"a\") == 4",
+   "target": "step:3"
+  }
+ ],
+ "SAMP-11-Q17": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert is_palindrome(\"racecar\") is True\nassert is_palindrome(\"abba\") is True\nassert is_palindrome(\"aba\") is True\nassert is_palindrome(\"\") is True\nassert is_palindrome(\"x\") is True\nassert is_palindrome(\"ab\") is False\nassert is_palindrome(\"abca\") is False\nassert is_palindrome(\"abcda\") is False",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "def is_palindrome(s):\n    print(s)\n    if len(s) <= 1:\n        return True\n    if s[0] != s[-1]:\n        return False\n    return is_palindrome(s[1:-1])\n\nprint(is_palindrome(\"abca\"))",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "calls = [0]\ndef is_palindrome(s):\n    calls[0] += 1\n    if len(s) <= 1:\n        return True\n    if s[0] != s[-1]:\n        return False\n    return is_palindrome(s[1:-1])\nis_palindrome(\"racecar\")\nprint(calls[0])",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:1"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def is_palindrome(s):",
+    "___",
+    "        return True",
+    "    if s[0] != s[-1]:",
+    "        return False",
+    "    return is_palindrome(s[1:-1])"
+   ],
+   "blank": 1,
+   "right": "    if len(s) <= 1:",
+   "wrong": [
+    "    if len(s) == 1:",
+    "    if len(s) <= 2:",
+    "    if s[0] == s[-1]:"
+   ],
+   "tests": "assert is_palindrome(\"racecar\") is True\nassert is_palindrome(\"abba\") is True\nassert is_palindrome(\"aba\") is True\nassert is_palindrome(\"\") is True\nassert is_palindrome(\"x\") is True\nassert is_palindrome(\"ab\") is False\nassert is_palindrome(\"abca\") is False\nassert is_palindrome(\"abcda\") is False",
+   "target": "step:2"
+  },
+  {
+   "type": "findbug",
+   "code": "def is_palindrome(s):\n    if len(s) <= 1:\n        return True\n    if s[0] != s[-1]:\n        return False\n    return is_palindrome(s[1:])",
+   "line": 6,
+   "fix": "    return is_palindrome(s[1:-1])",
+   "tests": "assert is_palindrome(\"racecar\") is True\nassert is_palindrome(\"abba\") is True\nassert is_palindrome(\"aba\") is True\nassert is_palindrome(\"\") is True\nassert is_palindrome(\"x\") is True\nassert is_palindrome(\"ab\") is False\nassert is_palindrome(\"abca\") is False\nassert is_palindrome(\"abcda\") is False",
+   "target": "step:3"
+  }
+ ],
+ "SAMP-11-Q18": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert rec_max([3, 9, 2]) == 9\nassert rec_max([7]) == 7\nassert rec_max([-5, -2, -9]) == -2\nassert rec_max([4, 4, 1]) == 4\nassert rec_max([1, 2, 3, 10]) == 10\nassert rec_max([10, 2, 3, 1]) == 10",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "calls = [0]\ndef rec_max(lst):\n    calls[0] += 1\n    if len(lst) == 1:\n        return lst[0]\n    m = rec_max(lst[1:])\n    if lst[0] > m:\n        return lst[0]\n    return m\nrec_max([4, 8, 1, 6, 3, 5])\nprint(calls[0])",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def rec_max(lst):",
+    "    if len(lst) == 1:",
+    "___",
+    "    m = rec_max(lst[1:])",
+    "    if lst[0] > m:",
+    "        return lst[0]",
+    "    return m"
+   ],
+   "blank": 2,
+   "right": "        return lst[0]",
+   "wrong": [
+    "        return 0",
+    "        return lst",
+    "        return lst[1]"
+   ],
+   "tests": "assert rec_max([3, 9, 2]) == 9\nassert rec_max([7]) == 7\nassert rec_max([-5, -2, -9]) == -2\nassert rec_max([4, 4, 1]) == 4\nassert rec_max([1, 2, 3, 10]) == 10\nassert rec_max([10, 2, 3, 1]) == 10",
+   "target": "step:1"
+  },
+  {
+   "type": "findbug",
+   "code": "def rec_max(lst):\n    if len(lst) == 1:\n        return lst[0]\n    m = rec_max(lst[1:])\n    if lst[0] < m:\n        return lst[0]\n    return m",
+   "line": 5,
+   "fix": "    if lst[0] > m:",
+   "tests": "assert rec_max([3, 9, 2]) == 9\nassert rec_max([7]) == 7\nassert rec_max([-5, -2, -9]) == -2\nassert rec_max([4, 4, 1]) == 4\nassert rec_max([1, 2, 3, 10]) == 10\nassert rec_max([10, 2, 3, 1]) == 10",
+   "target": "step:2"
+  },
+  {
+   "type": "concept",
+   "why": "week-11 syllabus: AI as a code assistant, write tests and review output; choosing edge-case tests is judgment, not executable",
+   "target": "step:3"
+  }
+ ],
+ "SAMP-11-Q19": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert power(3, 4) == 81\nassert power(3, 5) == 243\nassert power(2, 10) == 1024\nassert power(7, 0) == 1\nassert power(5, 1) == 5\nassert power(3, 2) == 9\nassert power(2, 13) == 8192",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "calls = [0]\ndef power(b, e):\n    calls[0] += 1\n    if e == 0:\n        return 1\n    half = power(b, e // 2)\n    if e % 2 == 0:\n        return half * half\n    return b * half * half\npower(2, 13)\nprint(calls[0])",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "calls = [0]\ndef power(b, e):\n    calls[0] += 1\n    if e == 0:\n        return 1\n    return b * power(b, e - 1)\npower(2, 13)\nprint(calls[0])",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:1"
+  },
+  {
+   "type": "growth",
+   "cls": "log n",
+   "count": "calls = [0]\ndef power(b, e):\n    calls[0] += 1\n    if e == 0:\n        return 1\n    half = power(b, e // 2)\n    if e % 2 == 0:\n        return half * half\n    return b * half * half\ndef steps(n):\n    calls[0] = 0\n    power(1, n)\n    return calls[0]",
+   "target": "step:2"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def power(b, e):",
+    "    if e == 0:",
+    "        return 1",
+    "    half = power(b, e // 2)",
+    "    if e % 2 == 0:",
+    "___",
+    "    return b * half * half"
+   ],
+   "blank": 5,
+   "right": "        return half * half",
+   "wrong": [
+    "        return half * 2",
+    "        return b * half",
+    "        return half"
+   ],
+   "tests": "assert power(3, 4) == 81\nassert power(3, 5) == 243\nassert power(2, 10) == 1024\nassert power(7, 0) == 1\nassert power(5, 1) == 5\nassert power(3, 2) == 9\nassert power(2, 13) == 8192",
+   "target": "step:3"
+  },
+  {
+   "type": "findbug",
+   "code": "def power(b, e):\n    if e == 0:\n        return 1\n    half = power(b, e / 2)\n    if e % 2 == 0:\n        return half * half\n    return b * half * half",
+   "line": 4,
+   "fix": "    half = power(b, e // 2)",
+   "tests": "assert power(3, 4) == 81\nassert power(3, 5) == 243\nassert power(2, 10) == 1024\nassert power(7, 0) == 1\nassert power(5, 1) == 5\nassert power(3, 2) == 9\nassert power(2, 13) == 8192",
+   "target": "step:4"
+  }
+ ]
+}

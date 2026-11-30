@@ -1,0 +1,346 @@
+{
+ "SAMP-10-Q1": [
+  {
+   "type": "growth",
+   "count": "def steps(n):\n    nums = list(range(n))\n    c = 0\n    for x in nums:\n        c += 1\n    return c",
+   "cls": "n",
+   "target": "answer"
+  }
+ ],
+ "SAMP-10-Q2": [
+  {
+   "type": "growth",
+   "count": "def steps(n):\n    nums = list(range(n))\n    c = 0\n    for i in range(n):\n        for j in range(n):\n            c += 1\n    return c",
+   "cls": "n^2",
+   "target": "answer"
+  }
+ ],
+ "SAMP-10-Q3": [
+  {
+   "type": "growth",
+   "count": "def steps(n):\n    c = 0\n    for i in range(n):\n        for j in range(i):\n            c += 1\n    return c",
+   "cls": "n^2",
+   "target": "answer"
+  }
+ ],
+ "SAMP-10-Q4": [
+  {
+   "type": "growth",
+   "count": "def steps(n):\n    c = 0\n    while n > 1:\n        n = n // 2\n        c += 1\n    return c",
+   "cls": "log n",
+   "target": "answer"
+  }
+ ],
+ "SAMP-10-Q5": [
+  {
+   "type": "growth",
+   "count": "def steps(n):\n    nums = list(range(n))\n    c = 0\n    for x in nums:\n        c += 1\n    for x in nums:\n        c += 1\n    return c",
+   "cls": "n",
+   "target": "answer"
+  }
+ ],
+ "SAMP-10-Q6": [
+  {
+   "type": "growth",
+   "count": "def steps(n):\n    nums = list(range(n))\n    seen = []\n    c = 0\n    for x in nums:\n        found = False\n        for y in seen:\n            c += 1\n            if y == x:\n                found = True\n                break\n        c += 1\n        if found:\n            return c\n        seen.append(x)\n    return c",
+   "cls": "n^2",
+   "target": "answer"
+  }
+ ],
+ "SAMP-10-Q7": [
+  {
+   "type": "stdout",
+   "code": "def comparisons(lst, target):\n    count = 0\n    for x in lst:\n        count += 1\n        if x == target:\n            return count\n    return count\n\nlst = [4, 8, 15, 16, 23, 42]\nprint(comparisons(lst, 16), comparisons(lst, 5))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-10-Q8": [
+  {
+   "type": "stdout",
+   "code": "def bsearch(lst, target):\n    lo, hi = 0, len(lst) - 1\n    rounds = 0\n    while lo <= hi:\n        rounds += 1\n        mid = (lo + hi) // 2\n        if lst[mid] == target:\n            return rounds\n        elif lst[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return rounds\n\nlst = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 91]\nprint(bsearch(lst, 23), bsearch(lst, 91))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-10-Q9": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "def bin_rounds(lst, t):\n    lo, hi, r = 0, len(lst) - 1, 0\n    while lo <= hi:\n        r += 1\n        mid = (lo + hi) // 2\n        if lst[mid] == t:\n            return r\n        elif lst[mid] < t:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return r\ndef lin_rounds(lst, t):\n    r = 0\n    for x in lst:\n        r += 1\n        if x == t:\n            return r\n    return r\nlst = list(range(0, 2000, 2))\ntargets = list(range(-1, 2001))\nb = max(bin_rounds(lst, t) for t in targets)\nl = max(lin_rounds(lst, t) for t in targets)\nprint(f\"`{b}` בחיפוש בינארי, `{l}` בחיפוש לינארי\")",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-10-Q10": [
+  {
+   "type": "stdout",
+   "code": "def bsearch(lst, target):\n    lo, hi = 0, len(lst) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if lst[mid] == target:\n            return mid\n        elif lst[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(bsearch([7, 3, 9, 1, 5, 8, 2], 3))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-10-Q11": [
+  {
+   "type": "stdout",
+   "code": "lst = [5, 1, 4, 2, 8, 3]\nfor j in range(len(lst) - 1):\n    if lst[j] > lst[j + 1]:\n        lst[j], lst[j + 1] = lst[j + 1], lst[j]\nprint(lst)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-10-Q12": [
+  {
+   "type": "stdout",
+   "code": "lst = [29, 10, 14, 37, 13]\nfor i in range(2):\n    m = i\n    for j in range(i + 1, len(lst)):\n        if lst[j] < lst[m]:\n            m = j\n    lst[i], lst[m] = lst[m], lst[i]\nprint(lst)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-10-Q13": [
+  {
+   "type": "stdout",
+   "code": "a = [3, 1, 2]\nb = sorted(a)\nc = a.sort()\nprint(a, b, c)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-10-Q14": [
+  {
+   "type": "concept",
+   "why": "time vs memory trade-off for duplicate detection (week-10 syllabus: comparing solutions by time and memory); the O-classes of nested loop, sort+scan and set are textbook facts",
+   "target": "answer"
+  }
+ ],
+ "SAMP-10-Q15": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "n = 1\nwhile not (100 * n < n * n):\n    n += 1\nprint(f\"`{n}`\")",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-10-Q16": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "L = [3, 8, 15, 21, 40, 52, 70]\nassert binary_search(L, 52) == 5\nassert binary_search(L, 8) == 1\nassert binary_search(L, 70) == 6\nassert binary_search(L, 3) == 0\nassert binary_search(L, 21) == 3\nassert binary_search(L, 9) == -1\nassert binary_search(L, 100) == -1\nassert binary_search([5], 5) == 0\nassert binary_search([], 5) == -1",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "lst = list(range(0, 32, 2))\nlo, hi, r = 0, len(lst) - 1, 0\nwhile lo <= hi:\n    r += 1\n    mid = (lo + hi) // 2\n    if lst[mid] == 7:\n        break\n    elif lst[mid] < 7:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(r)",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def binary_search(lst, target):",
+    "    lo = 0",
+    "    hi = len(lst) - 1",
+    "    while lo <= hi:",
+    "        mid = (lo + hi) // 2",
+    "        if lst[mid] == target:",
+    "            return mid",
+    "___",
+    "            lo = mid + 1",
+    "        else:",
+    "            hi = mid - 1",
+    "    return -1"
+   ],
+   "blank": 7,
+   "right": "        elif lst[mid] < target:",
+   "wrong": [
+    "        elif lst[mid] > target:",
+    "        elif mid < target:",
+    "        elif lst[mid] < lst[target]:"
+   ],
+   "tests": "L = [3, 8, 15, 21, 40, 52, 70]\nassert binary_search(L, 52) == 5\nassert binary_search(L, 8) == 1\nassert binary_search(L, 70) == 6\nassert binary_search(L, 3) == 0\nassert binary_search(L, 21) == 3\nassert binary_search(L, 9) == -1\nassert binary_search(L, 100) == -1\nassert binary_search([5], 5) == 0\nassert binary_search([], 5) == -1",
+   "target": "step:1"
+  },
+  {
+   "type": "findbug",
+   "code": "def binary_search(lst, target):\n    lo = 0\n    hi = len(lst) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if lst[mid] == target:\n            return mid\n        elif lst[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+   "line": 4,
+   "fix": "    while lo <= hi:",
+   "tests": "L = [3, 8, 15, 21, 40, 52, 70]\nassert binary_search(L, 52) == 5\nassert binary_search(L, 8) == 1\nassert binary_search(L, 70) == 6\nassert binary_search(L, 3) == 0\nassert binary_search(L, 21) == 3\nassert binary_search(L, 9) == -1\nassert binary_search(L, 100) == -1\nassert binary_search([5], 5) == 0\nassert binary_search([], 5) == -1",
+   "target": "step:2"
+  },
+  {
+   "type": "growth",
+   "cls": "log n",
+   "count": "def steps(n):\n    lst = list(range(0, 2 * n, 2))\n    target = 2 * n\n    lo, hi, r = 0, len(lst) - 1, 0\n    while lo <= hi:\n        r += 1\n        mid = (lo + hi) // 2\n        if lst[mid] == target:\n            return r\n        elif lst[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return r",
+   "target": "step:3"
+  }
+ ],
+ "SAMP-10-Q17": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "for orig in [[4, 3, 2, 1], [29, 10, 14, 37, 13], [5, 1, 5, 2, 1], [], [7], [2, 1], [1, 2, 3, 0]]:\n    a = list(orig)\n    r = selection_sort(a)\n    assert a == sorted(orig), (orig, a)\n    assert r is None",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "lst = [6, 2, 9, 1, 5]\nm = 0\nfor j in range(1, len(lst)):\n    if lst[j] < lst[m]:\n        m = j\nlst[0], lst[m] = lst[m], lst[0]\nprint(lst)",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "n = 6\nc = 0\nfor i in range(n - 1):\n    for j in range(i + 1, n):\n        c += 1\nprint(c)",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:1"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def selection_sort(lst):",
+    "    n = len(lst)",
+    "    for i in range(n - 1):",
+    "        m = i",
+    "___",
+    "            if lst[j] < lst[m]:",
+    "                m = j",
+    "        lst[i], lst[m] = lst[m], lst[i]"
+   ],
+   "blank": 4,
+   "right": "        for j in range(i + 1, n):",
+   "wrong": [
+    "        for j in range(i, n - 1):",
+    "        for j in range(n):",
+    "        for j in range(i + 1, n - 1):"
+   ],
+   "tests": "for orig in [[4, 3, 2, 1], [29, 10, 14, 37, 13], [5, 1, 5, 2, 1], [], [7], [2, 1], [1, 2, 3, 0]]:\n    a = list(orig)\n    r = selection_sort(a)\n    assert a == sorted(orig), (orig, a)\n    assert r is None",
+   "target": "step:2"
+  },
+  {
+   "type": "findbug",
+   "code": "def selection_sort(lst):\n    n = len(lst)\n    for i in range(n - 1):\n        m = 0\n        for j in range(i + 1, n):\n            if lst[j] < lst[m]:\n                m = j\n        lst[i], lst[m] = lst[m], lst[i]",
+   "line": 4,
+   "fix": "        m = i",
+   "tests": "for orig in [[4, 3, 2, 1], [29, 10, 14, 37, 13], [5, 1, 5, 2, 1], [], [7], [2, 1], [1, 2, 3, 0]]:\n    a = list(orig)\n    r = selection_sort(a)\n    assert a == sorted(orig), (orig, a)\n    assert r is None",
+   "target": "step:3"
+  }
+ ],
+ "SAMP-10-Q18": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert prefix_sums([3, -1, 4, 1]) == [3, 2, 6, 7]\nassert prefix_sums([]) == []\nassert prefix_sums([5]) == [5]\nassert prefix_sums([1, 1, 1, 1]) == [1, 2, 3, 4]\nassert prefix_sums([2, 0, 7]) == [2, 2, 9]",
+   "target": "solution"
+  },
+  {
+   "type": "growth",
+   "cls": "n^2",
+   "count": "def steps(n):\n    nums = list(range(n))\n    c = 0\n    for i in range(len(nums)):\n        for j in range(i + 1):\n            c += 1\n    return c",
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "c = 0\nfor i in range(100):\n    for j in range(i + 1):\n        c += 1\nprint(c)",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:1"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def prefix_sums(nums):",
+    "    result = []",
+    "    s = 0",
+    "    for x in nums:",
+    "___",
+    "        result.append(s)",
+    "    return result"
+   ],
+   "blank": 4,
+   "right": "        s += x",
+   "wrong": [
+    "        s = x",
+    "        s += s",
+    "        s = s + 1"
+   ],
+   "tests": "assert prefix_sums([3, -1, 4, 1]) == [3, 2, 6, 7]\nassert prefix_sums([]) == []\nassert prefix_sums([5]) == [5]\nassert prefix_sums([1, 1, 1, 1]) == [1, 2, 3, 4]\nassert prefix_sums([2, 0, 7]) == [2, 2, 9]",
+   "target": "step:2"
+  },
+  {
+   "type": "stdout",
+   "code": "def prefix_sums(nums):\n    result = []\n    s = 0\n    for x in nums:\n        s += x\n        result.append(s)\n    return result\n\nprint(prefix_sums([3, -1, 4, 1]))",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:3"
+  },
+  {
+   "type": "growth",
+   "cls": "n",
+   "count": "def steps(n):\n    nums = list(range(n))\n    c = 0\n    for x in nums:\n        c += 1\n    return c",
+   "target": "step:4"
+  }
+ ],
+ "SAMP-10-Q19": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "for orig, k in [([5, 1, 4, 2, 8], 4), ([5, 4, 3, 2, 1], 10), ([1, 2, 3], 0), ([2, 2, 1], 2), ([], 0), ([9], 0), ([3, 1, 2], 2)]:\n    a = list(orig)\n    assert bubble_sort(a) == k, (orig, k)\n    assert a == sorted(orig), (orig, a)",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "def bubble_sort(lst):\n    swaps = 0\n    n = len(lst)\n    for i in range(n - 1):\n        for j in range(n - 1 - i):\n            if lst[j] > lst[j + 1]:\n                lst[j], lst[j + 1] = lst[j + 1], lst[j]\n                swaps += 1\n    return swaps\n\nprint(bubble_sort([5, 1, 4, 2, 8]))",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "def bubble_sort(lst):\n    swaps = 0\n    n = len(lst)\n    for i in range(n - 1):\n        for j in range(n - 1 - i):\n            if lst[j] > lst[j + 1]:\n                lst[j], lst[j + 1] = lst[j + 1], lst[j]\n                swaps += 1\n    return swaps\n\nprint(bubble_sort([5, 4, 3, 2, 1]))",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:1"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def bubble_sort(lst):",
+    "    swaps = 0",
+    "    n = len(lst)",
+    "    for i in range(n - 1):",
+    "___",
+    "            if lst[j] > lst[j + 1]:",
+    "                lst[j], lst[j + 1] = lst[j + 1], lst[j]",
+    "                swaps += 1",
+    "    return swaps"
+   ],
+   "blank": 4,
+   "right": "        for j in range(n - 1 - i):",
+   "wrong": [
+    "        for j in range(n - i):",
+    "        for j in range(i, n - 1):",
+    "        for j in range(1, n - i):"
+   ],
+   "tests": "for orig, k in [([5, 1, 4, 2, 8], 4), ([5, 4, 3, 2, 1], 10), ([1, 2, 3], 0), ([2, 2, 1], 2), ([], 0), ([9], 0), ([3, 1, 2], 2)]:\n    a = list(orig)\n    assert bubble_sort(a) == k, (orig, k)\n    assert a == sorted(orig), (orig, a)",
+   "target": "step:2"
+  },
+  {
+   "type": "findbug",
+   "code": "def bubble_sort(lst):\n    swaps = 0\n    n = len(lst)\n    for i in range(n - 1):\n        for j in range(n - 1 - i):\n            if lst[j] >= lst[j + 1]:\n                lst[j], lst[j + 1] = lst[j + 1], lst[j]\n                swaps += 1\n    return swaps",
+   "line": 6,
+   "fix": "            if lst[j] > lst[j + 1]:",
+   "tests": "for orig, k in [([5, 1, 4, 2, 8], 4), ([5, 4, 3, 2, 1], 10), ([1, 2, 3], 0), ([2, 2, 1], 2), ([], 0), ([9], 0), ([3, 1, 2], 2)]:\n    a = list(orig)\n    assert bubble_sort(a) == k, (orig, k)\n    assert a == sorted(orig), (orig, a)",
+   "target": "step:3"
+  }
+ ]
+}

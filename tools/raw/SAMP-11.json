@@ -1,0 +1,984 @@
+{
+ "examCode": "SAMP-11",
+ "examLabel": "סט מקורי בסגנון מבחן · שבוע 11: רקורסיה",
+ "year": 2026,
+ "sourceFile": "original (AI-authored, no past exams exist for this course)",
+ "questions": [
+  {
+   "num": 1,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndef f(n):\n    if n == 0:\n        return\n    print(n)\n    f(n - 1)\n\nf(3)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`3`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`1`\n`2`\n`3`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`3`\n`2`\n`1`\n`0`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`3`\n`2`\n`1`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "ההדפסה קורית **לפני** הקריאה הרקורסיבית, ולכן כל קריאה מדפיסה את `n` שלה ורק אז יורדת: `3`, `2`, `1`. בקריאה `f(0)` מתקיים מקרה הבסיס, והיא חוזרת בלי להדפיס, ולכן `0` לא מודפס. `1 2 3` הוא הסדר שהיה מתקבל אילו ההדפסה הייתה **אחרי** הקריאה."
+  },
+  {
+   "num": 2,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndef g(n):\n    if n == 0:\n        return\n    g(n - 1)\n    print(n)\n\ng(3)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`3`\n`2`\n`1`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "(אין פלט)"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`0`\n`1`\n`2`\n`3`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`1`\n`2`\n`3`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "כאן ההדפסה **אחרי** הקריאה. `g(3)` קוראת ל-`g(2)` לפני שהיא מדפיסה, `g(2)` קוראת ל-`g(1)`, ו-`g(1)` קוראת ל-`g(0)`, שחוזרת מיד. רק בדרך חזרה כל קריאה ממשיכה מהשורה שאחרי הקריאה ומדפיסה: קודם `1`, אחר כך `2`, ולבסוף `3`. מי שעונה `3 2 1` קורא את הקוד מלמעלה למטה ושוכח שכל קריאה \"מחכה\" עד שהקריאה הפנימית מסתיימת."
+  },
+  {
+   "num": 3,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndef h(n):\n    if n == 0:\n        print(\"*\")\n        return\n    print(n)\n    h(n - 1)\n    print(n)\n\nh(2)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`2`\n`2`\n`1`\n`1`\n`*`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`2`\n`1`\n`*`\n`2`\n`1`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`2`\n`1`\n`*`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`2`\n`1`\n`*`\n`1`\n`2`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "כל קריאה מדפיסה את `n` לפני הירידה ושוב אחרי החזרה. בירידה: `2`, `1`, ואז `h(0)` מדפיסה `*`. בעלייה הקריאות חוזרות בסדר **הפוך**: קודם `h(1)` מסיימת ומדפיסה `1`, ורק אחריה `h(2)` מדפיסה `2`. לכן הפלט סימטרי: `2 1 * 1 2`. `2 1 * 2 1` מניח שהחזרה היא באותו סדר כמו הירידה, וזו בדיוק הטעות."
+  },
+  {
+   "num": 4,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndef ds(n):\n    if n < 10:\n        return n\n    return n % 10 + ds(n // 10)\n\nprint(ds(4072))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`4072`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`2`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`4`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`13`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "`ds` מחברת את ספרת האחדות לסכום הספרות של שאר המספר: `2 + ds(407)` = `2 + 7 + ds(40)` = `2 + 7 + 0 + ds(4)` = `2 + 7 + 0 + 4` = `13`. `4` הוא רק הערך שמקרה הבסיס מחזיר, ו-`2` היא רק הספרה הראשונה שנחתכה: שתי התשובות שוכחות שהערכים **מתחברים** בדרך חזרה."
+  },
+  {
+   "num": 5,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndef power(b, e):\n    if e == 0:\n        return 1\n    return b * power(b, e - 1)\n\nprint(power(3, 4), power(5, 0))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`81 0`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`12 1`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`81 1`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`27 1`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "`power(3, 4)` = `3 * 3 * 3 * 3 * power(3, 0)` = `81 * 1` = `81`. `power(5, 0)` מגיעה מיד למקרה הבסיס ומחזירה `1` (כל מספר בחזקת 0 הוא 1). `81 0` מתקבל אם חושבים שמקרה הבסיס מחזיר 0, אבל אז כל המכפלה הייתה 0. `27` הוא טעות של כפל אחד חסר, ו-`12` הוא `3 * 4` במקום חזקה."
+  },
+  {
+   "num": 6,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndef m(n):\n    if n <= 1:\n        return n\n    return m(n - 1) + m(n - 2)\n\nprint(m(7))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`8`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`13`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`7`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`21`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "זו סדרת פיבונאצ'י: `m(0) = 0`, `m(1) = 1`, וכל איבר הוא סכום שני הקודמים: `0, 1, 1, 2, 3, 5, 8, 13`. האיבר באינדקס 7 הוא `13`. `8` ו-`21` הם השכנים שלו בסדרה, ומתקבלים מטעות של אחד באינדקס (למשל ספירה שמתחילה מ-1)."
+  },
+  {
+   "num": 7,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "כמה פעמים **בסך הכול** נקראת הפונקציה `fib` (כולל הקריאה הראשונה) בחישוב `fib(5)`?\n```python\ndef fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(5))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`15`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`9`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`5`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`6`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "כל קריאה עם `n >= 2` מולידה שתי קריאות, ולכן עץ הקריאות מסתעף. נסמן ב-$C(n)$ את מספר הקריאות: $C(0)=C(1)=1$ ו-$C(n)=1+C(n-1)+C(n-2)$. מכאן $C(2)=3$, $C(3)=5$, $C(4)=9$, $C(5)=15$. `5` או `6` מניחים קריאה אחת לכל ערך של `n`, כמו בלולאה. `9` הוא $C(4)$. אותם ערכים מחושבים שוב ושוב (`fib(2)` נקראת 3 פעמים), ולכן מספר הקריאות גדל מעריכית."
+  },
+  {
+   "num": 8,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndef total(n):\n    return n + total(n - 1)\n\nprint(total(3))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`6`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`0`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`3`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שגיאה: `RecursionError`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "לפונקציה אין **מקרה בסיס**: `total(3)` קוראת ל-`total(2)`, ל-`total(1)`, ל-`total(0)`, ל-`total(-1)` וכן הלאה בלי סוף. כל קריאה תופסת מקום במחסנית הקריאות, ופייתון עוצרת אחרי כאלף קריאות עם `RecursionError`. מי שעונה `6` מניח שהרקורסיה \"יודעת\" לעצור ב-0, אבל רק תנאי מפורש עוצר אותה."
+  },
+  {
+   "num": 9,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "הפונקציה הבאה אמורה להחזיר $n+(n-2)+(n-4)+\\dots$ עבור כל $n\\ge 0$ שלם. היא עובדת עבור `half_sum(6)`, אבל `half_sum(5)` זורקת `RecursionError`.\n```python\ndef half_sum(n):\n    if n == 0:\n        return 0\n    return n + half_sum(n - 2)\n```\nבאיזה תנאי צריך להחליף את `if n == 0:` כדי שהפונקציה תעבוד עבור כל $n\\ge 0$?",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`if n == 0 or n == 2:`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`if n == -1:`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`if n == 1:`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`if n <= 0:`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "ממספר אי-זוגי יורדים ב-2 ועוברים מ-1 ישר ל-`-1`, בלי לפגוש את 0, ולכן `n == 0` לא מתקיים לעולם. `n <= 0` תופס גם את 0 וגם את המספרים השליליים, ו-`half_sum(5)` מחזירה `5 + 3 + 1 + 0 = 9`. `n == 1` מתקן את האי-זוגיים אבל שובר את הזוגיים (שעוברים מ-0 ל-`-2`). `n == 0 or n == 2` לא עוזר לאי-זוגיים. `n == -1` מתקן את האי-זוגיים, אבל מספר זוגי עובר מ-0 ל-`-2` ומדלג עליו. מקרה בסיס צריך לכסות **כל** מסלול אפשרי של הקריאות."
+  },
+  {
+   "num": 10,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndef rev(s):\n    if s == \"\":\n        return \"\"\n    return rev(s[1:]) + s[0]\n\nprint(rev(\"abcd\"))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`dcba`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שגיאה: `IndexError`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`bcda`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`abcd`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "`rev(\"abcd\")` = `rev(\"bcd\") + \"a\"` = `rev(\"cd\") + \"b\" + \"a\"` = ... = `\"\" + \"d\" + \"c\" + \"b\" + \"a\"`. התו הראשון מוצמד **בסוף**, ולכן המחרוזת מתהפכת: `dcba`. `bcda` הוא מה שקורה אחרי צעד אחד בלבד. `IndexError` לא קורה כי מקרה הבסיס (`s == \"\"`) נבדק לפני הגישה ל-`s[0]`."
+  },
+  {
+   "num": 11,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "מה ידפיס הקוד הבא?\n```python\ndef count(lst, x):\n    if len(lst) == 0:\n        return 0\n    if lst[0] == x:\n        return 1 + count(lst[1:], x)\n    return count(lst[1:], x)\n\nprint(count([3, 1, 3, 3, 2], 3), count([], 3))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "שגיאה: `IndexError`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`3 0`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`1 0`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`3 None`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "כל קריאה בודקת רק את האיבר הראשון ומעבירה את שאר הרשימה (`lst[1:]`) לקריאה הבאה. `3` מופיע שלוש פעמים, ולכן מתקבל `3`. רשימה ריקה מגיעה ישר למקרה הבסיס ומחזירה `0`. `None` היה מתקבל אילו מקרה הבסיס היה `return` בלי ערך. `1` מתקבל אם חושבים שהפונקציה עוצרת בהתאמה הראשונה."
+  },
+  {
+   "num": 12,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "נתונה הפונקציה הרקורסיבית:\n```python\ndef r(n):\n    if n == 0:\n        return 0\n    return 2 * n - 1 + r(n - 1)\n```\nרוצים לכתוב גרסה **איטרטיבית** שמחזירה את אותו ערך לכל $n\\ge 0$. אחרי `s = 0`, איזו לולאה צריכה לבוא (ואחריה `return s`)?",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`for i in range(1, n + 1): s += 2 * i - 1`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`for i in range(n): s += 2 * i - 1`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`for i in range(1, n + 1): s += 2 * i`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`for i in range(1, n): s += 2 * i - 1`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "הרקורסיה מחברת את $2n-1$, אחר כך את $2(n-1)-1$, וכן הלאה עד $2\\cdot 1-1$. מקרה הבסיס $n=0$ מוסיף 0. כלומר זה סכום של $2i-1$ עבור $i$ מ-1 עד $n$, שווה ל-$n^2$, ובלולאה זה `range(1, n + 1)`. `range(n)` מתחיל מ-0 ומוסיף $-1$ במקום $2n-1$, ו-`range(1, n)` מפספס את האיבר האחרון (טעות off-by-one). `s += 2 * i` מחשב סכום אחר לגמרי. העיקרון: הצעד הרקורסיבי הוא גוף הלולאה, ומקרה הבסיס הוא הערך ההתחלתי."
+  },
+  {
+   "num": 13,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "חיפוש בינארי רקורסיבי שמדפיס את `mid` בכל קריאה. מה ידפיס הקוד?\n```python\ndef bs(lst, t, lo, hi):\n    if lo > hi:\n        return -1\n    mid = (lo + hi) // 2\n    print(mid)\n    if lst[mid] == t:\n        return mid\n    if lst[mid] < t:\n        return bs(lst, t, mid + 1, hi)\n    return bs(lst, t, lo, mid - 1)\n\nlst = [1, 4, 6, 9, 13, 20, 25]\nprint(bs(lst, 20, 0, len(lst) - 1))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`3`\n`5`\n`5`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`3`\n`4`\n`5`\n`5`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`5`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`3`\n`5`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "קריאה ראשונה: `lo = 0`, `hi = 6`, `mid = 3`, מודפס `3`. `lst[3] = 9 < 20`, ולכן קוראים עם `lo = 4`. קריאה שנייה: `mid = 5`, מודפס `5`, ו-`lst[5] = 20`, נמצא. הערך `5` חוזר דרך ה-`return` לקריאה הראשונה, ומשם ל-`print` שבחוץ: `5` מודפס שוב. `3 5` שוכח את ההדפסה של הערך המוחזר. `3 4 5 5` מתאר חיפוש שמתקדם צעד אחד בכל פעם, כמו חיפוש לינארי."
+  },
+  {
+   "num": 14,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "כלי AI כתב את הפונקציה הבאה לחישוב עצרת ($n!$). היא מחזירה `0` לכל קלט. באיזו שורה הבאג?\n```python\n 1  def factorial(n):\n 2      if n == 0:\n 3          return 0\n 4      return n * factorial(n - 1)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "שורה 4"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שורה 3"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "שורה 2"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שורה 1"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "מקרה הבסיס מחזיר `0`, וכל שאר הקריאות **כופלות** בו, ולכן התוצאה תמיד `0`. לפי ההגדרה $0!=1$, והתיקון הוא `return 1`. התנאי `n == 0` עצמו בסדר: הוא עוצר ב-0. גם הצעד הרקורסיבי `n * factorial(n - 1)` נכון. כשתוצאה של רקורסיה שגויה **בכל** הקלטים, מתחילים לבדוק ממקרה הבסיס, כי כל הערכים נבנים ממנו."
+  },
+  {
+   "num": 15,
+   "kind": "mcq",
+   "topic": "recursion",
+   "question": "כלי AI כתב פונקציה רקורסיבית לסכום של רשימה:\n```python\ndef list_sum(lst):\n    if len(lst) == 1:\n        return lst[0]\n    return lst[0] + list_sum(lst[1:])\n```\nלפני שמשתמשים בה כותבים כמה בדיקות. איזו מהקריאות הבאות **תיכשל** (תזרוק שגיאה)?",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`list_sum([7])`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`list_sum([0, 0, 0])`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`list_sum([])`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`list_sum([-3, -8, -1])`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "עבור רשימה ריקה `len(lst) == 1` לא מתקיים, ולכן הפונקציה ניגשת ל-`lst[0]`, ונזרקת `IndexError`. ברשימה עם איבר אחד מקרה הבסיס עובד, ומספרים שליליים או אפסים לא מפריעים לחיבור. זו הסיבה שבודקים קוד של AI קודם כול על **מקרי קצה**: קלט ריק, איבר אחד, ערכים שליליים, ערכים חוזרים. התיקון: מקרה בסיס `if len(lst) == 0: return 0`, שמכסה גם את הרשימה הריקה."
+  },
+  {
+   "num": 16,
+   "kind": "code",
+   "topic": "recursion",
+   "question": "כתבו פונקציה **רקורסיבית** `count_char(s, c)` שמחזירה כמה פעמים התו `c` מופיע במחרוזת `s`. אין להשתמש בלולאות או ב-`s.count`. למשל `count_char(\"banana\", \"a\")` מחזירה `3`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef count_char(s, c):\n    if s == \"\":\n        return 0\n    if s[0] == c:\n        return 1 + count_char(s[1:], c)\n    return count_char(s[1:], c)\n```\n**מקרה בסיס:** מחרוזת ריקה מכילה 0 מופעים. **צעד:** בודקים את התו הראשון, סופרים 1 אם הוא `c`, ומוסיפים את התשובה עבור שאר המחרוזת `s[1:]`, שקצרה בתו אחד, ולכן הרקורסיה מתקדמת אל מקרה הבסיס.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "מקרה בסיס נכון למחרוזת ריקה",
+     "points": 3
+    },
+    {
+     "text": "בדיקת התו הראשון `s[0]`",
+     "points": 2
+    },
+    {
+     "text": "קריאה רקורסיבית על `s[1:]` והוספת 1 רק בהתאמה",
+     "points": 4
+    },
+    {
+     "text": "בלי לולאות ובלי `count`",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לבדוק את `s[0]` לפני מקרה הבסיס זורק `IndexError` על מחרוזת ריקה.",
+    "לקרוא שוב עם `s` במקום `s[1:]` יוצר רקורסיה אינסופית (`RecursionError`).",
+    "לשכוח את ה-`return` בשורת הקריאה הרקורסיבית מחזיר `None`."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה פעמים **בסך הכול** נקראת `count_char` (כולל הקריאה הראשונה) בחישוב `count_char(\"banana\", \"a\")`?",
+     "answer": 7,
+     "tol": 0,
+     "explain": "קריאה אחת לכל סיפא של המחרוזת: `banana`, `anana`, `nana`, `ana`, `na`, `a`, ועוד קריאה עם המחרוזת הריקה. 6 תווים ועוד מקרה הבסיס: 7 קריאות."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את מקרה הבסיס.",
+     "lines": [
+      "def count_char(s, c):",
+      "    if s == \"\":",
+      "___",
+      "    if s[0] == c:",
+      "        return 1 + count_char(s[1:], c)",
+      "    return count_char(s[1:], c)"
+     ],
+     "blankIndex": 2,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "        return s"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "        return 0"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "        return None"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "        return 1"
+      }
+     ],
+     "correctId": "b",
+     "code": true,
+     "explain": "במחרוזת ריקה אין אף תו, ולכן המספר הוא 0. `return 1` מוסיף 1 לכל תוצאה. `return s` מחזיר `\"\"`, ו-`1 + \"\"` זורק `TypeError`. `return None` נכשל באותו אופן."
+    },
+    {
+     "type": "findbug",
+     "prompt": "כלי AI הציע את הגרסה הבאה, והיא זורקת `IndexError`. איזו שורה שגויה?",
+     "lines": [
+      "def count_char(s, c):",
+      "    if s == \"\":",
+      "        return 0",
+      "    if s[1] == c:",
+      "        return 1 + count_char(s[1:], c)",
+      "    return count_char(s[1:], c)"
+     ],
+     "bugIndex": 3,
+     "code": true,
+     "explain": "כל קריאה בודקת את התו **הראשון** (`s[0]`) ומעבירה את השאר (`s[1:]`). `s[1]` בודק את התו השני, מפספס את הראשון, ובמחרוזת של תו אחד זורק `IndexError`."
+    },
+    {
+     "type": "order",
+     "prompt": "סדרו את שורות הפתרון.",
+     "lines": [
+      "def count_char(s, c):",
+      "    if s == \"\":",
+      "        return 0",
+      "    if s[0] == c:",
+      "        return 1 + count_char(s[1:], c)",
+      "    return count_char(s[1:], c)"
+     ],
+     "code": true,
+     "explain": "קודם מקרה הבסיס (אחרת `s[0]` על מחרוזת ריקה נכשל), אחר כך הבדיקה של התו הראשון, ולבסוף הקריאה על שאר המחרוזת."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 17,
+   "kind": "code",
+   "topic": "recursion",
+   "question": "כתבו פונקציה **רקורסיבית** `is_palindrome(s)` שמחזירה `True` אם המחרוזת `s` נקראת אותו דבר משני הכיוונים, ו-`False` אחרת. אין להשתמש בלולאות או ב-`s[::-1]`. למשל `is_palindrome(\"racecar\")` מחזירה `True`, ו-`is_palindrome(\"abca\")` מחזירה `False`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef is_palindrome(s):\n    if len(s) <= 1:\n        return True\n    if s[0] != s[-1]:\n        return False\n    return is_palindrome(s[1:-1])\n```\n**מקרה בסיס:** מחרוזת באורך 0 או 1 היא פלינדרום. **צעד:** אם התו הראשון שונה מהאחרון, זה לא פלינדרום. אחרת התשובה היא התשובה עבור האמצע `s[1:-1]`, שקצר בשני תווים, ולכן הרקורסיה מגיעה בסוף למקרה הבסיס.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "מקרה בסיס שמכסה אורך 0 ואורך 1",
+     "points": 4
+    },
+    {
+     "text": "השוואת `s[0]` עם `s[-1]` והחזרת `False`",
+     "points": 3
+    },
+    {
+     "text": "קריאה רקורסיבית על `s[1:-1]` והחזרת התוצאה שלה",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "מקרה בסיס `len(s) == 1` בלבד נכשל במחרוזות באורך זוגי.",
+    "`s[1:]` במקום `s[1:-1]` מוריד רק צד אחד.",
+    "לשכוח `return` לפני הקריאה הרקורסיבית מחזיר `None` במקום `True`."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "בגרסה הבאה הוסיפו הדפסה בתחילת כל קריאה. מה ידפיס הקוד?\n```python\ndef is_palindrome(s):\n    print(s)\n    if len(s) <= 1:\n        return True\n    if s[0] != s[-1]:\n        return False\n    return is_palindrome(s[1:-1])\n\nprint(is_palindrome(\"abca\"))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`abca`\n`False`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`abca`\n`bc`\n`b`\n`False`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`abca`\n`bca`\n`ca`\n`False`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`abca`\n`bc`\n`False`"
+      }
+     ],
+     "correctId": "d",
+     "explain": "הקריאה הראשונה מדפיסה `abca`. הקצוות `a` ו-`a` שווים, ולכן קוראים עם `s[1:-1]`, שהוא `bc`. שם `b != c`, ומוחזר `False` בלי קריאה נוספת. `bca` ו-`ca` מתקבלים אם מקצצים רק מההתחלה (`s[1:]`)."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה קריאות בסך הכול מתבצעות בחישוב `is_palindrome(\"racecar\")`?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "`racecar`, `aceca`, `cec`, `e`. בכל קריאה מקצצים שני תווים, ומחרוזת של תו אחד היא מקרה בסיס: 4 קריאות."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את תנאי מקרה הבסיס.",
+     "lines": [
+      "def is_palindrome(s):",
+      "___",
+      "        return True",
+      "    if s[0] != s[-1]:",
+      "        return False",
+      "    return is_palindrome(s[1:-1])"
+     ],
+     "blankIndex": 1,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "    if len(s) <= 2:"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "    if len(s) <= 1:"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "    if len(s) == 1:"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "    if s[0] == s[-1]:"
+      }
+     ],
+     "correctId": "b",
+     "code": true,
+     "explain": "מחרוזת ריקה או של תו אחד היא תמיד פלינדרום. אורך זוגי מגיע בסוף למחרוזת **ריקה** ואורך אי-זוגי לתו אחד, ולכן צריך לכסות את שניהם. `== 1` נכשל באורך זוגי (`s[0]` על מחרוזת ריקה), `<= 2` מחזיר `True` עבור `ab`, ו-`s[0] == s[-1]` מחליט לפי הקצוות בלבד."
+    },
+    {
+     "type": "findbug",
+     "prompt": "כלי AI כתב את הגרסה הבאה. איזו שורה שגויה?",
+     "lines": [
+      "def is_palindrome(s):",
+      "    if len(s) <= 1:",
+      "        return True",
+      "    if s[0] != s[-1]:",
+      "        return False",
+      "    return is_palindrome(s[1:])"
+     ],
+     "bugIndex": 5,
+     "code": true,
+     "explain": "אחרי שבדקנו את שני הקצוות צריך להוריד **את שניהם**. `s[1:]` מוריד רק את הראשון, ואז הקריאה הבאה משווה את התו השני לתו האחרון. למשל `aba` הופך ל-`ba`, ומוחזר `False`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 18,
+   "kind": "code",
+   "topic": "recursion",
+   "question": "כתבו פונקציה **רקורסיבית** `rec_max(lst)` שמקבלת רשימה **לא ריקה** של מספרים ומחזירה את הגדול ביותר. אין להשתמש בלולאות או ב-`max`/`sorted`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef rec_max(lst):\n    if len(lst) == 1:\n        return lst[0]\n    m = rec_max(lst[1:])\n    if lst[0] > m:\n        return lst[0]\n    return m\n```\n**מקרה בסיס:** ברשימה של איבר אחד הוא המקסימום. **צעד:** מחשבים ברקורסיה את המקסימום `m` של שאר הרשימה ומחזירים את הגדול מבין `lst[0]` ו-`m`. הרשימה קצרה באיבר אחד בכל קריאה. מקרה הבסיס **לא** `return 0`, כי אז רשימה של מספרים שליליים תחזיר 0.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "מקרה בסיס לרשימה של איבר אחד שמחזיר את האיבר",
+     "points": 3
+    },
+    {
+     "text": "קריאה רקורסיבית על `lst[1:]`",
+     "points": 3
+    },
+    {
+     "text": "השוואה נכונה בין `lst[0]` למקסימום של השאר",
+     "points": 3
+    },
+    {
+     "text": "בלי לולאות ובלי `max`",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "מקרה בסיס שמחזיר `0` נכשל כשכל המספרים שליליים.",
+    "לקרוא ל-`rec_max(lst[1:])` פעמיים (פעם בהשוואה ופעם ב-`return`) מכפיל את מספר הקריאות בכל רמה, והזמן הופך למעריכי."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה קריאות בסך הכול מתבצעות בחישוב `rec_max([4, 8, 1, 6, 3, 5])`?",
+     "answer": 6,
+     "tol": 0,
+     "explain": "כל קריאה מקצרת את הרשימה באיבר אחד, מ-6 איברים ועד איבר אחד: 6 קריאות."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את מקרה הבסיס.",
+     "lines": [
+      "def rec_max(lst):",
+      "    if len(lst) == 1:",
+      "___",
+      "    m = rec_max(lst[1:])",
+      "    if lst[0] > m:",
+      "        return lst[0]",
+      "    return m"
+     ],
+     "blankIndex": 2,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "        return lst[0]"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "        return lst[1]"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "        return 0"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "        return lst"
+      }
+     ],
+     "correctId": "a",
+     "code": true,
+     "explain": "ברשימה עם איבר אחד הוא עצמו המקסימום. `return 0` נראה סביר, אבל נכשל כשכל המספרים שליליים (`[-5, -2, -9]` היה מחזיר `0`). `lst[1]` לא קיים ברשימה של איבר אחד."
+    },
+    {
+     "type": "findbug",
+     "prompt": "כלי AI כתב את הגרסה הבאה. איזו שורה שגויה?",
+     "lines": [
+      "def rec_max(lst):",
+      "    if len(lst) == 1:",
+      "        return lst[0]",
+      "    m = rec_max(lst[1:])",
+      "    if lst[0] < m:",
+      "        return lst[0]",
+      "    return m"
+     ],
+     "bugIndex": 4,
+     "code": true,
+     "explain": "`m` הוא המקסימום של שאר הרשימה. מחזירים את `lst[0]` רק אם הוא **גדול** מ-`m`. עם `<` הפונקציה מחזירה ערך שגוי, למשל עבור `[3, 9, 2]` היא מחזירה `3`."
+    },
+    {
+     "type": "choice",
+     "prompt": "רוצים לבדוק את `rec_max` לפני שמשתמשים בה. איזו קבוצת בדיקות היא הטובה ביותר?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "איבר אחד, מקסימום בהתחלה, מקסימום בסוף, כל המספרים שליליים, ערך מקסימלי שחוזר פעמיים"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "רשימה אחת גדולה מאוד, כדי לבדוק מהירות"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "שלוש רשימות אקראיות ארוכות של מספרים חיוביים"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "אין צורך בבדיקות אם כלי ה-AI אמר שהקוד נכון"
+      }
+     ],
+     "correctId": "a",
+     "explain": "בדיקות טובות מכוונות ל**מקרי קצה**, שבהם קוד נשבר: מקרה הבסיס (איבר אחד), המקסימום בכל אחד מהקצוות, מספרים שליליים (שתופסים את הבאג `return 0`) וערכים חוזרים. רשימות אקראיות של חיוביים מפספסות בדיוק את הבאגים האלה. ההבטחה של כלי AI שהקוד נכון היא לא בדיקה."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 19,
+   "kind": "code",
+   "topic": "recursion",
+   "question": "כתבו פונקציה **רקורסיבית** `power(b, e)` שמחשבת $b^e$ עבור $e\\ge 0$ שלם, ומבצעת רק בערך $\\log_2 e$ קריאות רקורסיביות. רמז: $b^{e}=b^{e/2}\\cdot b^{e/2}$ כאשר $e$ זוגי. אין להשתמש ב-`**` או ב-`pow`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef power(b, e):\n    if e == 0:\n        return 1\n    half = power(b, e // 2)\n    if e % 2 == 0:\n        return half * half\n    return b * half * half\n```\n**מקרה בסיס:** $b^0=1$. **צעד:** מחשבים **פעם אחת** את `half = power(b, e // 2)`. אם $e$ זוגי התוצאה היא `half * half`. אם $e$ אי-זוגי, `e // 2` מעגל למטה, ולכן צריך עוד כפל אחד ב-`b`. המעריך קטן בחצי בכל קריאה, ולכן יש $O(\\log e)$ קריאות.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "מקרה בסיס `e == 0` מחזיר 1",
+     "points": 3
+    },
+    {
+     "text": "קריאה רקורסיבית אחת בלבד עם `e // 2`",
+     "points": 5
+    },
+    {
+     "text": "טיפול נכון במעריך זוגי ובמעריך אי-זוגי",
+     "points": 5
+    },
+    {
+     "text": "בלי `**` ובלי `pow`",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "לכתוב `power(b, e // 2) * power(b, e // 2)` מבצע שתי קריאות בכל רמה, ומספר הקריאות חוזר להיות $O(e)$.",
+    "`e / 2` במקום `e // 2` מייצר `float` שלא מגיע ל-0.",
+    "לשכוח את הכפל הנוסף ב-`b` במעריך אי-זוגי."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה קריאות בסך הכול מתבצעות בחישוב `power(2, 13)` בפתרון היעיל?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "המעריך בכל קריאה: `13`, `6`, `3`, `1`, `0`. חמש קריאות, כי המעריך קטן בחצי בכל פעם."
+    },
+    {
+     "type": "numeric",
+     "prompt": "ובגרסה הפשוטה `return b * power(b, e - 1)` (עם אותו מקרה בסיס), כמה קריאות יש בחישוב `power(2, 13)`?",
+     "answer": 14,
+     "tol": 0,
+     "explain": "המעריך יורד ב-1: `13, 12, ..., 0`, כלומר 14 קריאות. ככל שהמעריך גדל, ההבדל בין $e+1$ לבין בערך $\\log_2 e$ קריאות הופך עצום."
+    },
+    {
+     "type": "choice",
+     "prompt": "מהי סיבוכיות זמן הריצה של הפתרון היעיל כפונקציה של המעריך $n$ (מספר הקריאות)?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$O(n)$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$O(n^2)$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$O(\\log n)$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$O(1)$"
+      }
+     ],
+     "correctId": "c",
+     "explain": "המעריך קטן בחצי בכל קריאה, ולכן יש בערך $\\log_2 n+1$ קריאות, כמו בחיפוש בינארי. $O(n)$ היא הסיבוכיות של הגרסה הפשוטה."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את המקרה של מעריך זוגי.",
+     "lines": [
+      "def power(b, e):",
+      "    if e == 0:",
+      "        return 1",
+      "    half = power(b, e // 2)",
+      "    if e % 2 == 0:",
+      "___",
+      "    return b * half * half"
+     ],
+     "blankIndex": 5,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "        return half"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "        return half * 2"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "        return b * half"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "        return half * half"
+      }
+     ],
+     "correctId": "d",
+     "code": true,
+     "explain": "אם $e$ זוגי אז $b^e=b^{e/2}\\cdot b^{e/2}$, כלומר `half * half`. `half * 2` מכפיל ב-2 במקום להעלות בריבוע. `b * half` נכון רק במקרה עבור $e=2$, ונכשל למשל ב-`power(3, 4)`."
+    },
+    {
+     "type": "findbug",
+     "prompt": "כלי AI כתב את הגרסה הבאה, והיא זורקת `RecursionError`. איזו שורה שגויה?",
+     "lines": [
+      "def power(b, e):",
+      "    if e == 0:",
+      "        return 1",
+      "    half = power(b, e / 2)",
+      "    if e % 2 == 0:",
+      "        return half * half",
+      "    return b * half * half"
+     ],
+     "bugIndex": 3,
+     "code": true,
+     "explain": "`e / 2` מחזיר `float`: `13 / 2` הוא `6.5`, אחר כך `3.25` וכן הלאה. המעריך אף פעם לא יוצא בדיוק `0` אחרי מספר סביר של קריאות, ולכן מקרה הבסיס לא מתקיים ונזרקת `RecursionError`. צריך חילוק שלם `//`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 14
+  }
+ ]
+}

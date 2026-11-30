@@ -1,0 +1,73 @@
+{
+ "SAMP-07-Q1": [
+  {
+   "type": "concept",
+   "why": "definition of a Socratic dialogue with AI, week-7 syllabus (graded questions, follow-ups, explanations and counterexamples, critical checking)",
+   "target": "answer"
+  }
+ ],
+ "SAMP-07-Q2": [
+  {
+   "type": "concept",
+   "why": "judging follow-up questions: specific, testable edge-case questions vs vague or answer-only prompts (week 7)",
+   "target": "answer"
+  }
+ ],
+ "SAMP-07-Q3": [
+  {
+   "type": "concept",
+   "why": "role of counterexamples in checking a general claim (week 7); 6 % 4 == 2 refutes the claim",
+   "target": "answer"
+  }
+ ],
+ "SAMP-07-Q4": [
+  {
+   "type": "stdout",
+   "code": "print(-7 // 2, int(-7 / 2))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-07-Q5": [
+  {
+   "type": "stdout",
+   "code": "s = \"education\"\ncount = 0\nfor i in range(1, len(s)):\n    if s[i] in \"aeiou\":\n        count += 1\nprint(count)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-07-Q6": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "cands = [(1, 2, 3), (3, 1, 2), (1, 3, 2), (2, 1, 3)]\nout = []\nfor a, b, c in cands:\n    if a > b and a > c:\n        m = a\n    elif b > a:\n        m = b\n    else:\n        m = c\n    if m != max(a, b, c):\n        out.append('`a, b, c = %d, %d, %d`' % (a, b, c))\nprint(' | '.join(out))",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-07-Q7": [
+  {
+   "type": "stdout",
+   "code": "for i in range(10, 0, -2):\n    print(i, end=\" \")",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-07-Q8": [
+  {
+   "type": "concept",
+   "why": "the structured AI work cycle of week 7: understand/decompose, graded questions, critical checking, understand and disclose",
+   "target": "answer"
+  }
+ ],
+ "SAMP-07-Q9": [
+  {
+   "type": "concept",
+   "why": "course AI policy from the syllabus: weeks 1-6 no AI, from week 7 allowed, transparency (tool + purpose) and responsibility (understand every line, checked in the defense)",
+   "target": "answer"
+  }
+ ]
+}

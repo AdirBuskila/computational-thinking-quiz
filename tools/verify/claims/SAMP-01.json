@@ -1,0 +1,50 @@
+{
+ "SAMP-01-Q1": [
+  {
+   "type": "stdout",
+   "code": "x = 5\nx = x * 2\nx = x + 1\nx = x * 2\nprint(x)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-01-Q2": [
+  {
+   "type": "stdout",
+   "code": "print(\"7 + 3\")\nprint(7 + 3)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-01-Q3": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "worst = 0\nfor secret in range(1, 1001):\n    lo, hi, q = 1, 1000, 0\n    while lo < hi:\n        mid = (lo + hi) // 2\n        q += 1\n        if secret > mid:\n            lo = mid + 1\n        else:\n            hi = mid\n    worst = max(worst, q)\nprint(worst)",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-01-Q4": [
+  {
+   "type": "concept",
+   "why": "week-1 syllabus: computational thinking = decomposition, abstraction, algorithm design; course summary says understanding principles, not memorizing syntax",
+   "target": "answer"
+  }
+ ],
+ "SAMP-01-Q5": [
+  {
+   "type": "concept",
+   "why": "week-1 syllabus: what a computer can and cannot do; the halting problem is undecidable (Turing 1936), independent of hardware speed or AI",
+   "target": "answer"
+  }
+ ],
+ "SAMP-01-Q6": [
+  {
+   "type": "concept",
+   "why": "course summary in the syllabus: AI does not lower the bar, it raises it; AI allowed from week 7 under transparency and responsibility rules",
+   "target": "answer"
+  }
+ ]
+}

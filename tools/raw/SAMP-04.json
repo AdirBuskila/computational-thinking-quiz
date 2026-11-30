@@ -1,0 +1,1283 @@
+{
+ "examCode": "SAMP-04",
+ "examLabel": "סט מקורי בסגנון מבחן · שבוע 4: יסודות פייתון: משתנים, טיפוסים, ביטויים והמרות",
+ "year": 2026,
+ "sourceFile": "original (AI-authored, no past exams exist for this course)",
+ "questions": [
+  {
+   "num": 1,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\nx = 5\ny = x\nx = x + 3\nprint(x, y)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`8 8`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`5 8`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`8 5`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`8 3`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "השמה `y = x` מעתיקה את **הערך** הנוכחי של `x` (כלומר 5) אל `y`. השינוי המאוחר של `x` ל-8 לא משפיע על `y`, ולכן מודפס `8 5`. מי שבחר `8 8` חשב ש-`y` \"עוקב\" אחרי `x`; מי שבחר `8 3` בלבל בין הערך של `y` לבין התוספת 3."
+  },
+  {
+   "num": 2,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "תלמיד ניסה להחליף בין ערכי שני משתנים. מה ידפיס הקוד?\n```python\na = 3\nb = 7\na = b\nb = a\nprint(a, b)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`7 7`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`3 3`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`7 3`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`3 7`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "אחרי `a = b` הערך 3 של `a` **נמחק** ושני המשתנים מחזיקים 7. השורה `b = a` מעתיקה 7 אל `b`, ולכן מודפס `7 7`. התשובה `7 3` היא מה שהתלמיד רצה, אבל כדי לקבל אותה צריך משתנה עזר (`temp = a`) או השמה מקבילה `a, b = b, a`."
+  },
+  {
+   "num": 3,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\na = 2\nb = 5\na, b = b, a + b\nprint(a, b)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`2 7`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`5 10`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`7 5`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`5 7`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "בהשמה מקבילה פייתון מחשב **קודם** את כל הצד הימני עם הערכים הישנים: `b` הוא 5 ו-`a + b` הוא $2+5=7$, ורק אז מציב. לכן `a` מקבל 5 ו-`b` מקבל 7. מי שבחר `5 10` ביצע את ההשמות אחת אחרי השנייה (קודם `a = 5` ואז `b = 5 + 5`), ו-`2 7` ממי שחשב שרק `b` מתעדכן."
+  },
+  {
+   "num": 4,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\nprint(type(7 / 7), type(7 // 7))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`<class 'int'> <class 'int'>`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`<class 'float'> <class 'int'>`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`1.0 1`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`<class 'float'> <class 'float'>`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "האופרטור `/` מחזיר **תמיד** `float`, גם כשהחילוק יוצא שלם (`7 / 7` הוא `1.0`). האופרטור `//` על שני `int` מחזיר `int`. `type` מדפיס את המחלקה ולא את הערך, ולכן `1.0 1` שגוי."
+  },
+  {
+   "num": 5,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\nprint(True + True, type(3 > 2))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`2 <class 'int'>`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`2 <class 'bool'>`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`True <class 'bool'>`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`TrueTrue <class 'bool'>`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "תוצאה של השוואה כמו `3 > 2` היא מטיפוס `bool`. בחישוב אריתמטי `True` מתנהג כמו 1, ולכן `True + True` הוא 2. `TrueTrue` הוא מה שהיה יוצא ממחרוזות (`\"True\" + \"True\"`), לא מערכי אמת."
+  },
+  {
+   "num": 6,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\nprint(17 / 5, 17 // 5, 17 % 5)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`3 3 2`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`3.4 3.4 2`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`3.4 3 2`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`3.4 3 3`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "`/` הוא חילוק רגיל ומחזיר `3.4`. `//` הוא חילוק שלם: $5\\cdot 3=15\\le 17$, ולכן 3. `%` נותן את השארית: $17-15=2$. מי שבחר `3 3 2` חשב ש-`/` בין שלמים חותך כמו בשפת C."
+  },
+  {
+   "num": 7,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\nprint(-7 // 2, -7 % 2)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`-3 -1`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`-4 -1`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`-3 1`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`-4 1`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "בפייתון `//` מעגל **כלפי מטה** (לכיוון מינוס אינסוף): $-3.5$ מתעגל ל-$-4$. השארית מוגדרת כך ש-$(-7 // 2)\\cdot 2 + (-7 \\% 2) = -7$, כלומר $-8 + 1 = -7$, ולכן `%` נותן 1. `-3 -1` הוא מה שקורה בשפת C, שבה החילוק חותך לכיוון 0."
+  },
+  {
+   "num": 8,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\nprint(2 ** 3 ** 2, -2 ** 2)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`512 -4`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`64 -4`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`512 4`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`64 4`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "`**` מתבצע **מימין לשמאל**: `2 ** 3 ** 2` הוא $2^{(3^2)}=2^9=512$ ולא $(2^3)^2=64$. בנוסף `**` חזק מהמינוס האונרי, ולכן `-2 ** 2` הוא $-(2^2)=-4$. מי שבחר 64 חישב משמאל לימין; מי שבחר 4 חשב $(-2)^2$."
+  },
+  {
+   "num": 9,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\nprint(10 - 4 / 2 * 3)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`4`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`4.0`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`9.333333333333334`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`9.0`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "`/` ו-`*` חזקים מ-`-` ומתבצעים משמאל לימין: `4 / 2` הוא `2.0`, כפול 3 נותן `6.0`, ו-$10-6.0$ נותן `4.0`. התוצאה `float` כי היה בדרך `/`, ולכן `4` בלי נקודה שגוי. `9.0` הוא מה שיוצא מחיסור לפני חילוק."
+  },
+  {
+   "num": 10,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\ns = \"ab\"\nprint(s * 3 + \"c\")\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "שגיאה: `TypeError`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`ab3c`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`abcabcabc`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`abababc`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "`*` בין מחרוזת למספר שלם משכפל אותה: `\"ab\" * 3` הוא `ababab`. הכפל חזק מהחיבור, ולכן רק אחר כך משרשרים `c`. `abcabcabc` מתקבל אם מחברים קודם ואז כופלים; כפל מחרוזת ב-`int` חוקי לגמרי ולכן אין `TypeError`."
+  },
+  {
+   "num": 11,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\ns = \"Python\"\nprint(len(s), s[0], s[-1])\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`5 P n`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`6 P o`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`6 y n`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`6 P n`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "`len` סופר את כל התווים: 6. האינדקס הראשון הוא 0, ולכן `s[0]` הוא `P`. אינדקס שלילי סופר מהסוף: `s[-1]` הוא התו האחרון, `n`. `6 y n` מתקבל ממי שמתחיל לספור מ-1; `5 P n` ממי שמבלבל בין האורך לאינדקס האחרון (5)."
+  },
+  {
+   "num": 12,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\nx = \"5\"\nprint(x + 5)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`55`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שגיאה: `TypeError`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`10`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שגיאה: `ValueError`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "אי אפשר לחבר `str` ל-`int`: פייתון לא ממיר בעצמו, ולכן נזרקת `TypeError`. כדי לקבל 10 צריך `int(x) + 5`, וכדי לקבל `55` צריך `x + str(5)`. `ValueError` נזרקת כשהטיפוס נכון אבל הערך לא ניתן להמרה (למשל `int(\"abc\")`)."
+  },
+  {
+   "num": 13,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\nprint(int(\"3.5\"))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "שגיאה: `ValueError`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`3`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`3.5`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`4`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "`int` של **מחרוזת** מצפה לספרות של מספר שלם בלבד, ולכן `\"3.5\"` גורם ל-`ValueError`. `int(3.5)` (מספר ולא מחרוזת) היה נותן 3, כי `int` על `float` חותך את החלק השברי. הדרך הנכונה למחרוזת כזו: `int(float(\"3.5\"))`."
+  },
+  {
+   "num": 14,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\nprint(int(3.9), float(\"2\"), str(4) + \"1\")\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`3 2.0 41`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`3 2.0 5`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`4 2.0 41`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`3 2 5`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "`int(3.9)` **חותך** ולא מעגל, ולכן 3. `float(\"2\")` הוא `2.0`. `str(4) + \"1\"` הוא שרשור של שתי מחרוזות: `41`. `4` בהתחלה מתקבל ממי שחשב ש-`int` מעגל; `5` בסוף ממי שחיבר כמספרים."
+  },
+  {
+   "num": 15,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\nהקלט מהמשתמש (שורה אחרי שורה): `7`\n```python\nx = input()\nprint(x * 3)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`777`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`7 7 7`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`21`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שגיאה: `TypeError`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "`input()` מחזירה **תמיד** מחרוזת, גם כשהמשתמש הקליד ספרות. `\"7\" * 3` משכפל את המחרוזת: `777`. כדי לקבל 21 צריך `int(input()) * 3`."
+  },
+  {
+   "num": 16,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\nהקלט מהמשתמש (שורה אחרי שורה): `3`, `4`\n```python\na = int(input())\nb = input()\nprint(a * 2, b * 2)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`6 44`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`33 44`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`6 8`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`6 4`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "רק הקלט הראשון הומר ל-`int`, ולכן `a * 2` הוא 6. הקלט השני נשאר המחרוזת `\"4\"` ו-`b * 2` הוא `44`. `6 8` מתקבל ממי ששכח ש-`input()` מחזירה מחרוזת."
+  },
+  {
+   "num": 17,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\nprint(\"a\", \"b\", sep=\"-\", end=\"!\")\nprint(\"c\")\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`a-b-!c`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`a-b!c`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`a-b!`\n`c`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`a b-!c`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "`sep` מפריד **בין** הערכים (`a-b`), ו-`end` מחליף את ירידת השורה שבסוף ההדפסה. כיוון ש-`end=\"!\"`, אין ירידת שורה, וההדפסה הבאה ממשיכה באותה שורה: `a-b!c`. מי שבחר שתי שורות שכח ש-`end` מחליף את ה-`\\n` ולא מתווסף אליו."
+  },
+  {
+   "num": 18,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\nהקלט מהמשתמש (שורה אחרי שורה): `7`\n```python\nx = input()\nprint(f\"{x} * 2 = {x * 2}\")\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`7 * 2 = 77`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`7 * 2 = 14`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`{x} * 2 = {x * 2}`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שגיאה: `TypeError`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "בתוך f-string מה שבסוגריים מסולסלים מחושב כביטוי פייתון. `x` הוא המחרוזת `\"7\"` (מ-`input()`), ולכן `x * 2` הוא `77`. `14` היה יוצא רק אחרי `int(x)`; `{x} * 2 = {x * 2}` מודפס כפשוטו רק אם שוכחים את האות `f` לפני המרכאות."
+  },
+  {
+   "num": 19,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "מה ידפיס הקוד הבא?\n```python\nprint(round(7 / 2), round(3.14159, 2), abs(-4))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`3.5 3.14 4`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`3 3.14 4`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`4 3.14 4`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`4 3.1 -4`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "`7 / 2` הוא `3.5`, ו-`round` בלי ארגומנט שני מחזיר שלם: 4. `round(3.14159, 2)` שומר שתי ספרות אחרי הנקודה: `3.14`. `abs` מחזיר ערך מוחלט: 4. `3` בהתחלה מתקבל ממי שבלבל בין `round` ל-`int` (שחותך)."
+  },
+  {
+   "num": 20,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "התוכנית אמורה לקרוא שני מספרים שלמים (שורות 1-2 מדמות את מה ש-`input()` מחזירה) ולהדפיס את הסכום והממוצע: `42 21.0`. בקוד יש באג אחד. באיזו שורה הוא נמצא?\n```python\n 1  a = \"12\"   # as returned by input()\n 2  b = \"30\"   # as returned by input()\n 3  total = a + b\n 4  avg = total / 2\n 5  print(total, avg)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "שורה 5"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שורה 3"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "שורה 1"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שורה 4"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "הערכים שמגיעים מ-`input()` הם מחרוזות, ולכן בשורה 3 `a + b` **משרשר** ומקבלים `\"1230\"`. השגיאה מתגלה רק בשורה 4 (`TypeError` בחילוק מחרוזת), אבל שם היא רק מתפרצת: המקור הוא שורה 3. התיקון: `total = int(a) + int(b)`. שורות 1-2 נתונות (כך `input()` מתנהגת), ושורה 5 מדפיסה נכון את מה שחושב."
+  },
+  {
+   "num": 21,
+   "kind": "mcq",
+   "topic": "python_basics",
+   "question": "התוכנית אמורה להדפיס `3 min 20 sec` עבור 200 שניות. בקוד יש באג אחד. באיזו שורה הוא נמצא?\n```python\n 1  seconds = 200\n 2  minutes = seconds / 60\n 3  rest = seconds % 60\n 4  print(minutes, \"min\", rest, \"sec\")\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "שורה 4"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שורה 3"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "שורה 2"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "שורה 1"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "`/` מחזיר `float` עם שבר: `200 / 60` הוא `3.3333333333333335`, ולכן במקום 3 דקות מודפס שבר. צריך חילוק שלם `seconds // 60`. שורה 3 נכונה: `%` נותן את השניות שנשארו, 20. שורה 4 מדפיסה עם רווחים בין הערכים כנדרש."
+  },
+  {
+   "num": 22,
+   "kind": "code",
+   "topic": "python_basics",
+   "question": "כתבו תוכנית שקוראת מהמשתמש שני מספרים שלמים, כל אחד בשורה נפרדת, ומדפיסה בשורה אחת את הסכום שלהם ובשורה שנייה את הממוצע שלהם. למשל עבור הקלטים `7` ו-`4` הפלט הוא `11` ואחריו `5.5`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\na = int(input())\nb = int(input())\ntotal = a + b\nprint(total)\nprint(total / 2)\n```\n`input()` מחזירה מחרוזת, ולכן ממירים כל קלט ל-`int` מיד כשקוראים אותו. החיבור מתבצע על מספרים, והממוצע מחושב עם `/` כדי לשמור על החלק השברי (`5.5` ולא 5).",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "קריאת שני הקלטים והמרתם ל-`int`",
+     "points": 4
+    },
+    {
+     "text": "חישוב והדפסה של הסכום",
+     "points": 3
+    },
+    {
+     "text": "חישוב הממוצע עם `/` והדפסתו",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "שכחת `int` גורמת לשרשור: `\"7\" + \"4\"` הוא `74`.",
+    "`total // 2` מאבד את החצי: עבור 7 ו-4 יוצא 5 במקום `5.5`.",
+    "`int(a + b)` ממיר **אחרי** השרשור, ולכן גם הוא נותן 74."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "נריץ את הפתרון עם הקלטים `7` ואחריו `4`. מה יודפס?\n```python\na = int(input())\nb = int(input())\ntotal = a + b\nprint(total)\nprint(total / 2)\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`74`\n`37.0`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`11`\n`5.5`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`11`\n`5`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`11`\n`5.0`"
+      }
+     ],
+     "correctId": "b",
+     "explain": "$7+4=11$, ו-`11 / 2` הוא `5.5`: האופרטור `/` מחזיר `float` ושומר על החצי."
+    },
+    {
+     "type": "choice",
+     "prompt": "תלמיד שכח את ההמרות וכתב את הגרסה הבאה. מה תדפיס הגרסה שלו עבור הקלטים `7` ו-`4`?\n```python\na = input()\nb = input()\ntotal = a + b\nprint(total)\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`11`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`74`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`7 4`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "שגיאה: `TypeError`"
+      }
+     ],
+     "correctId": "b",
+     "explain": "בלי `int` שני הקלטים הם מחרוזות, ו-`+` משרשר: `\"7\" + \"4\"` הוא `74`. אין שגיאה בשרשור; השגיאה הייתה מגיעה רק בשורה `total / 2`."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "בגרסה הבאה הקלט הוחלף בערכים קבועים (כמו ש-`input()` מחזירה אותם). השלימו את השורה החסרה כך ש-`total` יהיה 11 ו-`avg` יהיה `5.5`.",
+     "lines": [
+      "a = \"7\"",
+      "b = \"4\"",
+      "___",
+      "avg = total / 2"
+     ],
+     "blankIndex": 2,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "total = a + b"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "total = int(a + b)"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "total = int(a) + int(b)"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "total = int(a) + b"
+      }
+     ],
+     "correctId": "c",
+     "code": true,
+     "explain": "צריך להמיר **כל אחד** מהערכים לפני החיבור. `int(a + b)` ממיר אחרי השרשור ונותן 74, ו-`int(a) + b` מחבר `int` עם `str` ונכשל ב-`TypeError`."
+    },
+    {
+     "type": "numeric",
+     "prompt": "איזה מספר תדפיס השורה השנייה של הפתרון עבור הקלטים `10` ו-`5`?",
+     "answer": 7.5,
+     "tol": 0,
+     "explain": "$10+5=15$, ו-`15 / 2` הוא `7.5`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 23,
+   "kind": "code",
+   "topic": "python_basics",
+   "question": "כתבו תוכנית שקוראת מספר שלם אי-שלילי של שניות ומדפיסה אותו בפורמט `h:m:s` (שעות, דקות ושניות, בלי אפסים מובילים). למשל עבור `3725` יודפס `1:2:5`, ועבור `59` יודפס `0:0:59`. השתמשו ב-`//` וב-`%` ובהדפסה עם f-string.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ntotal = int(input())\nh = total // 3600\nm = total % 3600 // 60\ns = total % 60\nprint(f\"{h}:{m}:{s}\")\n```\nשעה היא 3600 שניות, ולכן `total // 3600` נותן את השעות השלמות. `total % 3600` הן השניות שנשארו אחרי השעות, ומהן `// 60` נותן את הדקות. השניות הן `total % 60` (מה שנשאר אחרי הדקות השלמות).",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "קריאת הקלט והמרתו ל-`int`",
+     "points": 2
+    },
+    {
+     "text": "חישוב השעות עם `// 3600`",
+     "points": 3
+    },
+    {
+     "text": "חישוב הדקות מהשארית (`% 3600 // 60`)",
+     "points": 3
+    },
+    {
+     "text": "חישוב השניות והדפסה בפורמט הנדרש",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "`total // 60` לבד נותן את **כל** הדקות (62 עבור 3725) ולא את הדקות שאחרי השעה.",
+    "שימוש ב-`/` במקום `//` מייצר `float` עם שבר.",
+    "שכחת `int(...)` סביב `input()`: אז `//` על מחרוזת נכשל ב-`TypeError`."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "עבור הקלט `3725`, מה ערכו של `m` אחרי השורה השלישית של הפתרון?",
+     "answer": 2,
+     "tol": 0,
+     "explain": "`3725 % 3600` הוא 125 שניות שנשארו אחרי השעה השלמה, ו-`125 // 60` הוא 2 דקות."
+    },
+    {
+     "type": "choice",
+     "prompt": "תלמיד כתב את השורה של הדקות בלי `% 3600`. מה תדפיס הגרסה שלו עבור הקלט `3725`?\n```python\ntotal = int(input())\nh = total // 3600\nm = total // 60\ns = total % 60\nprint(f\"{h}:{m}:{s}\")\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`1:2:5`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`1:62:5`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`1:2.0833333333333335:5`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`62:1:5`"
+      }
+     ],
+     "correctId": "b",
+     "explain": "`3725 // 60` הוא 62: אלה **כל** הדקות, כולל אלה שכבר נספרו בשעה. לכן צריך קודם להוריד את השעות השלמות עם `% 3600`."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את השורה שמחשבת את השניות (הקלט הוחלף בערך קבוע).",
+     "lines": [
+      "total = 3725",
+      "h = total // 3600",
+      "m = total % 3600 // 60",
+      "___"
+     ],
+     "blankIndex": 3,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "s = total // 60"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "s = total % 60"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "s = total % 3600"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "s = total - 60"
+      }
+     ],
+     "correctId": "b",
+     "code": true,
+     "explain": "השניות הן השארית בחלוקה ל-60: `3725 % 60` הוא 5. `total // 60` נותן את מספר הדקות (62), ו-`total % 3600` את השניות שנשארו אחרי השעה (125)."
+    },
+    {
+     "type": "findbug",
+     "prompt": "בגרסה הבאה יש באג אחד. באיזו שורה?",
+     "lines": [
+      "total = 7384",
+      "h = total // 3600",
+      "m = total % 3600 / 60",
+      "s = total % 60"
+     ],
+     "bugIndex": 2,
+     "code": true,
+     "explain": "`/` מחזיר `float` עם שבר (`184 / 60` הוא בערך `3.07`). הדקות חייבות חילוק שלם `//`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 24,
+   "kind": "code",
+   "topic": "python_basics",
+   "question": "כתבו תוכנית שקוראת מספר שלם תלת-ספרתי (בין 100 ל-999) ומדפיסה את המספר שמתקבל מהיפוך סדר הספרות שלו, **כמספר**. למשל עבור `472` יודפס `274`, ועבור `350` יודפס `53`. השתמשו רק בפעולות חשבון (`//` ו-`%`), בלי פעולות על מחרוזות.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\nn = int(input())\nunits = n % 10\ntens = n // 10 % 10\nhundreds = n // 100\nrev = units * 100 + tens * 10 + hundreds\nprint(rev)\n```\n`% 10` מחלץ את ספרת האחדות ו-`// 10` מוחק אותה. כך `n // 10 % 10` היא ספרת העשרות ו-`n // 100` ספרת המאות. בהרכבה כל ספרה עוברת למקום הנגדי: האחדות כפול 100 והמאות כפול 1.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "קריאת הקלט והמרה ל-`int`",
+     "points": 2
+    },
+    {
+     "text": "חילוץ שלוש הספרות עם `//` ו-`%`",
+     "points": 5
+    },
+    {
+     "text": "הרכבת המספר ההפוך",
+     "points": 2
+    },
+    {
+     "text": "הדפסה",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "`n % 10 // 10` (סדר הפעולות הפוך) תמיד נותן 0.",
+    "הרכבה בלי להחליף מקומות מחזירה את המספר המקורי.",
+    "ציפייה ל-`053`: מספר שלם לא שומר אפסים מובילים."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "עבור הקלט `472`, מה ערכו של `tens`?",
+     "answer": 7,
+     "tol": 0,
+     "explain": "`472 // 10` הוא 47 (מוחקים את ספרת האחדות), ו-`47 % 10` הוא 7."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את השורה החסרה (הקלט הוחלף בערך קבוע).",
+     "lines": [
+      "n = 472",
+      "units = n % 10",
+      "___",
+      "hundreds = n // 100",
+      "rev = units * 100 + tens * 10 + hundreds"
+     ],
+     "blankIndex": 2,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "tens = n // 10 % 10"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "tens = n // 10"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "tens = n % 100"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "tens = n % 10 // 10"
+      }
+     ],
+     "correctId": "a",
+     "code": true,
+     "explain": "קודם מוחקים את האחדות (`// 10` נותן 47) ואז לוקחים את האחרונה (`% 10` נותן 7). בסדר ההפוך `n % 10 // 10` מקבלים 0; `n // 10` לבד הוא 47 ו-`n % 100` הוא 72."
+    },
+    {
+     "type": "findbug",
+     "prompt": "בגרסה הבאה יש באג אחד: עבור 472 היא מחשבת 472 במקום 274. באיזו שורה?",
+     "lines": [
+      "n = 472",
+      "units = n % 10",
+      "tens = n // 10 % 10",
+      "hundreds = n // 100",
+      "rev = units + tens * 10 + hundreds * 100"
+     ],
+     "bugIndex": 4,
+     "code": true,
+     "explain": "הספרות חולצו נכון, אבל שורת ההרכבה מחזירה כל ספרה למקומה המקורי. כדי להפוך, ספרת האחדות צריכה לעלות למקום המאות: `units * 100 + tens * 10 + hundreds`."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הפתרון עבור הקלט `350`?\n```python\nn = int(input())\nunits = n % 10\ntens = n // 10 % 10\nhundreds = n // 100\nrev = units * 100 + tens * 10 + hundreds\nprint(rev)\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`53`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`053`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`35`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`350`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "$0\\cdot 100 + 5\\cdot 10 + 3 = 53$. התוצאה היא `int`, ולמספר אין אפסים מובילים, ולכן מודפס `53` ולא `053`."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 25,
+   "kind": "code",
+   "topic": "python_basics",
+   "question": "כתבו תוכנית שקוראת טמפרטורה במעלות צלזיוס (מספר שעשוי להיות לא שלם, למשל `36.6`) ומדפיסה את הטמפרטורה במעלות פרנהייט, מעוגלת לספרה אחת אחרי הנקודה. הנוסחה: $F = C\\cdot \\frac{9}{5} + 32$. למשל עבור `25` יודפס `77.0`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\nc = float(input())\nf = c * 9 / 5 + 32\nprint(round(f, 1))\n```\nהקלט יכול להכיל נקודה עשרונית, ולכן ממירים עם `float` ולא עם `int`. בביטוי `c * 9 / 5 + 32` הכפל והחילוק מתבצעים לפני החיבור, כך שאין צורך בסוגריים. `round(f, 1)` משאיר ספרה אחת אחרי הנקודה.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "המרת הקלט עם `float`",
+     "points": 3
+    },
+    {
+     "text": "נוסחה נכונה עם סדר פעולות נכון",
+     "points": 4
+    },
+    {
+     "text": "עיגול לספרה אחת והדפסה",
+     "points": 3
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "`int(input())` נכשל על קלט כמו `36.6` (`ValueError`).",
+    "סוגריים מיותרים כמו `c * (9 / 5 + 32)` משנים את סדר הפעולות.",
+    "שכחת `round` מדפיסה זנב ארוך כמו `97.88000000000001`."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הפתרון עבור הקלט `25`?\n```python\nc = float(input())\nf = c * 9 / 5 + 32\nprint(round(f, 1))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`77.0`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`45.0`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`57.0`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`77`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "$25\\cdot 9 = 225$, חלקי 5 זה `45.0`, ועוד 32 זה `77.0`. התוצאה `float` (בגלל `float()` ו-`/`), ולכן יש `.0`."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את שורת ההמרה (הקלט הוחלף במחרוזת קבועה, כמו ש-`input()` מחזירה אותה).",
+     "lines": [
+      "text = \"36.6\"",
+      "___",
+      "f = c * 9 / 5 + 32",
+      "result = round(f, 1)"
+     ],
+     "blankIndex": 1,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "c = str(text)"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "c = float(text)"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "c = int(text)"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "c = text"
+      }
+     ],
+     "correctId": "b",
+     "code": true,
+     "explain": "המחרוזת מכילה נקודה עשרונית, ולכן רק `float` מתאים. `int(\"36.6\")` נכשל ב-`ValueError`, ובלי המרה `text * 9` משכפל מחרוזת ואז החילוק נכשל ב-`TypeError`."
+    },
+    {
+     "type": "findbug",
+     "prompt": "בגרסה הבאה יש באג אחד: עבור 25 היא מחשבת בערך 830 במקום 77. באיזו שורה?",
+     "lines": [
+      "c = 25.0",
+      "f = c * (9 / 5 + 32)",
+      "result = round(f, 1)"
+     ],
+     "bugIndex": 1,
+     "code": true,
+     "explain": "הסוגריים גורמים להוסיף 32 **לפני** הכפל ב-`c`. בנוסחה $F = C\\cdot 9/5 + 32$ הכפל והחילוק קודמים, והחיבור אחרון, כך שאין צורך בסוגריים בכלל."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה ערכו של `f` עבור `c = 100.0`? (כתבו מספר)",
+     "answer": 212,
+     "tol": 0,
+     "explain": "$100\\cdot 9/5 + 32 = 180 + 32 = 212$."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 26,
+   "kind": "computation",
+   "topic": "python_basics",
+   "question": "**קראו וחזו (PRIMM).** בלי להריץ, בנו טבלת מעקב (ערכי `x` ו-`y` אחרי כל שורה) לקוד הבא, וכתבו מה יודפס.\n```python\nx = 17\ny = x // 5\nx = x % 5 + y\ny = y * x\nprint(x, y)\n```",
+   "official": false,
+   "confidence": "high",
+   "solution": "אחרי שורה 1: `x = 17`, ו-`y` עוד לא קיים.\nאחרי שורה 2: `x = 17`, `y = 3`.\nאחרי שורה 3: `x = 5`, `y = 3`.\nאחרי שורה 4: `x = 5`, `y = 15`.\nשורה 2: `17 // 5` הוא 3. שורה 3: `17 % 5` הוא 2, ועוד 3 נותן 5. שורה 4: $3\\cdot 5 = 15$ (עם הערך **החדש** של `x`). הפלט: `5 15`.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "ערך `y` אחרי שורה 2",
+     "points": 2
+    },
+    {
+     "text": "ערך `x` אחרי שורה 3 (שימוש בערך הישן בצד ימין)",
+     "points": 3
+    },
+    {
+     "text": "ערך `y` אחרי שורה 4 (שימוש בערך החדש של `x`)",
+     "points": 3
+    },
+    {
+     "text": "פלט נכון",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "שימוש בערך הישן של `x` (17) בשורה 4 נותן 51.",
+    "בלבול בין `//` ל-`%` בשורות 2-3."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה ערכו של `y` אחרי השורה השנייה?",
+     "answer": 3,
+     "tol": 0,
+     "explain": "$17 // 5 = 3$, כי $5\\cdot 3 = 15 \\le 17 < 20$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "מה ערכו של `x` אחרי השורה השלישית?",
+     "answer": 5,
+     "tol": 0,
+     "explain": "`%` ו-`+`: קודם `17 % 5` שהוא 2, ואז $2+3=5$. בצד ימין משתמשים בערך **הישן** של `x` (17)."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הקוד כולו?\n```python\nx = 17\ny = x // 5\nx = x % 5 + y\ny = y * x\nprint(x, y)\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`5 51`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`5 15`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`2 6`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`5 3`"
+      }
+     ],
+     "correctId": "b",
+     "explain": "בשורה הרביעית `y` הוא 3 ו-`x` כבר עודכן ל-5, ולכן `y` נהיה 15. מודפס `5 15`. `5 51` מתקבל ממי שהשתמש ב-`x` הישן (17)."
+    },
+    {
+     "type": "choice",
+     "prompt": "כמה פעמים בקוד משתנה **מקבל ערך חדש** (כולל ההשמה הראשונה לכל משתנה)?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "5"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "4"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "3"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "2"
+      }
+     ],
+     "correctId": "b",
+     "explain": "יש ארבע שורות השמה: `x = 17`, `y = ...`, `x = ...`, `y = ...`. `print` לא משנה אף משתנה."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  }
+ ]
+}

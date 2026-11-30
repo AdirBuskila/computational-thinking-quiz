@@ -1,0 +1,354 @@
+{
+ "SAMP-09-Q1": [
+  {
+   "type": "stdout",
+   "code": "a = [10, 20, 30, 40]\nprint(a[-1], a[1], len(a))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q2": [
+  {
+   "type": "stdout",
+   "code": "a = [5, 7, 9]\ni = len(a)\nprint(a[i])",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q3": [
+  {
+   "type": "stdout",
+   "code": "a = [1, 2]\na.append([3, 4])\nprint(len(a))\nb = [1, 2] + [3, 4]\nprint(len(b))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q4": [
+  {
+   "type": "stdout",
+   "code": "a = [3, 1, 4, 1, 5]\na.remove(1)\nx = a.pop()\na.insert(0, x)\nprint(a)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q5": [
+  {
+   "type": "stdout",
+   "code": "a = [1, 2, 3, 4]\nb = a[1:3]\nb[0] = 99\nprint(a)\nprint(b)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q6": [
+  {
+   "type": "stdout",
+   "code": "nums = [1, 2, 3]\nfor x in nums:\n    x = x * 10\nprint(nums)\nfor i in range(len(nums)):\n    nums[i] = nums[i] * 10\nprint(nums)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q7": [
+  {
+   "type": "stdout",
+   "code": "nums = [2, 4, 5, 6]\nfor x in nums:\n    if x % 2 == 0:\n        nums.remove(x)\nprint(nums)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q8": [
+  {
+   "type": "stdout",
+   "code": "u = [1, 2, 3]\nv = [4, -1, 2]\ns = 0\nfor i in range(len(u)):\n    s += u[i] * v[i]\nprint(s)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q9": [
+  {
+   "type": "stdout",
+   "code": "u = [1, 2]\nv = [3, 4]\nw = u + v\nprint(w, len(w))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q10": [
+  {
+   "type": "stdout",
+   "code": "a = [1, 2, 3]\nb = [1, 2, 3]\nc = a\nprint(a == b, a is b, a is c)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q11": [
+  {
+   "type": "stdout",
+   "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a, len(b))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q12": [
+  {
+   "type": "stdout",
+   "code": "a = [1, 2, 3]\nb = a\nc = a[:]\nd = list(a)\na[0] = 0\nprint(b[0], c[0], d[0])",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q13": [
+  {
+   "type": "stdout",
+   "code": "grid = [[1, 2], [3, 4]]\ncopy = grid.copy()\ncopy[0][0] = 9\ncopy[1] = [7, 7]\nprint(grid)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q14": [
+  {
+   "type": "stdout",
+   "code": "def f(lst):\n    lst.append(1)\n    lst = [0]\n    lst.append(2)\n\na = [5]\nf(a)\nprint(a)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q15": [
+  {
+   "type": "stdout",
+   "code": "m = [[1, 2, 3], [4, 5, 6]]\nprint(m[1][0], len(m), len(m[0]), m[-1][-1])",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q16": [
+  {
+   "type": "stdout",
+   "code": "a = [3, 8, 1, 8]\nprint(sum(a) / len(a), max(a), a.index(max(a)), 2 in a)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-09-Q17": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert dot([1, 2, 3], [4, 5, 6]) == 32\nassert dot([1, 0], [0, 1]) == 0\nassert dot([], []) == 0\nassert dot([2], [-3]) == -6\nassert norm_sq([3, 4]) == 25",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "def dot(u, v):\n    s = 0\n    for i in range(len(u)):\n        s += u[i] * v[i]\n    return s\n\ndef norm_sq(u):\n    return dot(u, u)\n\nprint(dot([1, 2, 3], [4, 5, 6]))",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "u = [1, 2]\nprint(u * 2)",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:1"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def dot(u, v):",
+    "    s = 0",
+    "    for i in range(len(u)):",
+    "___",
+    "    return s"
+   ],
+   "blank": 3,
+   "right": "        s += u[i] * v[i]",
+   "wrong": [
+    "        s = u[i] * v[i]",
+    "        s += u[i] + v[i]",
+    "        s += u[i] * v[i - 1]"
+   ],
+   "tests": "assert dot([1, 2, 3], [4, 5, 6]) == 32\nassert dot([1, 0], [0, 1]) == 0\nassert dot([], []) == 0\nassert dot([2], [-3]) == -6",
+   "target": "step:2"
+  },
+  {
+   "type": "findbug",
+   "code": "def dot(u, v):\n    s = 0\n    for i in range(len(u) - 1):\n        s += u[i] * v[i]\n    return s\ndef norm_sq(u):\n    return dot(u, u)",
+   "line": 3,
+   "fix": "    for i in range(len(u)):",
+   "tests": "assert dot([1, 2, 3], [4, 5, 6]) == 32\nassert dot([1, 0], [0, 1]) == 0\nassert dot([], []) == 0\nassert dot([2], [-3]) == -6\nassert norm_sq([3, 4]) == 25",
+   "target": "step:3"
+  }
+ ],
+ "SAMP-09-Q18": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert unique([3, 1, 3, 2, 1]) == [3, 1, 2]\nassert unique([]) == []\nassert unique([7, 7, 7]) == [7]\na = [1, 2, 1]\nr = unique(a)\nassert a == [1, 2, 1]\nassert r is not a",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "def unique(lst):\n    for x in lst:\n        if lst.count(x) > 1:\n            lst.remove(x)\n    return lst\n\na = [1, 2, 1, 3, 1]\nr = unique(a)\nprint(r, a is r)",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:0"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def unique(lst):",
+    "    result = []",
+    "    for x in lst:",
+    "___",
+    "            result.append(x)",
+    "    return result"
+   ],
+   "blank": 3,
+   "right": "        if x not in result:",
+   "wrong": [
+    "        if x in result:",
+    "        if x not in lst:",
+    "        if x != result:"
+   ],
+   "tests": "assert unique([3, 1, 3, 2, 1]) == [3, 1, 2]\nassert unique([]) == []\nassert unique([7, 7, 7]) == [7]\na = [1, 2, 1]\nr = unique(a)\nassert a == [1, 2, 1]\nassert r is not a",
+   "target": "step:1"
+  },
+  {
+   "type": "order",
+   "lines": [
+    "def unique(lst):",
+    "    result = []",
+    "    for x in lst:",
+    "        if x not in result:",
+    "            result.append(x)",
+    "    return result"
+   ],
+   "tests": "assert unique([3, 1, 3, 2, 1]) == [3, 1, 2]\nassert unique([]) == []\nassert unique([7, 7, 7]) == [7]\na = [1, 2, 1]\nr = unique(a)\nassert a == [1, 2, 1]\nassert r is not a",
+   "target": "step:2"
+  }
+ ],
+ "SAMP-09-Q19": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert rotate([1, 2, 3, 4, 5], 2) == [4, 5, 1, 2, 3]\nassert rotate([1, 2, 3, 4, 5], 0) == [1, 2, 3, 4, 5]\nassert rotate([1, 2, 3, 4, 5], 7) == [4, 5, 1, 2, 3]\nassert rotate([], 3) == []\na = [1, 2, 3]\nassert rotate(a, 1) == [3, 1, 2]\nassert a == [1, 2, 3]",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "a = [1, 2, 3, 4, 5]\nprint(a[3:] + a[:3])",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "print(12 % 5)",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:1"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def rotate(lst, k):",
+    "    n = len(lst)",
+    "    if n == 0:",
+    "        return []",
+    "___",
+    "    return lst[n - k:] + lst[:n - k]"
+   ],
+   "blank": 4,
+   "right": "    k = k % n",
+   "wrong": [
+    "    k = k // n",
+    "    k = n - k",
+    "    k = k - n"
+   ],
+   "tests": "assert rotate([1, 2, 3, 4, 5], 2) == [4, 5, 1, 2, 3]\nassert rotate([1, 2, 3, 4, 5], 0) == [1, 2, 3, 4, 5]\nassert rotate([1, 2, 3, 4, 5], 7) == [4, 5, 1, 2, 3]\nassert rotate([], 3) == []\na = [1, 2, 3]\nassert rotate(a, 1) == [3, 1, 2]\nassert a == [1, 2, 3]",
+   "target": "step:2"
+  },
+  {
+   "type": "findbug",
+   "code": "def rotate(lst, k):\n    n = len(lst)\n    if n == 1:\n        return []\n    k = k % n\n    return lst[n - k:] + lst[:n - k]",
+   "line": 3,
+   "fix": "    if n == 0:",
+   "tests": "assert rotate([1, 2, 3, 4, 5], 2) == [4, 5, 1, 2, 3]\nassert rotate([1, 2, 3, 4, 5], 0) == [1, 2, 3, 4, 5]\nassert rotate([1, 2, 3, 4, 5], 7) == [4, 5, 1, 2, 3]\nassert rotate([], 3) == []\na = [1, 2, 3]\nassert rotate(a, 1) == [3, 1, 2]\nassert a == [1, 2, 3]",
+   "target": "step:3"
+  }
+ ],
+ "SAMP-09-Q20": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert merge([1, 4, 9], [2, 3]) == [1, 2, 3, 4, 9]\nassert merge([], [1, 2]) == [1, 2]\nassert merge([5], []) == [5]\nassert merge([1], [2, 3, 4]) == [1, 2, 3, 4]\nassert merge([2, 2], [2]) == [2, 2, 2]",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "a = [1, 4, 9]\nb = [2, 3]\ni = 0\nj = 0\nc = 0\nwhile i < len(a) and j < len(b):\n    c += 1\n    if a[i] <= b[j]:\n        i += 1\n    else:\n        j += 1\nprint(c)",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "def merge(a, b):\n    result = []\n    i = 0\n    j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            result.append(a[i])\n            i += 1\n        else:\n            result.append(b[j])\n            j += 1\n    result = result + a[i:] + b[j:]\n    return result\n\nprint(merge([1, 4, 9], [2, 3]))",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:1"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def merge(a, b):",
+    "    result = []",
+    "    i = 0",
+    "    j = 0",
+    "    while i < len(a) and j < len(b):",
+    "        if a[i] <= b[j]:",
+    "            result.append(a[i])",
+    "            i += 1",
+    "        else:",
+    "            result.append(b[j])",
+    "            j += 1",
+    "___",
+    "    return result"
+   ],
+   "blank": 11,
+   "right": "    result = result + a[i:] + b[j:]",
+   "wrong": [
+    "    result = result + a[i:]",
+    "    result = result + a + b",
+    "    result = a[i:] + b[j:]"
+   ],
+   "tests": "assert merge([1, 4, 9], [2, 3]) == [1, 2, 3, 4, 9]\nassert merge([], [1, 2]) == [1, 2]\nassert merge([5], []) == [5]\nassert merge([1], [2, 3, 4]) == [1, 2, 3, 4]\nassert merge([2, 2], [2]) == [2, 2, 2]",
+   "target": "step:2"
+  },
+  {
+   "type": "findbug",
+   "code": "def merge(a, b):\n    result = []\n    i = 0\n    j = 0\n    while i < len(a) or j < len(b):\n        if a[i] <= b[j]:\n            result.append(a[i])\n            i += 1\n        else:\n            result.append(b[j])\n            j += 1\n    result = result + a[i:] + b[j:]\n    return result",
+   "line": 5,
+   "fix": "    while i < len(a) and j < len(b):",
+   "tests": "assert merge([1, 4, 9], [2, 3]) == [1, 2, 3, 4, 9]\nassert merge([], [1, 2]) == [1, 2]\nassert merge([5], []) == [5]\nassert merge([1], [2, 3, 4]) == [1, 2, 3, 4]\nassert merge([2, 2], [2]) == [2, 2, 2]",
+   "target": "step:3"
+  }
+ ]
+}

@@ -1,0 +1,1038 @@
+{
+ "examCode": "SAMP-10",
+ "examLabel": "סט מקורי בסגנון מבחן · שבוע 10: סיבוכיות: חיפוש ומיון",
+ "year": 2026,
+ "sourceFile": "original (AI-authored, no past exams exist for this course)",
+ "questions": [
+  {
+   "num": 1,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "מהי סיבוכיות זמן הריצה של הפונקציה הבאה, כאשר $n$ הוא אורך הרשימה `nums`?\n```python\ndef total(nums):\n    s = 0\n    for x in nums:\n        s += x\n    return s\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "$O(\\log n)$"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "$O(1)$"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "$O(n)$"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "$O(n^2)$"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "הלולאה עוברת על כל אחד מ-$n$ האיברים פעם אחת, ובכל סיבוב מתבצעת פעולה אחת בזמן קבוע. לכן מספר הצעדים פרופורציוני ל-$n$: $O(n)$. מי שבוחר $O(1)$ מתבלבל בין הזיכרון (משתנה אחד, `s`) לבין הזמן. $O(n^2)$ מתאים ללולאה כפולה, ואין כאן כזו."
+  },
+  {
+   "num": 2,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "מהי סיבוכיות זמן הריצה של הפונקציה הבאה, כאשר $n$ הוא אורך הרשימה `nums`?\n```python\ndef count_pairs(nums):\n    n = len(nums)\n    c = 0\n    for i in range(n):\n        for j in range(n):\n            if nums[i] + nums[j] == 0:\n                c += 1\n    return c\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "$O(n)$"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "$O(2^n)$"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "$O(n^2)$"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "$O(n\\log n)$"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "לכל אחד מ-$n$ הערכים של `i` הלולאה הפנימית רצה $n$ פעמים, ובסך הכול התנאי נבדק $n\\cdot n=n^2$ פעמים: $O(n^2)$. מי שבוחר $O(n)$ סופר רק את הלולאה החיצונית. $O(2^n)$ הוא גידול מעריכי, ששייך למשל לבדיקת כל תת-הקבוצות, ולא ללולאה כפולה."
+  },
+  {
+   "num": 3,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "מהי סיבוכיות זמן הריצה של הקוד הבא, כפונקציה של $n$?\n```python\ndef f(n):\n    c = 0\n    for i in range(n):\n        for j in range(i):\n            c += 1\n    return c\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "$O(n^2)$"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "$O(\\log n)$"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "$O(n)$"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "$O(n\\log n)$"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "הלולאה הפנימית רצה `i` פעמים: $0+1+2+\\dots+(n-1)=\\frac{n(n-1)}{2}$ פעמים בסך הכול. החצי לא משנה את סדר הגודל, ולכן זה $O(n^2)$. הטעות הנפוצה היא לחשוב שבגלל שהלולאה הפנימית \"קצרה יותר\" הסיבוכיות יורדת ל-$O(n\\log n)$, אבל הממוצע של `i` הוא בערך $\\frac{n}{2}$, שהוא עדיין לינארי ב-$n$."
+  },
+  {
+   "num": 4,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "מהי סיבוכיות זמן הריצה של הקוד הבא, כפונקציה של $n$?\n```python\ndef f(n):\n    c = 0\n    while n > 1:\n        n = n // 2\n        c += 1\n    return c\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "$O(n\\log n)$"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "$O(\\sqrt{n})$"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "$O(n)$"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "$O(\\log n)$"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "בכל סיבוב `n` קטן בחצי. אחרי $k$ סיבובים נשאר בערך $\\frac{n}{2^k}$, והלולאה נעצרת כשזה מגיע ל-1, כלומר אחרי בערך $\\log_2 n$ סיבובים: $O(\\log n)$. מי שבוחר $O(n)$ מתייחס ללולאה כאילו היא מורידה 1 בכל סיבוב (`n = n - 1`). חילוק בחצי הוא בדיוק מה שהופך חיפוש בינארי למהיר."
+  },
+  {
+   "num": 5,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "מהי סיבוכיות זמן הריצה של הפונקציה הבאה, כאשר $n$ הוא אורך הרשימה `nums`?\n```python\ndef count_max(nums):\n    mx = nums[0]\n    for x in nums:\n        if x > mx:\n            mx = x\n    count = 0\n    for x in nums:\n        if x == mx:\n            count += 1\n    return count\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "$O(n\\log n)$"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "$O(1)$"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "$O(n^2)$"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "$O(n)$"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "יש כאן שתי לולאות **בזו אחר זו**, לא אחת בתוך השנייה. הראשונה מוצאת את המקסימום ב-$n$ צעדים והשנייה סופרת ב-$n$ צעדים: $n+n=2n$, כלומר $O(n)$. הטעות שמובילה ל-$O(n^2)$ היא לכפול את מספרי הסיבובים, כאילו הלולאות מקוננות. כופלים רק כשלולאה נמצאת בתוך לולאה."
+  },
+  {
+   "num": 6,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "מהי סיבוכיות זמן הריצה של הפונקציה הבאה במקרה הגרוע (רשימה בלי כפילויות), כאשר $n$ הוא אורך `nums`?\n```python\ndef has_duplicate(nums):\n    seen = []\n    for x in nums:\n        if x in seen:\n            return True\n        seen.append(x)\n    return False\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "$O(n)$"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "$O(n^2)$"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "$O(1)$"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "$O(n\\log n)$"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "נראה שיש כאן לולאה אחת, אבל הביטוי `x in seen` על **רשימה** הוא בעצמו לולאה סמויה: פייתון משווה את `x` לאיברי `seen` אחד אחד. כשאין כפילויות `seen` גדלה ל-$0,1,2,\\dots,n-1$ איברים, ולכן יש בערך $\\frac{n^2}{2}$ השוואות: $O(n^2)$. מי שבוחר $O(n)$ מתייחס ל-`in` כפעולה של צעד אחד, וזו בדיוק המלכודת."
+  },
+  {
+   "num": 7,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "הפונקציה הבאה מבצעת חיפוש לינארי וסופרת השוואות. מה ידפיס הקוד?\n```python\ndef comparisons(lst, target):\n    count = 0\n    for x in lst:\n        count += 1\n        if x == target:\n            return count\n    return count\n\nlst = [4, 8, 15, 16, 23, 42]\nprint(comparisons(lst, 16), comparisons(lst, 5))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`4 0`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`4 6`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`3 6`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`3 5`"
+    }
+   ],
+   "correctId": "b",
+   "explanation": "`16` נמצא באינדקס 3, אבל עד אליו בודקים ארבעה איברים (`4`, `8`, `15`, `16`), ולכן יש 4 השוואות. `5` לא נמצא ברשימה, אז משווים אותו לכל ששת האיברים: 6 השוואות. זה המקרה הגרוע של חיפוש לינארי. מי שעונה `3` מבלבל בין האינדקס של האיבר לבין מספר ההשוואות. מי שעונה `0` עבור `5` שוכח שגם חיפוש כושל עובר על כל הרשימה."
+  },
+  {
+   "num": 8,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "חיפוש בינארי עם מונה סיבובים. מה ידפיס הקוד?\n```python\ndef bsearch(lst, target):\n    lo, hi = 0, len(lst) - 1\n    rounds = 0\n    while lo <= hi:\n        rounds += 1\n        mid = (lo + hi) // 2\n        if lst[mid] == target:\n            return rounds\n        elif lst[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return rounds\n\nlst = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 91]\nprint(bsearch(lst, 23), bsearch(lst, 91))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`0 4`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`1 3`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`1 4`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`6 11`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "ברשימה 11 איברים (אינדקסים 0 עד 10). חיפוש `23`: הסיבוב הראשון בודק את `mid = 5`, ושם בדיוק נמצא `23`, לכן סיבוב אחד. חיפוש `91`: `mid = 5` (23, קטן), אז `lo = 6` ו-`mid = 8` (56, קטן), אז `lo = 9` ו-`mid = 9` (72, קטן), אז `lo = 10` ו-`mid = 10`, נמצא. ארבעה סיבובים. התשובה `6 11` היא מה שחיפוש **לינארי** היה סופר (המיקום ועוד 1), ולא חיפוש בינארי. `1 3` מתקבל כששוכחים לספור את הסיבוב האחרון, שבו האיבר נמצא, ו-`0` עבור `23` מתקבל כשלא סופרים את הסיבוב שבו האיבר נמצא כבר בבדיקה הראשונה."
+  },
+  {
+   "num": 9,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "רשימה ממוינת מכילה $1000$ מספרים שונים. מהו מספר הסיבובים **המקסימלי** (המקרה הגרוע, כולל חיפוש של ערך שלא נמצא) בחיפוש בינארי, ומהו המספר המקסימלי בחיפוש לינארי?",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`100` בחיפוש בינארי, `1000` בחיפוש לינארי"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`10` בחיפוש בינארי, `500` בחיפוש לינארי"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`500` בחיפוש בינארי, `1000` בחיפוש לינארי"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`10` בחיפוש בינארי, `1000` בחיפוש לינארי"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "בחיפוש בינארי כל סיבוב חוצה את טווח החיפוש: $1000 \\to 500 \\to 250 \\to \\dots \\to 1$. אחרי 10 חציות לא נשאר אף איבר, כי $2^{10}=1024>1000$. בחיפוש לינארי המקרה הגרוע הוא ערך שלא נמצא (או נמצא בסוף), ואז בודקים את כל 1000 האיברים. `500` הוא המקרה **הממוצע** של חיפוש לינארי, לא הגרוע. `100` נובע מבלבול בין $\\log_2$ לבין שורש ריבועי ($\\sqrt{1000}\\approx 32$) או חלוקה ב-10."
+  },
+  {
+   "num": 10,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "סטודנט הריץ חיפוש בינארי על רשימה. מה ידפיס הקוד?\n```python\ndef bsearch(lst, target):\n    lo, hi = 0, len(lst) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if lst[mid] == target:\n            return mid\n        elif lst[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(bsearch([7, 3, 9, 1, 5, 8, 2], 3))\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`1`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שגיאה: `IndexError`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`3`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`-1`"
+    }
+   ],
+   "correctId": "d",
+   "explanation": "`3` נמצא ברשימה (באינדקס 1), ובכל זאת החיפוש מחזיר `-1`, כי הרשימה **לא ממוינת**. `mid = 3` נותן `1 < 3`, ולכן החיפוש עובר לחצי הימני (`lo = 4`) וזורק את החצי שבו `3` נמצא. אחר כך `mid = 5` (8) ו-`mid = 4` (5), שניהם גדולים מ-3, והטווח מתרוקן. מי שעונה `1` מניח שחיפוש בינארי תמיד מוצא איבר קיים. זה נכון רק ברשימה ממוינת. `IndexError` לא קורה, כי `mid` תמיד בין `lo` ל-`hi`."
+  },
+  {
+   "num": 11,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "הקוד הבא מבצע **מעבר אחד** של מיון בועות. מה ידפיס?\n```python\nlst = [5, 1, 4, 2, 8, 3]\nfor j in range(len(lst) - 1):\n    if lst[j] > lst[j + 1]:\n        lst[j], lst[j + 1] = lst[j + 1], lst[j]\nprint(lst)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`[1, 4, 2, 5, 3, 8]`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`[1, 5, 4, 2, 8, 3]`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`[1, 4, 2, 5, 8, 3]`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`[1, 2, 3, 4, 5, 8]`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "במעבר אחד משווים כל זוג שכנים משמאל לימין ומחליפים אם הם בסדר הפוך. `5` \"מבעבע\" ימינה: `[1, 5, ...]`, `[1, 4, 5, ...]`, `[1, 4, 2, 5, 8, 3]`. אחר כך `5 < 8` ולא מחליפים, ולבסוף `8 > 3` ומחליפים. התוצאה: `[1, 4, 2, 5, 3, 8]`. אחרי מעבר אחד רק האיבר הגדול ביותר מובטח במקומו, ולכן הרשימה הממוינת כולה שגויה. `[1, 4, 2, 5, 8, 3]` הוא מה שיוצא כשעוצרים זוג אחד מוקדם מדי (טעות off-by-one ב-`range`)."
+  },
+  {
+   "num": 12,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "הקוד הבא מבצע **שני מעברים** של מיון בחירה. מה ידפיס?\n```python\nlst = [29, 10, 14, 37, 13]\nfor i in range(2):\n    m = i\n    for j in range(i + 1, len(lst)):\n        if lst[j] < lst[m]:\n            m = j\n    lst[i], lst[m] = lst[m], lst[i]\nprint(lst)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`[10, 13, 14, 37, 29]`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`[10, 13, 29, 14, 37]`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`[10, 29, 14, 37, 13]`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`[10, 13, 14, 29, 37]`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "מיון בחירה מחפש בכל מעבר את המינימום בחלק שעוד לא מוין ומחליף אותו עם האיבר הראשון של החלק הזה. מעבר 1: המינימום `10` מתחלף עם `29`, ומתקבל `[10, 29, 14, 37, 13]`. מעבר 2: המינימום של `[29, 14, 37, 13]` הוא `13`, והוא מתחלף עם `29`, ומתקבל `[10, 13, 14, 37, 29]`. שימו לב ש-`29` קופץ לסוף בהחלפה אחת: זו החלפה, לא הזזה של כל האיברים. מי שעונה `[10, 13, 29, 14, 37]` מתאר הכנסה עם הזזה (כמו מיון הכנסה). הרשימה הממוינת כולה מתקבלת רק אחרי ארבעה מעברים."
+  },
+  {
+   "num": 13,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "מה ידפיס הקוד הבא?\n```python\na = [3, 1, 2]\nb = sorted(a)\nc = a.sort()\nprint(a, b, c)\n```",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`[1, 2, 3] [1, 2, 3] [1, 2, 3]`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`[3, 1, 2] [1, 2, 3] None`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`[1, 2, 3] [1, 2, 3] None`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`[3, 1, 2] [1, 2, 3] [1, 2, 3]`"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "`sorted(a)` **מחזירה רשימה חדשה** ממוינת ולא משנה את `a`. `a.sort()` **ממיינת את `a` במקום** ומחזירה `None`. לכן בסוף `a` ממוינת (כי `sort` רצה אחרי `sorted`), `b` היא העותק הממוין, ו-`c` הוא `None`. הטעות הנפוצה: לכתוב `lst = lst.sort()`, ואז הרשימה הולכת לאיבוד ונשאר `None`. מי שעונה `[3, 1, 2]` עבור `a` שוכח ש-`a.sort()` שינתה אותה."
+  },
+  {
+   "num": 14,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "שלוש דרכים לבדוק אם ברשימה של $n$ מספרים יש ערך שמופיע פעמיים:\n**(1)** לולאה כפולה שמשווה כל זוג.\n**(2)** למיין עותק של הרשימה (`sorted`) ואז לבדוק רק זוגות שכנים.\n**(3)** לשמור את הערכים שכבר נראו במבנה עם בדיקת שייכות מהירה (`set`).\nאיזו טענה נכונה?",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "(1) הכי טובה תמיד, כי היא לא צריכה זיכרון נוסף ולכן גם הכי מהירה"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "שלוש הדרכים שקולות בזמן, כי כולן חייבות לעבור על כל האיברים"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "(1) לוקחת $O(n^2)$ זמן בלי זיכרון נוסף; (2) לוקחת $O(n\\log n)$ זמן אבל צריכה עותק בגודל $n$; (3) מהירה עוד יותר בממוצע, ומשלמת בזיכרון"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "(2) לוקחת $O(n)$ זמן, כי אחרי המיון יש רק לולאה אחת על השכנים"
+    }
+   ],
+   "correctId": "c",
+   "explanation": "זו דוגמה קלאסית ל**פשרה בין זמן לזיכרון**. הלולאה הכפולה לא דורשת זיכרון נוסף, אבל משווה בערך $\\frac{n^2}{2}$ זוגות. מיון עולה $O(n\\log n)$ (הסריקה של השכנים אחריו היא רק $O(n)$, ולכן המיון קובע), ו-`sorted` יוצרת עותק בגודל $n$. הטענה ש-(2) היא $O(n)$ מתעלמת מעלות המיון עצמו. `set` (רעיון להמשך: מבנה שבודק שייכות בערך בצעד אחד) מאפשר מעבר אחד, אבל שומר עד $n$ ערכים בזיכרון. \"לא צריכה זיכרון\" לא אומר \"מהירה\", ו\"עוברות על כל האיברים\" לא אומר \"שקולות\": שלוש הדרכים שונות מאוד ב-$n$ גדול."
+  },
+  {
+   "num": 15,
+   "kind": "mcq",
+   "topic": "complexity",
+   "question": "פתרון A לבעיה מבצע $100n$ צעדים, ופתרון B מבצע $n^2$ צעדים, כאשר $n$ הוא גודל הקלט. מה הערך **הקטן ביותר** של $n$ שבו A מבצע **פחות** צעדים מ-B?",
+   "official": false,
+   "confidence": "high",
+   "options": [
+    {
+     "id": "a",
+     "type": "text",
+     "value": "`101`"
+    },
+    {
+     "id": "b",
+     "type": "text",
+     "value": "`100`"
+    },
+    {
+     "id": "c",
+     "type": "text",
+     "value": "`1`"
+    },
+    {
+     "id": "d",
+     "type": "text",
+     "value": "`10`"
+    }
+   ],
+   "correctId": "a",
+   "explanation": "A עדיף כש-$100n<n^2$, כלומר (אחרי חלוקה ב-$n$) כש-$n>100$. הערך השלם הקטן ביותר הוא $101$. ב-$n=100$ שני הפתרונות מבצעים בדיוק $10000$ צעדים, ולכן A עוד לא **פחות**. המסקנה: בקלטים קטנים פתרון $O(n^2)$ יכול לנצח פתרון $O(n)$ עם קבוע גדול, אבל מעבר לנקודת החיתוך הפתרון הלינארי מנצח, והפער רק גדל. מי שעונה `10` מבלבל בין $100$ ל-$\\sqrt{100}$."
+  },
+  {
+   "num": 16,
+   "kind": "code",
+   "topic": "complexity",
+   "question": "כתבו פונקציה `binary_search(lst, target)` שמקבלת רשימה **ממוינת** בסדר עולה `lst` וערך `target`, ומחזירה אינדקס שבו נמצא `target`, או `-1` אם הוא לא נמצא. הפתרון חייב לרוץ בזמן $O(\\log n)$, ולכן אסור לעבור על כל הרשימה.\nלמשל `binary_search([3, 8, 15, 21, 40, 52, 70], 52)` מחזירה `5`, ו-`binary_search([3, 8, 15], 9)` מחזירה `-1`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef binary_search(lst, target):\n    lo = 0\n    hi = len(lst) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if lst[mid] == target:\n            return mid\n        elif lst[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n```\nשומרים טווח `[lo, hi]` שבו המטרה עדיין יכולה להיות. בכל סיבוב בודקים את האמצע: אם מצאנו, מחזירים. אם האמצע קטן מהמטרה, כל החצי השמאלי (כולל האמצע) קטן ממנה ואפשר לזרוק אותו (`lo = mid + 1`). אחרת זורקים את החצי הימני (`hi = mid - 1`). כשהטווח מתרוקן (`lo > hi`) המטרה לא קיימת. רשימה ריקה עובדת מעצמה: `hi = -1` והלולאה לא רצה.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "אתחול נכון של הטווח `lo = 0`, `hi = len(lst) - 1`",
+     "points": 2
+    },
+    {
+     "text": "תנאי לולאה `lo <= hi` (כולל טווח של איבר אחד)",
+     "points": 3
+    },
+    {
+     "text": "חישוב `mid` בחילוק שלם `//`",
+     "points": 2
+    },
+    {
+     "text": "עדכון נכון של `lo = mid + 1` / `hi = mid - 1` לפי ההשוואה",
+     "points": 4
+    },
+    {
+     "text": "החזרת `-1` כשהמטרה לא נמצאה, ושימוש בזמן $O(\\log n)$ בלבד",
+     "points": 1
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "`lo < hi` במקום `lo <= hi` מפספס את האיבר האחרון שנשאר בטווח.",
+    "`lo = mid` במקום `lo = mid + 1` עלול ליצור לולאה אינסופית כשהטווח מצטמצם לשני איברים.",
+    "`mid = (lo + hi) / 2` מחזיר `float`, ואינדקס מסוג `float` זורק `TypeError`."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "כמה סיבובים של לולאת `while` יבצע הפתרון בקריאה `binary_search(list(range(0, 32, 2)), 7)` (רשימה של 16 מספרים זוגיים, ו-7 לא נמצא בה)?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "הטווחים: אינדקסים 0..15 (`mid = 7`, הערך 14, גדול), 0..6 (`mid = 3`, הערך 6, קטן), 4..6 (`mid = 5`, הערך 10, גדול), 4..4 (`mid = 4`, הערך 8, גדול), ואז `hi = 3 < lo` והלולאה נעצרת. ארבעה סיבובים, וזה גם $\\log_2 16=4$."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את התנאי שקובע לאיזה חצי ממשיכים.",
+     "lines": [
+      "def binary_search(lst, target):",
+      "    lo = 0",
+      "    hi = len(lst) - 1",
+      "    while lo <= hi:",
+      "        mid = (lo + hi) // 2",
+      "        if lst[mid] == target:",
+      "            return mid",
+      "___",
+      "            lo = mid + 1",
+      "        else:",
+      "            hi = mid - 1",
+      "    return -1"
+     ],
+     "blankIndex": 7,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "        elif lst[mid] > target:"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "        elif lst[mid] < lst[target]:"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "        elif mid < target:"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "        elif lst[mid] < target:"
+      }
+     ],
+     "correctId": "d",
+     "code": true,
+     "explain": "אם האיבר האמצעי **קטן** מהמטרה, המטרה (אם היא קיימת) נמצאת מימין, ולכן `lo = mid + 1`. התנאי ההפוך שולח את החיפוש לחצי הלא נכון. `mid < target` משווה **אינדקס** לערך, ו-`lst[target]` משתמש בערך כאינדקס: שניהם בלבול בין מיקום לבין תוכן."
+    },
+    {
+     "type": "findbug",
+     "prompt": "כלי AI הציע את הגרסה הבאה. היא נכשלת למשל בקריאה `binary_search([5], 5)`. איזו שורה שגויה?",
+     "lines": [
+      "def binary_search(lst, target):",
+      "    lo = 0",
+      "    hi = len(lst) - 1",
+      "    while lo < hi:",
+      "        mid = (lo + hi) // 2",
+      "        if lst[mid] == target:",
+      "            return mid",
+      "        elif lst[mid] < target:",
+      "            lo = mid + 1",
+      "        else:",
+      "            hi = mid - 1",
+      "    return -1"
+     ],
+     "bugIndex": 3,
+     "code": true,
+     "explain": "כש-`lo == hi` נשאר בטווח עוד איבר אחד שצריך לבדוק. עם `lo < hi` הלולאה נעצרת לפני שבודקת אותו: ברשימה `[5]` הלולאה לא רצה בכלל והתשובה `-1`. התנאי הנכון הוא `lo <= hi`."
+    },
+    {
+     "type": "choice",
+     "prompt": "מהי סיבוכיות זמן הריצה של הפתרון במקרה הגרוע, כפונקציה של אורך הרשימה $n$?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$O(n\\log n)$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$O(n)$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$O(1)$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$O(\\log n)$"
+      }
+     ],
+     "correctId": "d",
+     "explain": "כל סיבוב חוצה את הטווח `hi - lo + 1`, ולכן יש לכל היותר בערך $\\log_2 n+1$ סיבובים. $O(n)$ היא הסיבוכיות של חיפוש לינארי."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 12
+  },
+  {
+   "num": 17,
+   "kind": "code",
+   "topic": "complexity",
+   "question": "כתבו פונקציה `selection_sort(lst)` שממיינת את הרשימה `lst` בסדר עולה **במקום** (משנה את הרשימה עצמה ולא מחזירה כלום) בשיטת מיון בחירה: בכל מעבר מוצאים את המינימום בחלק שעוד לא מוין ומחליפים אותו עם האיבר הראשון של החלק הזה. אין להשתמש ב-`sort`, `sorted` או `min`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef selection_sort(lst):\n    n = len(lst)\n    for i in range(n - 1):\n        m = i\n        for j in range(i + 1, n):\n            if lst[j] < lst[m]:\n                m = j\n        lst[i], lst[m] = lst[m], lst[i]\n```\nבתחילת מעבר `i` האיברים באינדקסים `0..i-1` כבר במקומם הסופי. מחפשים את אינדקס המינימום `m` בחלק `i..n-1` ומחליפים את `lst[i]` עם `lst[m]`. אחרי `n - 1` מעברים גם האיבר האחרון במקומו. מספר ההשוואות הוא $\\frac{n(n-1)}{2}$, כלומר $O(n^2)$, וזיכרון נוסף $O(1)$.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "לולאה חיצונית על מיקום היעד `i`",
+     "points": 2
+    },
+    {
+     "text": "אתחול `m = i` וחיפוש המינימום מ-`i + 1` עד הסוף",
+     "points": 5
+    },
+    {
+     "text": "החלפה של `lst[i]` עם `lst[m]` אחרי הלולאה הפנימית",
+     "points": 3
+    },
+    {
+     "text": "מיון במקום בלי `sort`/`sorted`/`min`",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "החלפה בתוך הלולאה הפנימית (בכל פעם שנמצא קטן יותר) במקום פעם אחת בסוף המעבר.",
+    "`m = 0` במקום `m = i` מחפש מינימום גם בחלק שכבר מוין.",
+    "`return sorted(lst)` לא ממיין במקום ולא מממש את האלגוריתם."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הקוד הבא, שמבצע רק את **המעבר הראשון** של הפתרון?\n```python\nlst = [6, 2, 9, 1, 5]\nm = 0\nfor j in range(1, len(lst)):\n    if lst[j] < lst[m]:\n        m = j\nlst[0], lst[m] = lst[m], lst[0]\nprint(lst)\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`[1, 2, 9, 6, 5]`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`[1, 2, 5, 6, 9]`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`[1, 6, 2, 9, 5]`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`[2, 6, 9, 1, 5]`"
+      }
+     ],
+     "correctId": "a",
+     "explain": "המינימום הוא `1` באינדקס 3, והוא מתחלף עם האיבר הראשון `6`: `[1, 2, 9, 6, 5]`. שאר האיברים לא זזים. `[1, 6, 2, 9, 5]` הוא הזזה של כל האיברים ימינה (כמו במיון הכנסה), ולא החלפה. `[2, 6, ...]` הוא החלפה של זוג שכנים, כמו במיון בועות."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה פעמים מתבצעת ההשוואה `lst[j] < lst[m]` כשממיינים רשימה של 6 איברים?",
+     "answer": 15,
+     "tol": 0,
+     "explain": "במעבר `i` מושווים $n-1-i$ איברים: $5+4+3+2+1=15$. במיון בחירה מספר ההשוואות לא תלוי בסדר ההתחלתי, ותמיד שווה ל-$\\frac{n(n-1)}{2}$, ולכן הסיבוכיות היא $O(n^2)$ גם על רשימה שכבר ממוינת."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את הלולאה הפנימית.",
+     "lines": [
+      "def selection_sort(lst):",
+      "    n = len(lst)",
+      "    for i in range(n - 1):",
+      "        m = i",
+      "___",
+      "            if lst[j] < lst[m]:",
+      "                m = j",
+      "        lst[i], lst[m] = lst[m], lst[i]"
+     ],
+     "blankIndex": 4,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "        for j in range(i + 1, n - 1):"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "        for j in range(i, n - 1):"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "        for j in range(i + 1, n):"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "        for j in range(n):"
+      }
+     ],
+     "correctId": "c",
+     "code": true,
+     "explain": "מחפשים את המינימום רק בחלק שעוד לא מוין, מ-`i + 1` ועד הסוף (כולל האיבר האחרון, ולכן הגבול הוא `n`). `n - 1` כגבול מדלג על האיבר האחרון, ו-`range(n)` חוזר גם לחלק שכבר מוין ומקלקל אותו."
+    },
+    {
+     "type": "findbug",
+     "prompt": "כלי AI כתב את הגרסה הבאה, והיא לא ממיינת נכון. איזו שורה שגויה?",
+     "lines": [
+      "def selection_sort(lst):",
+      "    n = len(lst)",
+      "    for i in range(n - 1):",
+      "        m = 0",
+      "        for j in range(i + 1, n):",
+      "            if lst[j] < lst[m]:",
+      "                m = j",
+      "        lst[i], lst[m] = lst[m], lst[i]"
+     ],
+     "bugIndex": 3,
+     "code": true,
+     "explain": "המינימום מחפשים בחלק שמתחיל ב-`i`, ולכן המועמד ההתחלתי הוא `m = i`. עם `m = 0` המועמד הוא תמיד האיבר הראשון, שכבר הוא המינימום הכללי אחרי המעבר הראשון. כך `m` נשאר 0, וההחלפה מחזירה את המינימום לאמצע הרשימה."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 12
+  },
+  {
+   "num": 18,
+   "kind": "code",
+   "topic": "complexity",
+   "question": "הפונקציה הבאה מחזירה רשימה שבה האיבר ה-`i` הוא סכום האיברים `nums[0]` עד `nums[i]` (סכומי קידומות):\n```python\ndef prefix_sums(nums):\n    result = []\n    for i in range(len(nums)):\n        s = 0\n        for j in range(i + 1):\n            s += nums[j]\n        result.append(s)\n    return result\n```\nלמשל עבור `[3, -1, 4, 1]` היא מחזירה `[3, 2, 6, 7]`. היא איטית כי היא מחשבת כל סכום מההתחלה. כתבו גרסה חדשה של `prefix_sums(nums)` שמחזירה את אותה תוצאה בזמן $O(n)$.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef prefix_sums(nums):\n    result = []\n    s = 0\n    for x in nums:\n        s += x\n        result.append(s)\n    return result\n```\nבמקום לחשב כל סכום מחדש, שומרים **סכום רץ** `s`: אחרי שמוסיפים את `x` הוא בדיוק סכום הקידומת עד `x`, ומוסיפים אותו לתוצאה. כל איבר מטופל פעם אחת, ולכן הזמן $O(n)$ במקום $O(n^2)$. רשימה ריקה מחזירה `[]` כי הלולאה לא רצה.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "אתחול סכום רץ `s = 0` ורשימת תוצאה",
+     "points": 2
+    },
+    {
+     "text": "לולאה אחת בלבד על `nums`",
+     "points": 3
+    },
+    {
+     "text": "עדכון `s += x` לפני ההוספה לתוצאה",
+     "points": 3
+    },
+    {
+     "text": "החזרת הרשימה ונימוק שהזמן $O(n)$",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "להשאיר לולאה פנימית (למשל `sum(nums[:i + 1])`) נראה כמו לולאה אחת, אבל `sum` ו-slicing הם בעצמם לולאות, והזמן נשאר $O(n^2)$.",
+    "להוסיף את `s` לתוצאה **לפני** העדכון נותן תוצאה מוזזת במקום אחד (`[0, 3, 2, 6]`)."
+   ],
+   "steps": [
+    {
+     "type": "choice",
+     "prompt": "מהי סיבוכיות הזמן של הגרסה **המקורית** (עם הלולאה הכפולה), כפונקציה של $n$, אורך `nums`?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$O(n\\log n)$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$O(n^2)$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$O(n)$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$O(\\log n)$"
+      }
+     ],
+     "correctId": "b",
+     "explain": "עבור כל `i` הלולאה הפנימית מחשבת מחדש את כל הסכום מההתחלה: $1+2+\\dots+n=\\frac{n(n+1)}{2}$ חיבורים, כלומר $O(n^2)$."
+    },
+    {
+     "type": "numeric",
+     "prompt": "כמה פעמים מתבצעת הפעולה `s += nums[j]` בגרסה המקורית כש-`nums` באורך 100?",
+     "answer": 5050,
+     "tol": 0,
+     "explain": "$1+2+\\dots+100=\\frac{100\\cdot 101}{2}=5050$. הפתרון החדש מבצע רק 100 חיבורים."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את השורה החסרה בפתרון היעיל.",
+     "lines": [
+      "def prefix_sums(nums):",
+      "    result = []",
+      "    s = 0",
+      "    for x in nums:",
+      "___",
+      "        result.append(s)",
+      "    return result"
+     ],
+     "blankIndex": 4,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "        s += s"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "        s = x"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "        s = s + 1"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "        s += x"
+      }
+     ],
+     "correctId": "d",
+     "code": true,
+     "explain": "הרעיון: הסכום עד המקום ה-`i` הוא הסכום עד המקום הקודם ועוד האיבר הנוכחי. לכן שומרים **סכום רץ** `s` ומוסיפים לו את `x`, במקום לחשב הכול מחדש. `s = x` שוכח את מה שנצבר."
+    },
+    {
+     "type": "choice",
+     "prompt": "מה ידפיס הקוד הבא?\n```python\ndef prefix_sums(nums):\n    result = []\n    s = 0\n    for x in nums:\n        s += x\n        result.append(s)\n    return result\n\nprint(prefix_sums([3, -1, 4, 1]))\n```",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "`[3, -1, 4, 1]`"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "`[3, 4, 8, 9]`"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "`7`"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "`[3, 2, 6, 7]`"
+      }
+     ],
+     "correctId": "d",
+     "explain": "הסכום הרץ: `3`, `3 + (-1) = 2`, `2 + 4 = 6`, `6 + 1 = 7`. `[3, 4, 8, 9]` מתקבל כשמתעלמים מהסימן של `-1`, ו-`7` הוא רק הסכום הסופי."
+    },
+    {
+     "type": "choice",
+     "prompt": "מהי סיבוכיות הזמן של הפתרון החדש?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$O(n)$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$O(n^2)$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$O(1)$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$O(\\log n)$"
+      }
+     ],
+     "correctId": "a",
+     "explain": "לולאה אחת על `nums` עם מספר קבוע של פעולות בכל סיבוב. הזיכרון הנוסף (מלבד רשימת התוצאה) הוא משתנה אחד."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 10
+  },
+  {
+   "num": 19,
+   "kind": "code",
+   "topic": "complexity",
+   "question": "כתבו פונקציה `bubble_sort(lst)` שממיינת את `lst` בסדר עולה **במקום** בשיטת מיון בועות, ומחזירה את **מספר ההחלפות** שביצעה. למשל עבור `[5, 1, 4, 2, 8]` הרשימה הופכת ל-`[1, 2, 4, 5, 8]` והפונקציה מחזירה `4`.",
+   "official": false,
+   "confidence": "high",
+   "solution": "```python\ndef bubble_sort(lst):\n    swaps = 0\n    n = len(lst)\n    for i in range(n - 1):\n        for j in range(n - 1 - i):\n            if lst[j] > lst[j + 1]:\n                lst[j], lst[j + 1] = lst[j + 1], lst[j]\n                swaps += 1\n    return swaps\n```\nבכל מעבר משווים זוגות שכנים ומחליפים זוג שנמצא בסדר הפוך. אחרי המעבר ה-`i` האיבר ה-`i` בגודלו (מהסוף) נמצא במקומו, ולכן הלולאה הפנימית מתקצרת (`n - 1 - i`). כל החלפה מתקנת בדיוק זוג הפוך אחד, ולכן מספר ההחלפות שווה למספר הזוגות ההפוכים ברשימה. במקרה הגרוע (רשימה הפוכה) זה $\\frac{n(n-1)}{2}$, כלומר $O(n^2)$.",
+   "solutionSource": "solved",
+   "rubric": [
+    {
+     "text": "שתי לולאות עם גבולות נכונים (בלי חריגה ב-`j + 1`)",
+     "points": 4
+    },
+    {
+     "text": "השוואה עם `>` חזק והחלפת שכנים",
+     "points": 4
+    },
+    {
+     "text": "ספירת החלפות והחזרתה",
+     "points": 2
+    },
+    {
+     "text": "מיון במקום",
+     "points": 2
+    }
+   ],
+   "rubricSource": "ai-verified",
+   "pitfalls": [
+    "`range(n - i)` בלולאה הפנימית ניגש ל-`lst[n]` וזורק `IndexError`.",
+    "`>=` במקום `>` מחליף ערכים שווים וסופר החלפות מיותרות.",
+    "להחליף עם `lst[j] = lst[j + 1]` ואז `lst[j + 1] = lst[j]` מאבד ערך; צריך השמה מרובה או משתנה עזר."
+   ],
+   "steps": [
+    {
+     "type": "numeric",
+     "prompt": "מה תחזיר הפונקציה עבור `[5, 1, 4, 2, 8]`?",
+     "answer": 4,
+     "tol": 0,
+     "explain": "כל החלפה מתקנת זוג אחד שנמצא בסדר הפוך. הזוגות ההפוכים: `(5, 1)`, `(5, 4)`, `(5, 2)`, `(4, 2)`. ארבע החלפות."
+    },
+    {
+     "type": "numeric",
+     "prompt": "ומה תחזיר עבור הרשימה ההפוכה `[5, 4, 3, 2, 1]`?",
+     "answer": 10,
+     "tol": 0,
+     "explain": "ברשימה הפוכה **כל** זוג הפוך: $\\frac{5\\cdot 4}{2}=10$ החלפות. זה המקרה הגרוע, ובו מיון בועות מבצע $O(n^2)$ החלפות."
+    },
+    {
+     "type": "fillblank",
+     "prompt": "השלימו את הלולאה הפנימית.",
+     "lines": [
+      "def bubble_sort(lst):",
+      "    swaps = 0",
+      "    n = len(lst)",
+      "    for i in range(n - 1):",
+      "___",
+      "            if lst[j] > lst[j + 1]:",
+      "                lst[j], lst[j + 1] = lst[j + 1], lst[j]",
+      "                swaps += 1",
+      "    return swaps"
+     ],
+     "blankIndex": 4,
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "        for j in range(1, n - i):"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "        for j in range(i, n - 1):"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "        for j in range(n - i):"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "        for j in range(n - 1 - i):"
+      }
+     ],
+     "correctId": "d",
+     "code": true,
+     "explain": "משווים את `lst[j]` עם `lst[j + 1]`, ולכן `j + 1` חייב להיות אינדקס חוקי: `j` עד `n - 2`. אחרי `i` מעברים, `i` האיברים האחרונים כבר במקומם, ולכן אפשר לעצור ב-`n - 1 - i`. `range(n - i)` חורג מהרשימה (`IndexError`), ו-`range(i, ...)` מדלג על ההתחלה, שעדיין לא ממוינת."
+    },
+    {
+     "type": "findbug",
+     "prompt": "כלי AI כתב את הגרסה הבאה. הרשימה יוצאת ממוינת, אבל מספר ההחלפות שגוי כשיש ערכים שחוזרים (למשל `[2, 2, 1]`). איזו שורה שגויה?",
+     "lines": [
+      "def bubble_sort(lst):",
+      "    swaps = 0",
+      "    n = len(lst)",
+      "    for i in range(n - 1):",
+      "        for j in range(n - 1 - i):",
+      "            if lst[j] >= lst[j + 1]:",
+      "                lst[j], lst[j + 1] = lst[j + 1], lst[j]",
+      "                swaps += 1",
+      "    return swaps"
+     ],
+     "bugIndex": 5,
+     "code": true,
+     "explain": "עם `>=` מחליפים גם שני ערכים **שווים**, וזו החלפה מיותרת שנספרת. ב-`[2, 2, 1]` יוצאות 3 החלפות במקום 2. הבאג לא נראה בבדיקות בלי ערכים חוזרים, ולכן חשוב לכתוב בדיקה כזו."
+    }
+   ],
+   "stepsSource": "ai-verified",
+   "points": 12
+  }
+ ]
+}

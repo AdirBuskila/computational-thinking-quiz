@@ -1,0 +1,248 @@
+{
+ "SAMP-02-Q1": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nprint(wsum('123456782'))",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-02-Q2": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nfor s in ['204918375', '318462753', '314159265', '039182647']:\n    if valid(s):\n        print('`' + s + '`')",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-02-Q3": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nprint(check('03918264'))",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-02-Q4": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nprint(contrib(8, 2))",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-02-Q5": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nfor a in range(10):\n    for b in range(a + 1, 10):\n        if (contrib(a, 1) + contrib(b, 2) - contrib(b, 1) - contrib(a, 2)) % 10 == 0:\n            print('החלפה בין ' + str(a) + ' ל-' + str(b))",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-02-Q6": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nok = True\nfor w in (1, 2):\n    for a in range(10):\n        for b in range(10):\n            if a != b and (contrib(a, w) - contrib(b, w)) % 10 == 0:\n                ok = False\nif ok:\n    print('הבדיקה תמיד מגלה טעות כזו')",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-02-Q7": [
+  {
+   "type": "stdout",
+   "code": "s = \"4827\"\ns = \"0\" * (9 - len(s)) + s\nprint(s)\nprint(len(s))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-02-Q8": [
+  {
+   "type": "stdout",
+   "code": "s = \"12a\"\ntotal = 0\nfor ch in s:\n    total = total + int(ch)\nprint(total)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-02-Q9": [
+  {
+   "type": "concept",
+   "why": "week-2 syllabus: who is the client and what is the need; a check digit only detects typos (any digits whose weighted sum is 0 mod 10 pass), not identity",
+   "target": "answer"
+  }
+ ],
+ "SAMP-02-Q10": [
+  {
+   "type": "concept",
+   "why": "week-2 syllabus: specifying input/output of the running example; leading zeros and non-digit input are edge cases that an int input cannot represent",
+   "target": "answer"
+  }
+ ],
+ "SAMP-02-Q11": [
+  {
+   "type": "concept",
+   "why": "week-2 syllabus: decomposition into sub-problems and building the solution in stages; data dependency forces validate -> per-digit -> sum -> mod 10",
+   "target": "answer"
+  }
+ ],
+ "SAMP-02-Q12": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert is_valid_id('123456782') == True\nassert is_valid_id('039182647') == True\nassert is_valid_id('39182647') == True\nassert is_valid_id('204918375') == False\nassert is_valid_id('123456783') == False\nassert is_valid_id('12a456789') == False\nassert is_valid_id('') == False\nassert is_valid_id('1234567890') == False",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nprint(wsum('314159265'))",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def is_valid_id(s):",
+    "    if not s.isdigit() or len(s) > 9:",
+    "        return False",
+    "    s = \"0\" * (9 - len(s)) + s",
+    "    total = 0",
+    "    for i in range(9):",
+    "        d = int(s[i])",
+    "        if i % 2 == 0:",
+    "            p = d",
+    "        else:",
+    "            p = d * 2",
+    "___",
+    "        total = total + p",
+    "    return total % 10 == 0"
+   ],
+   "blank": 11,
+   "right": "        p = p // 10 + p % 10",
+   "wrong": [
+    "        p = p % 10",
+    "        p = p - 10",
+    "        p = p // 10"
+   ],
+   "tests": "assert is_valid_id('123456782') == True\nassert is_valid_id('039182647') == True\nassert is_valid_id('39182647') == True\nassert is_valid_id('204918375') == False\nassert is_valid_id('123456783') == False\nassert is_valid_id('12a456789') == False\nassert is_valid_id('') == False\nassert is_valid_id('1234567890') == False",
+   "target": "step:1"
+  },
+  {
+   "type": "findbug",
+   "code": "def is_valid_id(s):\n    if not s.isdigit() or len(s) > 9:\n        return False\n    s = \"0\" * (9 - len(s)) + s\n    total = 0\n    for i in range(9):\n        d = int(s[i])\n        if i % 2 == 1:\n            p = d\n        else:\n            p = d * 2\n        p = p // 10 + p % 10\n        total = total + p\n    return total % 10 == 0",
+   "line": 8,
+   "fix": "        if i % 2 == 0:",
+   "tests": "assert is_valid_id('123456782') == True\nassert is_valid_id('039182647') == True\nassert is_valid_id('39182647') == True\nassert is_valid_id('204918375') == False\nassert is_valid_id('123456783') == False\nassert is_valid_id('12a456789') == False\nassert is_valid_id('') == False\nassert is_valid_id('1234567890') == False",
+   "target": "step:2"
+  },
+  {
+   "type": "stdout",
+   "code": "def is_valid_id(s):\n    if not s.isdigit() or len(s) > 9:\n        return False\n    s = \"0\" * (9 - len(s)) + s\n    total = 0\n    for i in range(9):\n        d = int(s[i])\n        if i % 2 == 0:\n            p = d\n        else:\n            p = d * 2\n        p = p // 10 + p % 10\n        total = total + p\n    return total % 10 == 0\n\nprint(is_valid_id('39182647'), is_valid_id('3918 2647'))",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:3"
+  }
+ ],
+ "SAMP-02-Q13": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "assert check_digit('12345678') == 2\nassert check_digit('03918264') == 7\nassert check_digit('20491837') == 9\nassert check_digit('31415926') == 0\nassert check_digit('00000000') == 0",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nprint(check('20491837'))",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nprint(check('31415926'))",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:1"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def check_digit(prefix):",
+    "    total = 0",
+    "    for i in range(8):",
+    "        d = int(prefix[i])",
+    "        if i % 2 == 0:",
+    "            p = d",
+    "        else:",
+    "            p = d * 2",
+    "        p = p // 10 + p % 10",
+    "        total = total + p",
+    "___"
+   ],
+   "blank": 10,
+   "right": "    return (10 - total % 10) % 10",
+   "wrong": [
+    "    return total % 10",
+    "    return 10 - total % 10",
+    "    return (total + 10) % 10"
+   ],
+   "tests": "assert check_digit('12345678') == 2\nassert check_digit('03918264') == 7\nassert check_digit('20491837') == 9\nassert check_digit('31415926') == 0\nassert check_digit('00000000') == 0",
+   "target": "step:2"
+  },
+  {
+   "type": "order",
+   "lines": [
+    "def check_digit(prefix):",
+    "    total = 0",
+    "    for i in range(8):",
+    "        d = int(prefix[i])",
+    "        if i % 2 == 0:",
+    "            p = d",
+    "        else:",
+    "            p = d * 2",
+    "        p = p // 10 + p % 10",
+    "        total = total + p",
+    "    return (10 - total % 10) % 10"
+   ],
+   "tests": "assert check_digit('12345678') == 2\nassert check_digit('03918264') == 7\nassert check_digit('20491837') == 9\nassert check_digit('31415926') == 0\nassert check_digit('00000000') == 0",
+   "target": "step:3"
+  }
+ ],
+ "SAMP-02-Q14": [
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nprint(contrib(7, 2))",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nprint(wsum('271828182'))",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:1"
+  },
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nprint('כן' if valid('271828182') else 'לא, כי ' + str(wsum('271828182')) + ' אינו מתחלק ב-10')",
+   "target": "step:2"
+  },
+  {
+   "type": "stdout",
+   "code": "def contrib(d, w):\n    p = d * w\n    return p // 10 + p % 10\ndef wsum(s):\n    return sum(contrib(int(c), 1 if i % 2 == 0 else 2) for i, c in enumerate(s))\ndef valid(s):\n    return len(s) == 9 and s.isdigit() and wsum(s) % 10 == 0\ndef check(p8):\n    return (10 - wsum(p8) % 10) % 10\nprint(check('27182818'))",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:3"
+  }
+ ]
+}

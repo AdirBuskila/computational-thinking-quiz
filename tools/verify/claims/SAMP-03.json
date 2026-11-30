@@ -1,0 +1,281 @@
+{
+ "SAMP-03-Q1": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "print('`' + bin(37)[2:] + '`')",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-03-Q2": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "print(int('1101101', 2))",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-03-Q3": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "print('`' + bin(int('1011', 2) + int('0110', 2))[2:] + '`')",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-03-Q4": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "k = 8\nprint(str(2 ** k) + ' ערכים, הגדול ביותר ' + str(int('1' * k, 2)))",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-03-Q5": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "k = 0\nwhile 2 ** k < 1000:\n    k += 1\nprint(k)",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-03-Q6": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "print(int('2F', 16))",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-03-Q7": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "col = ''\nfor a in (0, 1):\n    for b in (0, 1):\n        col += str(a ^ b)\nprint('`' + col + '`')",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-03-Q8": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "col = ''\nfor a in (0, 1):\n    for b in (0, 1):\n        col += str(int(not (a and b)))\nprint('`' + col + '`')",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-03-Q9": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "A, B, C = True, False, True\nprint(int((A and B) or (not C)))",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-03-Q10": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "n = 0\nfor A in (0, 1):\n    for B in (0, 1):\n        for C in (0, 1):\n            if (A and B) or (not C):\n                n += 1\nprint(n)",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-03-Q11": [
+  {
+   "type": "stdout",
+   "fmt": "raw",
+   "code": "cands = {\n    '(A OR B) AND (A AND B)': lambda A, B: (A or B) and (A and B),\n    'NOT (A OR B)': lambda A, B: not (A or B),\n    '(A OR B) AND NOT (A AND B)': lambda A, B: (A or B) and not (A and B),\n    '(A AND B) OR NOT (A OR B)': lambda A, B: (A and B) or not (A or B),\n}\nfor name, f in cands.items():\n    if all(bool(f(A, B)) == (A != B) for A in (False, True) for B in (False, True)):\n        print(name)",
+   "target": "answer",
+   "stdin": ""
+  }
+ ],
+ "SAMP-03-Q12": [
+  {
+   "type": "concept",
+   "why": "week-3 syllabus: transistor as a switch -> logic gates -> circuits; translation is software",
+   "target": "answer"
+  }
+ ],
+ "SAMP-03-Q13": [
+  {
+   "type": "concept",
+   "why": "week-3 syllabus: levels of abstraction from silicon to a high-level language",
+   "target": "answer"
+  }
+ ],
+ "SAMP-03-Q14": [
+  {
+   "type": "concept",
+   "why": "week-3 syllabus: machine language vs high-level language; ISA is processor-specific",
+   "target": "answer"
+  }
+ ],
+ "SAMP-03-Q15": [
+  {
+   "type": "concept",
+   "why": "interpreter executes statement by statement; ZeroDivisionError is a runtime error; syntax errors are caught at parse time (verifiable but output+raise is not renderable)",
+   "target": "answer"
+  }
+ ],
+ "SAMP-03-Q16": [
+  {
+   "type": "stdout",
+   "code": "a = \"12\"\nb = \"3\"\nprint(a + b)\nprint(int(a) + int(b))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-03-Q17": [
+  {
+   "type": "stdout",
+   "code": "print(\"9\" > \"10\")\nprint(9 > 10)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-03-Q18": [
+  {
+   "type": "stdout",
+   "code": "id_text = \"012345678\"\nid_num = int(id_text)\nprint(id_num)\nprint(len(id_text), len(str(id_num)))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-03-Q19": [
+  {
+   "type": "stdout",
+   "code": "print(bin(10))\nprint(int(\"1011\", 2))",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-03-Q20": [
+  {
+   "type": "stdout",
+   "code": "x = 6\ny = 3\nprint(x & y, x | y, x ^ y)",
+   "stdin": "",
+   "fmt": "code",
+   "target": "answer"
+  }
+ ],
+ "SAMP-03-Q21": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "for k in range(0, 300):\n    assert to_binary(k) == bin(k)[2:], k\nassert to_binary(37) == '100101'\nassert to_binary(0) == '0'\nassert to_binary(1) == '1'",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "n = 13\nbits = \"\"\nwhile n > 0:\n    bits = str(n % 2) + bits\n    n = n // 2\n    print(n, bits)",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:0"
+  },
+  {
+   "type": "stdout",
+   "code": "n, c = 200, 0\nwhile n > 0:\n    n = n // 2\n    c += 1\nprint(c)",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:1"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def to_binary(n):",
+    "    if n == 0:",
+    "        return \"0\"",
+    "    bits = \"\"",
+    "    while n > 0:",
+    "___",
+    "        n = n // 2",
+    "    return bits"
+   ],
+   "blank": 5,
+   "right": "        bits = str(n % 2) + bits",
+   "wrong": [
+    "        bits = bits + str(n % 2)",
+    "        bits = str(n // 2) + bits",
+    "        bits = n % 2 + bits"
+   ],
+   "tests": "for k in range(0, 300):\n    assert to_binary(k) == bin(k)[2:], k\nassert to_binary(37) == '100101'\nassert to_binary(0) == '0'\nassert to_binary(1) == '1'",
+   "target": "step:2"
+  },
+  {
+   "type": "findbug",
+   "code": "def to_binary(n):\n    if n == 0:\n        return \"\"\n    bits = \"\"\n    while n > 0:\n        bits = str(n % 2) + bits\n        n = n // 2\n    return bits",
+   "line": 3,
+   "fix": "        return \"0\"",
+   "tests": "for k in range(0, 300):\n    assert to_binary(k) == bin(k)[2:], k\nassert to_binary(37) == '100101'\nassert to_binary(0) == '0'\nassert to_binary(1) == '1'",
+   "target": "step:3"
+  }
+ ],
+ "SAMP-03-Q22": [
+  {
+   "type": "tests",
+   "code": null,
+   "tests": "for k in range(0, 300):\n    assert from_binary(bin(k)[2:]) == k, k\nassert from_binary('1101101') == 109\nassert from_binary('0011') == 3\nassert from_binary('0') == 0",
+   "target": "solution"
+  },
+  {
+   "type": "stdout",
+   "code": "value = 0\nfor ch in \"1101\":\n    value = value * 2 + int(ch)\n    print(value)",
+   "stdin": "",
+   "fmt": "code",
+   "shown": true,
+   "target": "step:0"
+  },
+  {
+   "type": "fill",
+   "lines": [
+    "def from_binary(s):",
+    "    value = 0",
+    "    for ch in s:",
+    "___",
+    "    return value"
+   ],
+   "blank": 3,
+   "right": "        value = value * 2 + int(ch)",
+   "wrong": [
+    "        value = value * 10 + int(ch)",
+    "        value = value + int(ch) * 2",
+    "        value = value * 2 + ch"
+   ],
+   "tests": "for k in range(0, 300):\n    assert from_binary(bin(k)[2:]) == k, k\nassert from_binary('1101101') == 109\nassert from_binary('0011') == 3\nassert from_binary('0') == 0",
+   "target": "step:1"
+  },
+  {
+   "type": "stdout",
+   "code": "def from_binary(s):\n    value = 0\n    for ch in s:\n        value = value * 2 + int(ch)\n    return value\nprint(from_binary('100000'))",
+   "stdin": "",
+   "fmt": "number",
+   "target": "step:2"
+  },
+  {
+   "type": "order",
+   "lines": [
+    "def from_binary(s):",
+    "    value = 0",
+    "    for ch in s:",
+    "        value = value * 2 + int(ch)",
+    "    return value"
+   ],
+   "tests": "for k in range(0, 300):\n    assert from_binary(bin(k)[2:]) == k, k\nassert from_binary('1101101') == 109\nassert from_binary('0011') == 3\nassert from_binary('0') == 0",
+   "target": "step:3"
+  }
+ ]
+}
