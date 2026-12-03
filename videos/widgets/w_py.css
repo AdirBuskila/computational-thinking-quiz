@@ -1,0 +1,29 @@
+/* shared Python-code widgets (w_py.py), every class prefixed py-. Fonts: Consolas for code, Segoe UI for Hebrew only. */
+code{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate;color:#e2e6ff;white-space:nowrap}
+.sub code{color:#a5f3fc}
+.py-code{background:#0d1022;border:1px solid var(--line);border-radius:14px;padding:12px 26px;font-family:Consolas,monospace;
+  line-height:1.42;color:#e2e6ff;white-space:pre;text-align:left;box-sizing:border-box}
+.py-title{font-family:"Segoe UI",Arial,sans-serif;font-size:22px;color:var(--muted);margin-bottom:4px;direction:rtl;text-align:right}
+.py-ln{position:relative}
+.py-tx{position:relative}
+.py-mark{position:absolute;top:0;bottom:0;left:-16px;right:-16px;border-radius:6px;background:rgba(45,212,191,.20);
+  border-left:5px solid var(--brand)}
+.py-bad{position:absolute;top:0;bottom:0;left:-16px;right:-16px;border-radius:6px;background:rgba(251,113,133,.20);
+  border-left:5px solid var(--bad)}
+.py-tag{position:relative;margin-left:22px;font-family:"Segoe UI",Arial,sans-serif;font-size:.8em;font-weight:700;
+  color:#0a0c18;background:var(--warn);border-radius:999px;padding:0 14px;direction:rtl;unicode-bidi:isolate}
+.py-kw{color:#c084fc}
+.py-bi{color:#38bdf8}
+.py-num{color:#fbbf24}
+.py-str{color:#86efac}
+.py-cm{color:#7c84b8;font-style:italic}
+.py-out{font-family:Consolas,monospace;background:#05060e;border:1px solid var(--line);border-radius:12px;padding:8px 22px;
+  color:#86efac;white-space:pre;direction:ltr;text-align:left}
+.py-stack{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
+.py-tbl{border-collapse:separate;border-spacing:0;font-family:Consolas,monospace;background:var(--card2);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;color:#e2e6ff}
+.py-tbl th,.py-tbl td{position:relative;padding:5px 22px;text-align:left;border-bottom:1px solid var(--line);white-space:pre}
+.py-tbl thead th{color:var(--muted);font-weight:600}
+.py-tbl td.py-hl{padding:0;width:34px;min-width:34px}
+.py-act{position:absolute;left:8px;top:50%;margin-top:-11px;width:0;height:0;border-top:11px solid transparent;
+  border-bottom:11px solid transparent;border-left:18px solid var(--brand)}
