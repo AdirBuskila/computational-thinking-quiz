@@ -1,0 +1,11 @@
+/* algo_repr course widgets (w_algo_repr.py), every class prefixed ar-. Fonts: Consolas and Segoe UI only. */
+.ar-circ{overflow:visible}
+.ar-wire{stroke:#9aa0cf;stroke-width:4;fill:none}
+.ar-wire-hi{stroke:#2dd4bf;stroke-width:8;fill:none}
+.ar-gate{fill:#181a33;stroke:#c9cdf0;stroke-width:3}
+.ar-gate-hi{fill:rgba(45,212,191,.22);stroke:#2dd4bf;stroke-width:6}
+.ar-op{font-family:Consolas,monospace;font-weight:700;font-size:30px;fill:#eaedff;text-anchor:middle}
+.ar-in{fill:#12112b;stroke:#38bdf8;stroke-width:3}
+.ar-val{font-family:Consolas,monospace;font-weight:700;font-size:40px;text-anchor:start}
+.ar-v1{fill:#2dd4bf}
+.ar-v0{fill:#fbbf24}
