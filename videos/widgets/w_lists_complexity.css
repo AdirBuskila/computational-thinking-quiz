@@ -1,0 +1,31 @@
+/* lists_complexity course widgets (w_lists_complexity.py), every class prefixed lc-. Fonts: Consolas and Segoe UI only. */
+.lc-row{display:flex;gap:8px;align-items:flex-start;direction:ltr}
+.lc-col{display:flex;flex-direction:column;align-items:center;gap:3px}
+.lc-cell{position:relative;min-width:2.1em;height:1.8em;padding:0 .35em;box-sizing:border-box;display:flex;align-items:center;
+  justify-content:center;font-family:Consolas,monospace;color:#e2e6ff;background:var(--card);border:2px solid var(--line);
+  border-radius:10px;white-space:pre}
+.lc-hl{position:absolute;left:-4px;top:-4px;width:calc(100% + 8px);height:calc(100% + 8px);box-sizing:border-box;
+  border:4px solid var(--brand);border-radius:12px;background:rgba(45,212,191,.20)}
+.lc-sw{position:absolute;left:-4px;top:-4px;width:calc(100% + 8px);height:calc(100% + 8px);box-sizing:border-box;
+  border:4px solid var(--warn);border-radius:12px;background:rgba(251,191,36,.22)}
+.lc-dim{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:10px;background:rgba(10,12,24,.78)}
+.lc-ix{font-family:Consolas,monospace;font-size:.6em;color:var(--muted);line-height:1.1}
+.lc-neg{color:#7c84b8}
+.lc-mk{height:1.15em;font-family:Consolas,monospace;font-size:.62em;font-weight:700;line-height:1.15;text-align:center}
+.lc-m-lo{color:#38bdf8}
+.lc-m-mid{color:#fbbf24}
+.lc-m-hi{color:#fb7185}
+.lc-m-i{color:#2dd4bf}
+.lc-m-j{color:#fbbf24}
+.lc-m-k{color:#c084fc}
+.lc-snaps{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.lc-snap{display:flex;align-items:center;gap:18px;direction:ltr}
+.lc-lab{font-family:Consolas,monospace;color:#a5f3fc;white-space:pre;text-align:left}
+.lc-mem{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lc-names{display:flex;gap:8px;min-height:1.5em;direction:ltr}
+.lc-chip{font-family:Consolas,monospace;font-size:.8em;font-weight:700;color:#0a0c18;background:var(--brand2);border-radius:999px;padding:0 .7em}
+.lc-obj{position:relative;border:2px solid var(--line);border-radius:14px;background:var(--card2);padding:8px 14px 12px;direction:ltr}
+.lc-ot{display:block;font-family:Consolas,monospace;font-size:.6em;color:var(--muted);margin-bottom:4px;text-align:left}
+.lc-vs{display:grid}
+.lc-vs>*{grid-area:1/1}
+.lc-flag{font-family:Consolas,monospace;color:#86efac}
