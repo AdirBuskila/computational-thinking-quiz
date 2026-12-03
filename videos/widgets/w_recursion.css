@@ -1,0 +1,22 @@
+/* recursion course widgets (w_recursion.py), every class prefixed rc- */
+.rc-stack{display:flex;flex-direction:column;gap:8px;align-items:flex-start;direction:ltr}
+.rc-fr{font-family:Consolas,monospace;background:var(--card2);border:1px solid var(--line);border-left:7px solid var(--brand2);
+  border-radius:12px;padding:4px 18px;color:#e2e6ff;white-space:pre;text-align:left}
+.rc-ret{color:#86efac;font-weight:700}
+.rc-tree{position:relative;direction:ltr}
+.rc-edge{stroke:#c9cdf0;stroke-width:2.6}
+.rc-nd{position:absolute;box-sizing:border-box;font-family:Consolas,monospace;background:var(--card);border:2px solid #c9cdf0;
+  border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e2e6ff;white-space:pre;
+  line-height:1.2}
+.rc-nl{position:relative}
+.rc-nv{position:relative;color:#86efac;font-weight:700}
+.rc-act{position:absolute;left:-6px;right:-6px;top:-6px;bottom:-6px;border-radius:15px;border:4px solid var(--brand);
+  box-shadow:0 0 18px rgba(45,212,191,.55)}
+.rc-conw{direction:ltr}
+.rc-cap{font-family:"Segoe UI",Arial,sans-serif;font-size:22px;color:var(--muted);direction:rtl;margin-bottom:2px}
+.rc-con{font-family:Consolas,monospace;background:#05060e;border:1px solid var(--line);border-radius:12px;padding:8px 22px;
+  color:#86efac;white-space:pre;direction:ltr;text-align:left;min-width:260px;box-sizing:border-box}
+.rc-rows{display:flex;flex-direction:column;gap:6px;direction:ltr;text-align:left;font-family:Consolas,monospace;color:#e2e6ff}
+.rc-row{white-space:pre;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:3px 16px}
+.rc-hl{border-color:var(--brand);color:#a5f3fc}
+.rc-boxrow{display:flex;flex-direction:row;align-items:center;justify-content:center;direction:ltr}
