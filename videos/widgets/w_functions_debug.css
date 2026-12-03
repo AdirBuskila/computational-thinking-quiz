@@ -1,0 +1,14 @@
+/* functions_debug course widgets (w_functions_debug.py), every class prefixed fd- */
+.fd-con{font-family:Consolas,monospace;background:#05060e;border:1px solid var(--line);border-radius:12px;padding:8px 22px;
+  color:#86efac;white-space:pre;direction:ltr;text-align:left;min-width:420px;box-sizing:border-box}
+.fd-con.fd-bad{color:#fda4af;border-color:rgba(251,113,133,.55)}
+.fd-cap{font-family:"Segoe UI",Arial,sans-serif;font-size:22px;color:var(--muted);direction:rtl;margin-bottom:2px}
+.fd-stack{display:flex;flex-direction:column;gap:10px;align-items:stretch;direction:ltr}
+.fd-fr{font-family:Consolas,monospace;background:var(--card2);border:1px solid var(--line);border-left:7px solid var(--brand2);
+  border-radius:12px;padding:6px 20px;color:#e2e6ff;white-space:pre;text-align:left}
+.fd-fr b{color:#a5f3fc;font-weight:700}
+.fd-chat{display:flex;flex-direction:column;gap:14px;width:100%;direction:rtl}
+.fd-msg{border-radius:16px;padding:12px 22px;font-size:32px;line-height:1.4;border:1px solid var(--line);max-width:92%}
+.fd-me{background:rgba(56,189,248,.12);align-self:flex-start}
+.fd-ai{background:var(--card2);align-self:flex-end}
+.fd-who{display:block;font-size:22px;color:var(--muted)}
