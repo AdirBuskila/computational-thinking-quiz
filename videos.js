@@ -11,49 +11,57 @@ window.VIDEO_COURSE = {
      "id": "A01",
      "level": "C01",
      "title": "מבעיה מילולית למפרט",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "G_wdSeFMRKQ"
     },
     {
      "id": "A02",
      "level": "C02",
      "title": "ספרת הביקורת צעד אחר צעד",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "pu9uU7s9g60"
     },
     {
      "id": "A03",
      "level": "C03",
      "title": "השלמת ספרת ביקורת חסרה",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "msv1spkf8l8"
     },
     {
      "id": "A04",
      "level": "C04",
      "title": "בינארי ועשרוני",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "HjePcTDIQHk"
     },
     {
      "id": "A05",
      "level": "C05",
      "title": "ביטים, טווחים וחיבור בינארי",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "7PUThcuUhiw"
     },
     {
      "id": "A06",
      "level": "C06",
      "title": "שערים לוגיים ומעגלים קטנים",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "Pzmt7WyAytI"
     },
     {
      "id": "A07",
      "level": "C07",
      "title": "רמות הפשטה, מפרש ומהדר",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "X4y3LuypBhc"
     },
     {
      "id": "A08",
      "level": "C08",
      "title": "אתגר הסיום: מספר זהות, בינארי ומעגלים",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "hVuoNRYGNpg"
     }
    ]
   },
@@ -66,49 +74,57 @@ window.VIDEO_COURSE = {
      "id": "P01",
      "level": "C01",
      "title": "משתנים, השמה והחלפה",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "7fiXz32PuT0"
     },
     {
      "id": "P02",
      "level": "C02",
      "title": "טיפוסים ו-type()",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "HjYi4C4ixIQ"
     },
     {
      "id": "P03",
      "level": "C03",
      "title": "חשבון: / // % ** ושליליים",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "6fH6hiar_bg"
     },
     {
      "id": "P04",
      "level": "C04",
      "title": "מחרוזות: + * len ואינדקסים",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "bjHOlu96nW4"
     },
     {
      "id": "P05",
      "level": "C05",
      "title": "input() מחזירה מחרוזת, והמרות",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "ET97VfdEe1I"
     },
     {
      "id": "P06",
      "level": "C06",
      "title": "print: sep, end ו-f-strings",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "WVtt9o5lCuQ"
     },
     {
      "id": "P07",
      "level": "C07",
      "title": "PRIMM: מעקב מלא אחר תוכנית",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "NGcsS9QPuvE"
     },
     {
      "id": "P08",
      "level": "C08",
      "title": "אתגר הסיום: חזו את הפלט",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "uf90iWHlzqs"
     }
    ]
   },
@@ -121,49 +137,57 @@ window.VIDEO_COURSE = {
      "id": "L01",
      "level": "C01",
      "title": "ביטויים בוליאניים",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "DcW5H-84RQo"
     },
     {
      "id": "L02",
      "level": "C02",
      "title": "if, elif ו-else",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "IH5vIQvET24"
     },
     {
      "id": "L03",
      "level": "C03",
      "title": "while: טבלת מעקב",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "hBzQwEpRPaU"
     },
     {
      "id": "L04",
      "level": "C04",
      "title": "תנאי עצירה ולולאות אינסופיות",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "zuCm-zLh0EY"
     },
     {
      "id": "L05",
      "level": "C05",
      "title": "לולאות על ספרות",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "Oke34NcvZto"
     },
     {
      "id": "L06",
      "level": "C06",
      "title": "for, range ומחרוזות",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "nAQdv79vnNQ"
     },
     {
      "id": "L07",
      "level": "C07",
      "title": "שמורות, מקרי קצה וחלון מחליק",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "pxjT-LM5VEc"
     },
     {
      "id": "L08",
      "level": "C08",
      "title": "אתגר התנאים והלולאות",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "E6t0CGToY9Y"
     }
    ]
   },
@@ -176,37 +200,43 @@ window.VIDEO_COURSE = {
      "id": "F01",
      "level": "C01",
      "title": "def, return וקריאה",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "z5zCvKCYjAo"
     },
     {
      "id": "F02",
      "level": "C02",
      "title": "return מול print, ו-None",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "XfInapE-fnk"
     },
     {
      "id": "F03",
      "level": "C03",
      "title": "פרמטרים, משתנים מקומיים וגלובליים",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "bTn3Ksg6kX0"
     },
     {
      "id": "F04",
      "level": "C04",
      "title": "פונקציות שקוראות לפונקציות",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "DP3Zg139Mhs"
     },
     {
      "id": "F05",
      "level": "C05",
      "title": "חוזה ופירוק לפונקציות",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "ESzMm1ngles"
     },
     {
      "id": "F06",
      "level": "C06",
      "title": "ניפוי שגיאות שיטתי",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "fgl30xwW9BM"
     },
     {
      "id": "F07",
@@ -316,19 +346,22 @@ window.VIDEO_COURSE = {
      "id": "R06",
      "level": "C06",
      "title": "באגים ברקורסיה ובקוד של AI",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "lo243a5oldE"
     },
     {
      "id": "R07",
      "level": "C07",
      "title": "איטרטיבי ↔ רקורסיבי, חיפוש בינארי ובדיקות",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "vd7Yo4f6AEo"
     },
     {
      "id": "R08",
      "level": "C08",
      "title": "אתגר הרקורסיה",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "_W5quTCq1kc"
     }
    ]
   }
