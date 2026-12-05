@@ -12,8 +12,9 @@
   const DATA = window.VIDEO_COURSE && Array.isArray(window.VIDEO_COURSE.courses) ? window.VIDEO_COURSE : { courses: [] };
   const screen = document.getElementById("screen-video");
   const ALL = [];                                   // flat, in course order
-  // only videos already published on YouTube are shown; the rest of videos.js stays in the manifest for later
-  DATA.courses.forEach(c => (c.videos || []).filter(v => v.youtube).forEach(v => ALL.push(Object.assign({ course: c }, v))));
+  // every video in videos.js is listed; one not on YouTube yet shows as a "בקרוב" placeholder (tag, lesson button,
+  // and a "not uploaded yet" note in the player). Nothing video shows until at least one video is published.
+  DATA.courses.forEach(c => (c.videos || []).forEach(v => ALL.push(Object.assign({ course: c }, v))));
   const byId = id => ALL.find(v => v.id === id);
   const KEY = "computational-thinking_video_v1";
   const q = s => document.querySelector(s);
@@ -30,7 +31,7 @@
   // the guided-course UI: window.COURSE_UI (course-factory apps) or window.COURSE (mcq apps)
   const guided = () => window.COURSE_UI || (window.COURSE && typeof window.COURSE.openLesson === "function" ? window.COURSE : null);
 
-  if (!screen || !ALL.length){
+  if (!screen || !ALL.some(v => v.youtube)){
     document.querySelectorAll(".vid-entry").forEach(el => el.style.display = "none");
     window.VIDEO_UI = { lessonButtons: () => "" };
     return;
@@ -61,7 +62,7 @@
     const nW = ALL.filter(v => watched(v.id)).length;
     q("#vidOverall").innerHTML = `צפית ב-<b>${nW}</b> מתוך <b>${ALL.length}</b> סרטונים` +
       `<div class="progress" style="margin-top:.5rem"><div class="progress-fill" style="width:${nW / ALL.length * 100}%"></div></div>`;
-    q("#vidCourses").innerHTML = DATA.courses.map(c => Object.assign({}, c, { videos: (c.videos || []).filter(v => v.youtube) })).filter(c => c.videos.length).map(c => {
+    q("#vidCourses").innerHTML = DATA.courses.filter(c => (c.videos || []).length).map(c => {
       const n = c.videos.filter(v => watched(v.id)).length;
       return `<section class="card vid-course" data-course="${esc(c.id)}">
         <h3 class="vid-course-h"><span>${esc(c.icon || "")} ${text(c.title)}</span><span class="vid-count">${n}/${c.videos.length}</span></h3>
@@ -93,6 +94,7 @@
     };
     q("#vidYtLink").innerHTML = v.youtube
       ? `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtube)}" target="_blank" rel="noopener">לצפייה ב-YouTube ↗</a>` : "";
+    if (soon(v)){ f.classList.add("missing"); f.innerHTML = notUploaded(); return; }
     // from file:// YouTube refuses the embed (no referrer, error 153): there the local MP4 goes first
     if (v.youtube && location.protocol !== "file:"){ yt(); return; }
     f.innerHTML = `<video controls preload="metadata" playsinline src="videos/out/${encodeURIComponent(v.id)}/${encodeURIComponent(v.id)}.mp4"></video>`;

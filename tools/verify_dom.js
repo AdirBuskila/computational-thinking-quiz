@@ -664,7 +664,7 @@ console.log("10. feedback links");
 
 /* 8c. video course ("🎬 קורס וידאו": videos.js from tools/video/build_manifest.py + video-ui.js).
    Works in both states: (a) no YouTube ids yet -> everything video is hidden and nothing breaks;
-   (b) with ids -> simulated by injecting fake 11-char ids into the first 2 manifest videos (boot({fakeYt:2})). */
+   (b) with ids -> every video is listed, unpublished ones as "בקרוב" placeholders; simulated by injecting fake 11-char ids into the first 2 manifest videos (boot({fakeYt:2})). */
 console.log("8c. video course");
 {
   const VKEY = `${CFG.storePrefix}_video_v1`;
@@ -690,13 +690,17 @@ console.log("8c. video course");
   // (b) two published videos (fake ids; the rest stay unpublished)
   const A = boot({ fakeYt: 2 }), w = A.window;
   const all = w.VIDEO_UI.all, pubIds = manifest.filter(v => !v.youtube).slice(0, 2).map(v => v.id);
-  assert(all.length === 2 + real.length && pubIds.every(id => all.some(v => v.id === id)), `with ids: the published videos are listed (${pubIds.join(", ")})`);
+  assert(all.length === manifest.length && pubIds.every(id => all.some(v => v.id === id && v.youtube)), `with ids: all ${manifest.length} videos are listed, the published ones with ids (${pubIds.join(", ")})`);
   assert(A.$$(".vid-entry").every(el => el.style.display !== "none"), "with ids: header entry and promo card are shown");
   A.click(A.$("#vidEntry"));
   assert(A.visible(A.$("#screen-video")) && A.visible(A.$("#vidListView")), "header entry opens the video list");
-  assert(A.$$("#vidCourses .vid-row").length === all.length, `video list shows exactly the ${all.length} published videos`);
-  const unpub = manifest.find(v => !all.some(x => x.id === v.id));
-  assert(!A.$(`.vid-row[data-vid="${unpub.id}"]`), `unpublished ${unpub.id} is not in the list`);
+  assert(A.$$("#vidCourses .vid-row").length === all.length, `video list shows all ${all.length} videos`);
+  const unpub = all.find(v => !v.youtube);
+  if (unpub) {
+    const ur = A.$(`.vid-row[data-vid="${unpub.id}"]`);
+    assert(!!ur && ur.classList.contains("soon") && ur.textContent.includes("בקרוב"), `unpublished ${unpub.id} is listed as a "בקרוב" placeholder`);
+    assert(A.$$("#vidCourses .vid-row.soon").length === all.filter(v => !v.youtube).length, "exactly the unpublished videos are tagged soon");
+  }
   A.click(A.$(`.vid-row[data-vid="${all[0].id}"]`));
   const ifr = A.$("#vidFrame iframe");
   assert(A.visible(A.$("#vidPlayView")) && !!ifr && ifr.getAttribute("src").startsWith(`https://www.youtube-nocookie.com/embed/${all[0].youtube}`), "youtube id -> youtube-nocookie embed");
@@ -716,10 +720,13 @@ console.log("8c. video course");
   assert(A.visible(A.$("#crsLessonView")), "back from the player returns to the lesson");
   w.VIDEO_UI.openVideo(all[0].id); A.click(A.$("#brandHome"));
   assert(!A.visible(A.$("#screen-video")) && A.visible(A.$("#screen-start")), "brand click from the player goes home");
-  assert(!w.VIDEO_UI.lessonButtons(unpub.level, unpub.cid).includes(`data-vid="${unpub.id}"`), `lesson ${unpub.level} has no button for unpublished ${unpub.id}`);
-  const E = boot({ fakeYt: 2, search: `?video=${unpub.id}` });
-  assert(!E.visible(E.$("#vidPlayView")), `?video=${unpub.id} (unpublished) does not open the player`);
-  assert(E.errors.length === 0, "unpublished deep link: no errors");
+  if (unpub) {
+    const ub = w.VIDEO_UI.lessonButtons(unpub.level, unpub.cid);
+    assert(ub.includes(`data-vid="${unpub.id}"`) && ub.includes("בקרוב"), `lesson ${unpub.level} shows a "בקרוב" button for unpublished ${unpub.id}`);
+    const E = boot({ fakeYt: 2, search: `?video=${unpub.id}` });
+    assert(E.visible(E.$("#vidPlayView")) && !E.$("#vidFrame iframe") && !E.$("#vidFrame video") && E.$("#vidFrame").textContent.includes("עוד לא הועלה"), `?video=${unpub.id} (unpublished) opens the player with a "not uploaded yet" note`);
+    assert(E.errors.length === 0, "unpublished deep link: no errors");
+  }
   const D = boot({ fakeYt: 2, search: `?video=${all[1].id}` });
   assert(D.visible(D.$("#vidPlayView")) && D.$("#vidHead").textContent.includes(all[1].id), "?video=<ID> deep link opens the player");
   assert(D.errors.length === 0, "video deep link: no errors" + (D.errors.length ? ": " + D.errors.join(" | ") : ""));
